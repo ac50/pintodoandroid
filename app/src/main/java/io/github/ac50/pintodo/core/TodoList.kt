@@ -49,3 +49,5 @@ data class TodoList(val day: String, val todos: List<Todo> = emptyList()) {
     private fun Todo.moments(day: Instant, zone: ZoneId) =
         listOfNotNull(occurrence(remindAt, day, zone), occurrence(dueAt, day, zone))
 }
+
+fun TodoList.settle(now: Instant, zone: ZoneId): Pair<TodoList, List<String>> = this to emptyList()
