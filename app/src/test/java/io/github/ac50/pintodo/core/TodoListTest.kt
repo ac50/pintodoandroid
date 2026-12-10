@@ -28,8 +28,9 @@ class TodoListTest {
     @Test fun addIgnoresBlank() = assertTrue(TodoList("2026-12-09").add("   ").todos.isEmpty())
 
     @Test fun toggleSetsAndClearsCompletedAt() {
-        val id = sample().todos[0].id
-        val toggled = sample().toggle(id, now)
+        val list = sample()
+        val id = list.todos[0].id
+        val toggled = list.toggle(id, now)
         assertEquals(now, toggled.todos[0].completedAt)
         assertNull(toggled.toggle(id, now).todos[0].completedAt)
     }
