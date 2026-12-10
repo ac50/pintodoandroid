@@ -79,6 +79,7 @@ class Model(private val context: Context) {
     private fun refresh() {
         Notifications.updateOngoing(context, this)
         CheckReceiver.schedule(context, list.nextAlarm(now, zone))
+        OverlayService.sync(context, this)
     }
 
     private fun attempt(write: () -> Unit) {
@@ -89,13 +90,14 @@ class Model(private val context: Context) {
         }
     }
 
-    /** A flag kept in the preferences and read as snapshot state; setting it refreshes every display. */
+    /** A flag kept in the preferences and read as snapshot state; changing it refreshes every display. */
     private fun stored(key: String, default: Boolean) = object : ReadWriteProperty<Any?, Boolean> {
         private val state = mutableStateOf(prefs.getBoolean(key, default))
 
         override fun getValue(thisRef: Any?, property: KProperty<*>) = state.value
 
         override fun setValue(thisRef: Any?, property: KProperty<*>, value: Boolean) {
+            if (value == state.value) return
             state.value = value
             prefs.edit().putBoolean(key, value).apply()
             refresh()
