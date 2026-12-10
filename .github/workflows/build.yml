@@ -52,7 +52,7 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk "$apk"
           certs=$("$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs "$apk")
           echo "$certs"
-          if [ "$GITHUB_REF_TYPE" = tag ] && ! grep -q "CN=PinTodo" <<< "$certs"; then
+          if [ "$GITHUB_REF_TYPE" = tag ] && ! grep -q "SHA-256 digest: c080e0a4577c0f7a67e12f475a9293e61e03690166fd24211ad2147a76487623" <<< "$certs"; then
             echo "The release APK is not signed with the release key." >&2
             exit 1
           fi

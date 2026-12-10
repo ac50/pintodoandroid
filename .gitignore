@@ -5,5 +5,8 @@ signing/
 .gradle/
 build/
 app/build/
+.kotlin/
+*.jks
+*.keystore
 local.properties
 *.apk
