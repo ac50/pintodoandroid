@@ -80,6 +80,7 @@ class Model(private val context: Context) {
         Notifications.updateOngoing(context, this)
         CheckReceiver.schedule(context, list.nextAlarm(now, zone))
         OverlayService.sync(context, this)
+        TodoWidget.update(context, this)
     }
 
     private fun attempt(write: () -> Unit) {

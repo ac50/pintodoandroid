@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">PinTodo</string>
+    <string name="widget_description">待办列表，点圆圈完成</string>
 </resources>
