@@ -6,16 +6,46 @@ import java.util.UUID
 
 /** The day the state belongs to and the todos in the user's order. */
 data class TodoList(val day: String, val todos: List<Todo> = emptyList()) {
-    val undone: List<Todo> get() = emptyList()
-    val done: List<Todo> get() = emptyList()
-    val headline: String get() = ""
+    val undone: List<Todo> get() = todos.filter { !it.isDone }
+    val done: List<Todo> get() = todos.filter { it.isDone }
+    val headline: String get() = undone.size.let { if (it == 0) "都做完了" else "还有 $it 件待办" }
 
-    fun add(title: String): TodoList = this
-    fun toggle(id: UUID, now: Instant): TodoList = this
-    fun rename(id: UUID, title: String): TodoList = this
-    fun remove(id: UUID): TodoList = this
-    fun update(todo: Todo): TodoList = this
-    fun moveUndone(id: UUID, by: Int): TodoList = this
-    fun alerts(after: Instant, upTo: Instant, zone: ZoneId): List<Todo> = emptyList()
-    fun nextAlarm(now: Instant, zone: ZoneId): Instant = now
+    fun add(title: String): TodoList =
+        title.trim().takeIf { it.isNotEmpty() }?.let { copy(todos = todos + Todo(title = it)) } ?: this
+
+    fun toggle(id: UUID, now: Instant): TodoList =
+        edit(id) { it.copy(completedAt = if (it.isDone) null else now) }
+
+    fun rename(id: UUID, title: String): TodoList =
+        title.trim().takeIf { it.isNotEmpty() }?.let { name -> edit(id) { it.copy(title = name) } } ?: this
+
+    fun remove(id: UUID): TodoList = copy(todos = todos.filter { it.id != id })
+
+    fun update(todo: Todo): TodoList = edit(todo.id) { todo }
+
+    /** Swaps an undone todo with its undone neighbour [by] places away; done todos keep their slots. */
+    fun moveUndone(id: UUID, by: Int): TodoList {
+        val order = undone.toMutableList()
+        val from = order.indexOfFirst { it.id == id }
+        val to = from + by
+        if (from < 0 || to !in order.indices) return this
+        order.add(to, order.removeAt(from))
+        val next = order.iterator()
+        return copy(todos = todos.map { if (it.isDone) it else next.next() })
+    }
+
+    /** Undone todos whose reminder or deadline fell after [after], up to and including [upTo]. */
+    fun alerts(after: Instant, upTo: Instant, zone: ZoneId): List<Todo> =
+        undone.filter { todo -> todo.moments(upTo, zone).any { it > after && it <= upTo } }
+
+    /** The earliest reminder or deadline later than [now] today, else the coming midnight. */
+    fun nextAlarm(now: Instant, zone: ZoneId): Instant {
+        val midnight = now.atZone(zone).toLocalDate().plusDays(1).atStartOfDay(zone).toInstant()
+        return (undone.flatMap { it.moments(now, zone) }.filter { it > now } + midnight).min()
+    }
+
+    private fun edit(id: UUID, change: (Todo) -> Todo) = copy(todos = todos.map { if (it.id == id) change(it) else it })
+
+    private fun Todo.moments(day: Instant, zone: ZoneId) =
+        listOfNotNull(occurrence(remindAt, day, zone), occurrence(dueAt, day, zone))
 }
