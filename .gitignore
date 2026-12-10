@@ -1,0 +1,9 @@
+docs/
+.gh
+signing/
+.superpowers/
+.gradle/
+build/
+app/build/
+local.properties
+*.apk
