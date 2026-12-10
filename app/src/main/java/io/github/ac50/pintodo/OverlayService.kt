@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -86,6 +87,8 @@ class OverlayService : Service() {
             PixelFormat.TRANSLUCENT,
         ).apply {
             gravity = Gravity.TOP or Gravity.START
+            // Keep the window between the bars even when the app below hides them, as the drag clamp assumes.
+            isFitInsetsIgnoringVisibility = true
             x = model.overlayX
             y = model.overlayY
         }
@@ -146,11 +149,13 @@ class OverlayService : Service() {
                 }
                 MotionEvent.ACTION_MOVE -> follow(event)
                 MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
-                    follow(event)
+                    // Compose reports a cancel at (0, 0), so a cancelled drag stays where the last move left it.
+                    val up = event.actionMasked == MotionEvent.ACTION_UP
+                    if (up) follow(event)
                     if (moved) {
                         model.overlayX = params.x
                         model.overlayY = params.y
-                    } else if (event.actionMasked == MotionEvent.ACTION_UP) {
+                    } else if (up) {
                         model.overlayExpanded = !model.overlayExpanded
                     }
                 }
@@ -174,6 +179,8 @@ class OverlayService : Service() {
                         model.list.headline,
                         Modifier
                             .weight(1f)
+                            // At the screen's edge a drag would otherwise start the system's back gesture.
+                            .systemGestureExclusion()
                             .pointerInteropFilter(onTouchEvent = onTitle)
                             .padding(start = 12.dp, top = 12.dp, bottom = 12.dp),
                         style = MaterialTheme.typography.titleSmall,
