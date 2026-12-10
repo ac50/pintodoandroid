@@ -57,7 +57,7 @@ class TodoWidget : AppWidgetProvider() {
             setTextViewText(R.id.mark, if (todo.isDone) "✓" else "○")
             setTextViewText(R.id.title, title)
             setTextViewText(R.id.time, todo.timeLabel(model.now, model.zone).orEmpty())
-            val color = context.getColorStateList(statusColor(todo.status(model.now, model.zone)))
+            val color = statusColor(todo.status(model.now, model.zone))
             for (view in intArrayOf(R.id.mark, R.id.title, R.id.time)) setColorStateList(view, "setTextColor", color)
             setOnClickFillInIntent(R.id.mark, Intent().putExtra(EXTRA_ID, todo.id.toString()))
         }
