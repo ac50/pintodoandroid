@@ -11,6 +11,7 @@ import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
+import android.view.WindowInsets
 import android.view.WindowManager
 import android.view.WindowManager.LayoutParams
 import androidx.compose.foundation.layout.Column
@@ -107,7 +108,10 @@ class OverlayService : Service() {
         panel.destroy()
     }
 
-    /** A drag on the title moves the window, following the finger in screen coordinates; a tap expands or collapses the list. */
+    /**
+     * A drag on the title moves the window with the finger, in screen coordinates and kept between the system bars,
+     * so the position it keeps and saves is always where the window is; a tap expands or collapses the list.
+     */
     private fun titleTouches(view: View, params: LayoutParams): (MotionEvent) -> Boolean {
         val slop = ViewConfiguration.get(this).scaledTouchSlop
         var downX = 0f
@@ -115,30 +119,40 @@ class OverlayService : Service() {
         var fromX = 0
         var fromY = 0
         var moved = false
+        fun moveTo(x: Int, y: Int) {
+            val metrics = windows.currentWindowMetrics
+            val bars = metrics.windowInsets.getInsetsIgnoringVisibility(
+                WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout(),
+            )
+            params.x = x.coerceAtMost(metrics.bounds.width() - bars.left - bars.right - view.width).coerceAtLeast(0)
+            params.y = y.coerceAtMost(metrics.bounds.height() - bars.top - bars.bottom - view.height).coerceAtLeast(0)
+            windows.updateViewLayout(view, params)
+        }
+        fun follow(event: MotionEvent) {
+            val dx = event.rawX - downX
+            val dy = event.rawY - downY
+            if (hypot(dx, dy) > slop) moved = true
+            if (moved) moveTo(fromX + dx.roundToInt(), fromY + dy.roundToInt())
+        }
         return { event ->
             when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
                     downX = event.rawX
                     downY = event.rawY
+                    moveTo(params.x, params.y)
                     fromX = params.x
                     fromY = params.y
                     moved = false
                 }
-                MotionEvent.ACTION_MOVE -> {
-                    val dx = event.rawX - downX
-                    val dy = event.rawY - downY
-                    if (hypot(dx, dy) > slop) moved = true
+                MotionEvent.ACTION_MOVE -> follow(event)
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    follow(event)
                     if (moved) {
-                        params.x = fromX + dx.roundToInt()
-                        params.y = fromY + dy.roundToInt()
-                        windows.updateViewLayout(view, params)
+                        model.overlayX = params.x
+                        model.overlayY = params.y
+                    } else if (event.actionMasked == MotionEvent.ACTION_UP) {
+                        model.overlayExpanded = !model.overlayExpanded
                     }
-                }
-                MotionEvent.ACTION_UP -> if (moved) {
-                    model.overlayX = params.x
-                    model.overlayY = params.y
-                } else {
-                    model.overlayExpanded = !model.overlayExpanded
                 }
             }
             true
