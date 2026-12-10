@@ -4,6 +4,8 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.time.Instant
+import java.time.ZoneId
 import java.util.UUID
 
 class TodoListTest {
@@ -121,6 +123,14 @@ class TodoListTest {
         assertEquals(listOf("r", "d"), list.alerts(at("2026-12-09 08:59"), at("2026-12-09 09:01"), zone).map { it.title })
     }
 
+    @Test fun alertsCatchUpAcrossDays() {
+        val list = TodoList("2026-12-09", listOf(
+            Todo(title = "once", remindAt = at("2026-12-08 09:00")),
+            Todo(title = "daily", isDaily = true, remindAt = at("2026-12-01 09:00")),
+        ))
+        assertEquals(listOf("once", "daily"), list.alerts(at("2026-12-07 22:00"), at("2026-12-09 10:00"), zone).map { it.title })
+    }
+
     private fun next(vararg todos: Todo) = TodoList("2026-12-09", todos.toList()).nextAlarm(at("2026-12-09 10:00"), zone)
 
     @Test fun nextAlarmIsMidnightWhenNothingSooner() = assertEquals(at("2026-12-10 00:00"), next())
@@ -137,4 +147,15 @@ class TodoListTest {
         Todo(title = "now", dueAt = at("2026-12-09 10:00")),
         Todo(title = "done", dueAt = at("2026-12-09 11:00"), completedAt = at("2026-12-09 09:30")),
         Todo(title = "later", dueAt = at("2026-12-12 08:00"))))
+
+    /** In New York 2026-03-08 has 23 hours: at 02:00 EST (UTC-5) the clocks jump to 03:00 EDT (UTC-4). */
+    @Test fun nextAlarmFollowsDstChange() {
+        val newYork = ZoneId.of("America/New_York")
+        val daily = Todo(title = "d", isDaily = true, remindAt = Instant.parse("2026-03-01T14:00:00Z")) // 09:00 EST
+        val list = TodoList("2026-03-08", listOf(daily))
+        // From 00:00 EST the daily's 09:00 is 09:00 EDT, eight hours later.
+        assertEquals(Instant.parse("2026-03-08T13:00:00Z"), list.nextAlarm(Instant.parse("2026-03-08T05:00:00Z"), newYork))
+        // From 10:00 EDT the next alarm is midnight EDT.
+        assertEquals(Instant.parse("2026-03-09T04:00:00Z"), list.nextAlarm(Instant.parse("2026-03-08T14:00:00Z"), newYork))
+    }
 }

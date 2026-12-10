@@ -23,7 +23,7 @@ data class TodoList(val day: String, val todos: List<Todo> = emptyList()) {
 
     fun remove(id: UUID): TodoList = copy(todos = todos.filter { it.id != id })
 
-    /** Swaps an undone todo with its undone neighbour [by] places away; done todos keep their slots. */
+    /** Moves an undone todo [by] places among the undone todos; done todos keep their slots. */
     fun moveUndone(id: UUID, by: Int): TodoList {
         val order = undone.toMutableList()
         val from = order.indexOfFirst { it.id == id }
@@ -57,12 +57,14 @@ data class TodoList(val day: String, val todos: List<Todo> = emptyList()) {
  */
 fun TodoList.settle(now: Instant, zone: ZoneId): Pair<TodoList, List<String>> {
     val today = now.atZone(zone).toLocalDate()
-    val first = Stamp.parseDay(day) ?: return copy(day = today.toString()) to emptyList()
-    if (first >= today) return this to emptyList()
+    var closing = Stamp.parseDay(day) ?: return copy(day = today.toString()) to emptyList()
+    if (closing >= today) return this to emptyList()
     var open = todos
-    val lines = generateSequence(first) { it.plusDays(1) }.takeWhile { it < today }.flatMap { closing ->
-        open.filter { it.isDaily || it.isDone }.map { History.line(it, closing.toString(), zone) }
-            .also { open = open.filter { it.isDaily || !it.isDone }.map { it.copy(completedAt = null) } }
-    }.toList()
+    val lines = mutableListOf<String>()
+    while (closing < today) {
+        lines += open.filter { it.isDaily || it.isDone }.map { History.line(it, closing.toString(), zone) }
+        open = open.filter { it.isDaily || !it.isDone }.map { it.copy(completedAt = null) }
+        closing = closing.plusDays(1)
+    }
     return TodoList(today.toString(), open) to lines
 }
