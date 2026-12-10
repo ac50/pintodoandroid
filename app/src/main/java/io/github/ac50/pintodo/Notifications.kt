@@ -26,9 +26,12 @@ object Notifications {
     fun ongoing(context: Context, model: Model): Notification {
         val undone = model.list.undone
         val lines = Notification.InboxStyle()
-        for (todo in undone) {
+        // The expanded view shows at most seven lines; with more todos the seventh says how many are left.
+        val shown = undone.take(if (undone.size > 7) 6 else 7)
+        for (todo in shown) {
             lines.addLine(listOfNotNull(todo.title, todo.timeLabel(model.now, model.zone)).joinToString("  "))
         }
+        if (undone.size > shown.size) lines.addLine("…还有 ${undone.size - shown.size} 件")
         return Notification.Builder(context, ONGOING)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(model.list.headline)
@@ -37,7 +40,13 @@ object Notifications {
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setShowWhen(false)
-            .setVisibility(Notification.VISIBILITY_PUBLIC)
+            // A lock screen that hides sensitive content shows only the headline.
+            .setPublicVersion(
+                Notification.Builder(context, ONGOING)
+                    .setSmallIcon(R.drawable.ic_notification)
+                    .setContentTitle(model.list.headline)
+                    .build(),
+            )
             .setContentIntent(context.openAppIntent())
             .build()
     }
@@ -54,6 +63,8 @@ object Notifications {
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle("该做了")
             .setContentText(todos.joinToString("、") { it.title })
+            // Do Not Disturb's "Reminders" exception applies only to this category.
+            .setCategory(Notification.CATEGORY_REMINDER)
             .setAutoCancel(true)
             .setContentIntent(context.openAppIntent())
             .build()
