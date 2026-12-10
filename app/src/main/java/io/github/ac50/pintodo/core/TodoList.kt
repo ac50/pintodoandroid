@@ -50,4 +50,18 @@ data class TodoList(val day: String, val todos: List<Todo> = emptyList()) {
         listOfNotNull(occurrence(remindAt, day, zone), occurrence(dueAt, day, zone))
 }
 
-fun TodoList.settle(now: Instant, zone: ZoneId): Pair<TodoList, List<String>> = this to emptyList()
+/**
+ * Closes every day before the day of [now] and returns the history rows to append: one per daily todo
+ * for each day, and one per one-off on the day it was completed. Dailies start each new day undone.
+ */
+fun TodoList.settle(now: Instant, zone: ZoneId): Pair<TodoList, List<String>> {
+    val today = now.atZone(zone).toLocalDate()
+    val first = Stamp.parseDay(day) ?: return copy(day = today.toString()) to emptyList()
+    if (first >= today) return this to emptyList()
+    var open = todos
+    val lines = generateSequence(first) { it.plusDays(1) }.takeWhile { it < today }.flatMap { closing ->
+        open.filter { it.isDaily || it.isDone }.map { History.line(it, closing.toString(), zone) }
+            .also { open = open.filter { it.isDaily || !it.isDone }.map { it.copy(completedAt = null) } }
+    }.toList()
+    return TodoList(today.toString(), open) to lines
+}
