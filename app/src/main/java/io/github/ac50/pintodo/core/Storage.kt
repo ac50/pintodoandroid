@@ -24,7 +24,7 @@ class Storage(val directory: File) {
     fun load(): TodoList? {
         if (!stateFile.exists()) return null
         return try {
-            decode(JSONObject(stateFile.readText()))
+            decodeList(JSONObject(stateFile.readText()))
         } catch (e: Exception) {
             val stamp = Stamp.format(Instant.now(), "yyyyMMdd-HHmmss", ZoneId.systemDefault())
             stateFile.renameTo(File(directory, "todos.corrupt-$stamp.json"))
@@ -35,7 +35,7 @@ class Storage(val directory: File) {
     /** Writes the whole state atomically. */
     fun save(list: TodoList) {
         val temp = File(directory, "todos.json.tmp")
-        temp.writeText(encode(list).toString(2))
+        temp.writeText(encodeList(list).toString(2))
         Files.move(temp.toPath(), stateFile.toPath(), ATOMIC_MOVE, REPLACE_EXISTING)
     }
 
@@ -47,12 +47,12 @@ class Storage(val directory: File) {
         historyFile.appendText(lines.joinToString("") { "$it\n" })
     }
 
-    private fun decode(json: JSONObject): TodoList {
+    private fun decodeList(json: JSONObject): TodoList {
         val array = json.getJSONArray("todos")
-        return TodoList(json.getString("day"), List(array.length()) { decode(array.getJSONObject(it)) })
+        return TodoList(json.getString("day"), List(array.length()) { decodeTodo(array.getJSONObject(it)) })
     }
 
-    private fun decode(json: JSONObject) = Todo(
+    private fun decodeTodo(json: JSONObject) = Todo(
         UUID.fromString(json.getString("id")),
         json.getString("title"),
         json.getBoolean("isDaily"),
@@ -63,9 +63,9 @@ class Storage(val directory: File) {
 
     private fun JSONObject.time(key: String) = if (isNull(key)) null else Instant.parse(getString(key))
 
-    private fun encode(list: TodoList) = JSONObject().put("day", list.day).put("todos", JSONArray(list.todos.map(::encode)))
+    private fun encodeList(list: TodoList) = JSONObject().put("day", list.day).put("todos", JSONArray(list.todos.map(::encodeTodo)))
 
-    private fun encode(todo: Todo) = JSONObject().apply {
+    private fun encodeTodo(todo: Todo) = JSONObject().apply {
         put("id", todo.id.toString().uppercase())
         put("title", todo.title)
         put("isDaily", todo.isDaily)
