@@ -8,6 +8,8 @@ import java.util.UUID
 data class TodoList(val day: String, val todos: List<Todo> = emptyList()) {
     val undone: List<Todo> get() = todos.filter { !it.isDone }
     val done: List<Todo> get() = todos.filter { it.isDone }
+    /** The order every display shows: undone todos, then done ones, each in the user's order. */
+    val ordered: List<Todo> get() = undone + done
     val headline: String get() = undone.size.let { if (it == 0) "都做完了" else "还有 $it 件待办" }
 
     fun add(title: String): TodoList =

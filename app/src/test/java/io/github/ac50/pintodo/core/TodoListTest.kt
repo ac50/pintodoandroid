@@ -67,6 +67,11 @@ class TodoListTest {
         assertEquals(listOf("B", "D"), titles(list.done))
     }
 
+    @Test fun orderedPutsUndoneFirstKeepingUserOrder() {
+        val list = sample().let { it.copy(todos = it.todos.mapIndexed { i, t -> if (i == 3) t.copy(completedAt = now) else t }) }
+        assertEquals(listOf("A", "C", "B", "D"), titles(list.ordered))
+    }
+
     @Test fun moveUndoneUpSkipsDone() =
         assertEquals(listOf("C", "B", "A", "D"), titles(sample().let { it.moveUndone(it.todos[2].id, -1) }.todos))
 

@@ -53,7 +53,7 @@ fun statusColor(status: TodoStatus): Int = when (status) {
 @Composable
 fun TodoRows(model: Model, modifier: Modifier = Modifier, onOpen: ((Todo) -> Unit)? = null) {
     LazyColumn(modifier) {
-        items(model.list.undone + model.list.done, key = { it.id }) { TodoRow(model, it, onOpen) }
+        items(model.list.ordered, key = { it.id }) { TodoRow(model, it, onOpen) }
     }
 }
 
