@@ -2,6 +2,7 @@ package io.github.ac50.pintodo
 
 import android.content.Context
 import android.util.Log
+import android.widget.Toast
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -88,6 +89,7 @@ class Model(private val context: Context) {
             write()
         } catch (e: IOException) {
             Log.w("PinTodo", "Could not write the data files", e)
+            Toast.makeText(context, "保存失败", Toast.LENGTH_SHORT).show()
         }
     }
 

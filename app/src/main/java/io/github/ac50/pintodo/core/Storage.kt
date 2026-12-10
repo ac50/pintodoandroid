@@ -3,6 +3,7 @@ package io.github.ac50.pintodo.core
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
+import java.io.FileOutputStream
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption.ATOMIC_MOVE
 import java.nio.file.StandardCopyOption.REPLACE_EXISTING
@@ -35,7 +36,7 @@ class Storage(val directory: File) {
     /** Writes the whole state atomically. */
     fun save(list: TodoList) {
         val temp = File(directory, "todos.json.tmp")
-        temp.writeText(encodeList(list).toString(2))
+        write(temp, encodeList(list).toString(2))
         Files.move(temp.toPath(), stateFile.toPath(), ATOMIC_MOVE, REPLACE_EXISTING)
     }
 
@@ -43,8 +44,14 @@ class Storage(val directory: File) {
     fun appendHistory(lines: List<String>) {
         if (lines.isEmpty()) return
         // The byte-order mark makes Excel read the file as UTF-8.
-        if (!historyFile.exists()) historyFile.writeText("﻿${History.HEADER}\n")
-        historyFile.appendText(lines.joinToString("") { "$it\n" })
+        val header = if (historyFile.exists()) "" else "\uFEFF${History.HEADER}\n"
+        write(historyFile, header + lines.joinToString("") { "$it\n" }, append = true)
+    }
+
+    /** Writes [text] and waits until it is on disk, so a power loss right afterwards cannot leave the file empty. */
+    private fun write(file: File, text: String, append: Boolean = false) = FileOutputStream(file, append).use {
+        it.write(text.toByteArray())
+        it.fd.sync()
     }
 
     private fun decodeList(json: JSONObject): TodoList {
