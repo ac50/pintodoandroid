@@ -1,6 +1,7 @@
 package io.github.ac50.pintodo
 
 import android.Manifest
+import android.app.NotificationManager
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -45,17 +46,17 @@ import io.github.ac50.pintodo.ui.EditDialog
 import io.github.ac50.pintodo.ui.PinTodoTheme
 import io.github.ac50.pintodo.ui.TodoRows
 import java.io.IOException
-import java.util.UUID
 
 class MainActivity : ComponentActivity() {
     private var canOverlay by mutableStateOf(false)
-    private var editing by mutableStateOf<UUID?>(null)
+    private val askNotifications = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         setContent {
-            val askNotifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
+            // The id of the todo being edited, kept when the activity is recreated.
+            var editing by rememberSaveable { mutableStateOf<String?>(null) }
             LaunchedEffect(Unit) {
                 val granted = checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
                 if (savedInstanceState == null && !granted) askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
@@ -73,8 +74,8 @@ class MainActivity : ComponentActivity() {
                                 color = MaterialTheme.colorScheme.primary,
                             )
                         }
-                        TodoRows(model, Modifier.weight(1f)) { editing = it.id }
-                        model.list.todos.find { it.id == editing }?.let { EditDialog(model, it) { editing = null } }
+                        TodoRows(model, Modifier.weight(1f)) { editing = it.id.toString() }
+                        model.list.todos.find { it.id.toString() == editing }?.let { EditDialog(model, it) { editing = null } }
                         var draft by rememberSaveable { mutableStateOf("") }
                         OutlinedTextField(
                             draft,
@@ -114,12 +115,18 @@ class MainActivity : ComponentActivity() {
                 DropdownMenu(open, { open = false }) {
                     DropdownMenuItem(
                         { Text("悬浮窗") },
-                        { model.overlayOn = !model.overlayOn },
+                        {
+                            model.overlayOn = !model.overlayOn
+                            if (model.overlayOn) enableNotifications()
+                        },
                         trailingIcon = { Checkbox(model.overlayOn, null) },
                     )
                     DropdownMenuItem(
                         { Text("常驻通知") },
-                        { model.ongoingOn = !model.ongoingOn },
+                        {
+                            model.ongoingOn = !model.ongoingOn
+                            if (model.ongoingOn) enableNotifications()
+                        },
                         trailingIcon = { Checkbox(model.ongoingOn, null) },
                     )
                     DropdownMenuItem({ Text("导出记录…") }, {
@@ -129,6 +136,16 @@ class MainActivity : ComponentActivity() {
                     })
                 }
             }
+        }
+    }
+
+    /** When notifications are off, asks for them again if the system still shows the request, else opens their settings. */
+    private fun enableNotifications() {
+        val permission = Manifest.permission.POST_NOTIFICATIONS
+        when {
+            getSystemService(NotificationManager::class.java).areNotificationsEnabled() -> {}
+            shouldShowRequestPermissionRationale(permission) -> askNotifications.launch(permission)
+            else -> startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName))
         }
     }
 

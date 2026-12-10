@@ -7,19 +7,25 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.input.ImeAction
 import io.github.ac50.pintodo.Model
 import io.github.ac50.pintodo.core.Stamp
 import io.github.ac50.pintodo.core.Todo
@@ -31,7 +37,7 @@ import java.time.temporal.ChronoUnit
 /** Edits [todo]: the checks and times apply at once, the title when the dialog is closed or "完成" is tapped. */
 @Composable
 fun EditDialog(model: Model, todo: Todo, onClose: () -> Unit) {
-    var draft by remember(todo.id) { mutableStateOf(todo.title) }
+    var draft by rememberSaveable(todo.id) { mutableStateOf(todo.title) }
     fun close() {
         model.change { it.rename(todo.id, draft) }
         onClose()
@@ -41,7 +47,14 @@ fun EditDialog(model: Model, todo: Todo, onClose: () -> Unit) {
         title = { Text("编辑") },
         text = {
             Column {
-                OutlinedTextField(draft, { draft = it }, Modifier.fillMaxWidth(), singleLine = true)
+                OutlinedTextField(
+                    draft,
+                    { draft = it },
+                    Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                    keyboardActions = KeyboardActions(onDone = { close() }),
+                )
                 CheckRow("每天必做", todo.isDaily) { v ->
                     model.change { it.edit(todo.id) { cur -> cur.withDaily(v, Instant.now(), model.zone) } }
                 }
@@ -66,13 +79,13 @@ fun EditDialog(model: Model, todo: Todo, onClose: () -> Unit) {
 @Composable
 private fun TimeRow(model: Model, todo: Todo, label: String, time: Instant?, set: (Todo, Instant?) -> Todo) {
     val context = LocalContext.current
-    fun apply(value: Instant?) = model.change { it.edit(todo.id) { cur -> set(cur, value) } }
+    fun setTime(value: Instant?) = model.change { it.edit(todo.id) { cur -> set(cur, value) } }
     Row(verticalAlignment = Alignment.CenterVertically) {
         CheckRow(label, time != null, Modifier.weight(1f)) { v ->
-            apply(if (v) Instant.now().plus(1, ChronoUnit.HOURS).truncatedTo(ChronoUnit.MINUTES) else null)
+            setTime(if (v) Instant.now().plus(1, ChronoUnit.HOURS).truncatedTo(ChronoUnit.MINUTES) else null)
         }
         if (time != null) {
-            TextButton({ pickTime(context, time, !todo.isDaily, model.zone, ::apply) }) {
+            TextButton({ pickTime(context, time, !todo.isDaily, model.zone, ::setTime) }) {
                 Text(Stamp.format(time, if (todo.isDaily) "HH:mm" else "MM-dd HH:mm", model.zone))
             }
         }
@@ -81,8 +94,8 @@ private fun TimeRow(model: Model, todo: Todo, label: String, time: Instant?, set
 
 @Composable
 private fun CheckRow(label: String, checked: Boolean, modifier: Modifier = Modifier, onChange: (Boolean) -> Unit) {
-    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
-        Checkbox(checked, onChange)
+    Row(modifier.toggleable(checked, role = Role.Checkbox, onValueChange = onChange), verticalAlignment = Alignment.CenterVertically) {
+        Checkbox(checked, null, Modifier.minimumInteractiveComponentSize())
         Text(label)
     }
 }

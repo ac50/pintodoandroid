@@ -53,7 +53,8 @@ fun statusColor(status: TodoStatus): Int = when (status) {
 @Composable
 fun TodoRows(model: Model, modifier: Modifier = Modifier, onOpen: ((Todo) -> Unit)? = null) {
     LazyColumn(modifier) {
-        items(model.list.ordered, key = { it.id }) { TodoRow(model, it, onOpen) }
+        // No keys: a ticked row moves, and a keyed list would scroll after it.
+        items(model.list.ordered) { TodoRow(model, it, onOpen) }
     }
 }
 
