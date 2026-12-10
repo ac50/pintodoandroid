@@ -31,7 +31,6 @@ import java.time.temporal.ChronoUnit
 /** Edits [todo]: the checks and times apply at once, the title when the dialog is closed or "完成" is tapped. */
 @Composable
 fun EditDialog(model: Model, todo: Todo, onClose: () -> Unit) {
-    val context = LocalContext.current
     var draft by remember(todo.id) { mutableStateOf(todo.title) }
     fun close() {
         model.change { it.rename(todo.id, draft) }
@@ -43,24 +42,11 @@ fun EditDialog(model: Model, todo: Todo, onClose: () -> Unit) {
         text = {
             Column {
                 OutlinedTextField(draft, { draft = it }, Modifier.fillMaxWidth(), singleLine = true)
-                CheckRow("每天必做", todo.isDaily) { v -> model.change { it.update(todo.withDaily(v, Instant.now(), model.zone)) } }
-                for ((label, time, set) in listOf(
-                    Triple<String, Instant?, (Todo, Instant?) -> Todo>("提醒时间", todo.remindAt, { t, v -> t.copy(remindAt = v) }),
-                    Triple<String, Instant?, (Todo, Instant?) -> Todo>("最晚完成", todo.dueAt, { t, v -> t.copy(dueAt = v) }),
-                )) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        CheckRow(label, time != null, Modifier.weight(1f)) { v ->
-                            val value = if (v) Instant.now().plus(1, ChronoUnit.HOURS).truncatedTo(ChronoUnit.MINUTES) else null
-                            model.change { it.update(set(todo, value)) }
-                        }
-                        if (time != null) {
-                            val pattern = if (todo.isDaily) "HH:mm" else "MM-dd HH:mm"
-                            TextButton({
-                                pickTime(context, time, !todo.isDaily, model.zone) { picked -> model.change { it.update(set(todo, picked)) } }
-                            }) { Text(Stamp.format(time, pattern, model.zone)) }
-                        }
-                    }
+                CheckRow("每天必做", todo.isDaily) { v ->
+                    model.change { it.edit(todo.id) { cur -> cur.withDaily(v, Instant.now(), model.zone) } }
                 }
+                TimeRow(model, todo, "提醒时间", todo.remindAt) { cur, v -> cur.copy(remindAt = v) }
+                TimeRow(model, todo, "最晚完成", todo.dueAt) { cur, v -> cur.copy(dueAt = v) }
             }
         },
         confirmButton = {
@@ -75,6 +61,22 @@ fun EditDialog(model: Model, todo: Todo, onClose: () -> Unit) {
             }
         },
     )
+}
+
+@Composable
+private fun TimeRow(model: Model, todo: Todo, label: String, time: Instant?, set: (Todo, Instant?) -> Todo) {
+    val context = LocalContext.current
+    fun apply(value: Instant?) = model.change { it.edit(todo.id) { cur -> set(cur, value) } }
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        CheckRow(label, time != null, Modifier.weight(1f)) { v ->
+            apply(if (v) Instant.now().plus(1, ChronoUnit.HOURS).truncatedTo(ChronoUnit.MINUTES) else null)
+        }
+        if (time != null) {
+            TextButton({ pickTime(context, time, !todo.isDaily, model.zone, ::apply) }) {
+                Text(Stamp.format(time, if (todo.isDaily) "HH:mm" else "MM-dd HH:mm", model.zone))
+            }
+        }
+    }
 }
 
 @Composable

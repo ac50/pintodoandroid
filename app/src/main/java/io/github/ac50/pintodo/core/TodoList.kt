@@ -21,8 +21,6 @@ data class TodoList(val day: String, val todos: List<Todo> = emptyList()) {
 
     fun remove(id: UUID): TodoList = copy(todos = todos.filter { it.id != id })
 
-    fun update(todo: Todo): TodoList = edit(todo.id) { todo }
-
     /** Swaps an undone todo with its undone neighbour [by] places away; done todos keep their slots. */
     fun moveUndone(id: UUID, by: Int): TodoList {
         val order = undone.toMutableList()
@@ -44,7 +42,8 @@ data class TodoList(val day: String, val todos: List<Todo> = emptyList()) {
         return (undone.flatMap { it.moments(now, zone) }.filter { it > now } + midnight).min()
     }
 
-    private fun edit(id: UUID, change: (Todo) -> Todo) = copy(todos = todos.map { if (it.id == id) change(it) else it })
+    /** Applies [change] to the current todo with this id; unchanged if there is none. */
+    fun edit(id: UUID, change: (Todo) -> Todo) = copy(todos = todos.map { if (it.id == id) change(it) else it })
 
     private fun Todo.moments(day: Instant, zone: ZoneId) =
         listOfNotNull(occurrence(remindAt, day, zone), occurrence(dueAt, day, zone))

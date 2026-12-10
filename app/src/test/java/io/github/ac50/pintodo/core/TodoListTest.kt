@@ -48,12 +48,17 @@ class TodoListTest {
         assertEquals(listOf("A", "B", "D"), titles(list.remove(list.todos[2].id).todos))
     }
 
-    @Test fun updateReplacesById() {
+    @Test fun editChangesOnlyThatTodo() {
         val list = sample()
-        val changed = list.todos[2].copy(isDaily = true, dueAt = at("2026-12-09 18:00"))
-        val updated = list.update(changed)
-        assertEquals(changed, updated.todos[2])
-        assertEquals(listOf("A", "B", "C", "D"), titles(updated.todos))
+        val edited = list.edit(list.todos[2].id) { it.copy(isDaily = true, dueAt = at("2026-12-09 18:00")) }
+        assertEquals(list.todos[2].copy(isDaily = true, dueAt = at("2026-12-09 18:00")), edited.todos[2])
+        assertEquals(list.todos - list.todos[2], edited.todos - edited.todos[2])
+        assertEquals(listOf("A", "B", "C", "D"), titles(edited.todos))
+    }
+
+    @Test fun editIgnoresUnknownId() {
+        val list = sample()
+        assertEquals(list, list.edit(UUID.randomUUID()) { it.copy(title = "x") })
     }
 
     @Test fun undoneAndDoneKeepUserOrder() {
