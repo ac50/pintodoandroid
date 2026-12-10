@@ -1,3 +1,8 @@
 <resources>
     <color name="icon_background">#FF2F6FED</color>
+    <color name="todo_normal">#FF1C1B1F</color>
+    <color name="todo_reminding">#FFE65100</color>
+    <color name="todo_overdue">#FFD32F2F</color>
+    <color name="todo_done">#FF9E9E9E</color>
+    <color name="panel_background">#F2FFFFFF</color>
 </resources>
