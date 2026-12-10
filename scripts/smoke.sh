@@ -41,6 +41,13 @@ adb shell cmd statusbar expand-notifications
 sleep 2
 shot 4-notifications
 adb shell cmd statusbar collapse
+sleep 1
+tap 'text="smoke"'
+shot 5-edit
+adb shell input keyevent 4
+sleep 1
+tap 'text="✓"'
+shot 6-undone
 
 if adb logcat -b crash -d | grep -F "$app"; then
   echo "smoke: $app crashed" >&2
