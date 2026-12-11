@@ -41,11 +41,13 @@ drag() {
   swipe "$@"
   [ "$to" = "$3 $4" ] || { echo "smoke: dragging the title from $from to $3 $4 left it at $to" >&2; exit 1; }
 }
-# Opens the app, flips "贴边收起" in its menu and goes back to the home screen.
+# Opens the app, flips "贴边收起" in its menu, closes the menu, which a flip leaves open, and goes
+# back to the home screen.
 toggle_edge() {
   adb shell am start -W -n "$app/.MainActivity"
   tap 'text="⋮"'
   tap 'text="贴边收起"'
+  adb shell input keyevent 4
   adb shell input keyevent 3
   sleep 2
 }
