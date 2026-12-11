@@ -40,6 +40,7 @@ import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleRegistry
@@ -93,8 +94,8 @@ class OverlayService : Service() {
     }
 
     /**
-     * Shows the panel while the overlay is on and allowed, and removes it otherwise. A switch of modes leaves the panel
-     * where it is: into edge mode it takes the nearer edge, out of it the spot that edge gave it.
+     * Shows the panel while the overlay is on and allowed, and removes it otherwise. A switch of modes keeps the panel
+     * near where it was: into edge mode it takes the nearer edge, out of it the spot that edge gave it.
      */
     fun updateOverlay() {
         val panel = panel
@@ -103,12 +104,7 @@ class OverlayService : Service() {
             panel == null -> addPanel()
             // Only a switch places the window again: any other refresh may come in the middle of a drag.
             model.edgeOn != edged -> with(panel) {
-                if (model.edgeOn) {
-                    moveTo(view, params, params.x, params.y)
-                    hug(view, params.x)
-                } else {
-                    model.overlayX = edgeLeft(view)
-                }
+                if (model.edgeOn) hug(view, params.x) else model.overlayX = edgeLeft(view)
                 place(params)
                 windows.updateViewLayout(view, params)
             }
@@ -146,7 +142,10 @@ class OverlayService : Service() {
         panel.destroy()
     }
 
-    /** Places the window as its mode says: against its edge, or at the remembered x; at the remembered y in both. */
+    /**
+     * Sets [params] to where the window's mode puts it: against its edge, or at the remembered x; at the remembered y
+     * in both. The caller applies them.
+     */
     private fun place(params: LayoutParams) {
         edged = model.edgeOn
         params.gravity = Gravity.TOP or if (edged && right) Gravity.RIGHT else Gravity.LEFT
@@ -174,7 +173,7 @@ class OverlayService : Service() {
     /** Where the window's left is while it hugs its edge, measured as [moveTo] does. */
     private fun edgeLeft(view: View): Int = if (right) area().width - view.width else 0
 
-    /** Hugs the edge nearer to the window with its left at [left], and remembers which. */
+    /** Picks the edge nearer to the window when its left is at [left], and remembers it; the window does not move. */
     private fun hug(view: View, left: Int) {
         right = hugsRight(left, view.width, area().width)
         model.overlayRight = right
@@ -255,13 +254,17 @@ class OverlayService : Service() {
                             .systemGestureExclusion()
                             .pointerInteropFilter(onTouchEvent = onTitle)
                             .padding(start = 12.dp, top = 12.dp, bottom = 12.dp),
+                        overflow = TextOverflow.Ellipsis,
+                        maxLines = 1,
                         style = MaterialTheme.typography.titleSmall,
                     )
+                    // Narrower than Material's 58dp: beside both, the headline keeps its one line with a two-digit count too.
+                    val narrow = Modifier.width(48.dp)
                     TextButton({
                         startActivity(Intent(this@OverlayService, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                    }) { Text("＋") }
+                    }, narrow) { Text("＋") }
                     if (model.edgeOn) {
-                        TextButton({ model.overlayExpanded = false }, Modifier.semantics { contentDescription = "折叠" }) {
+                        TextButton({ model.overlayExpanded = false }, narrow.semantics { contentDescription = "折叠" }) {
                             Text(if (right) "›" else "‹")
                         }
                     }
@@ -289,6 +292,7 @@ class OverlayService : Service() {
                     }
                 }
                 .pointerInteropFilter {
+                    // On the touch itself: a swipe in from the edge opens it just as a tap does.
                     if (it.actionMasked == MotionEvent.ACTION_DOWN) model.overlayExpanded = true
                     true
                 },
