@@ -45,7 +45,7 @@ data class TodoList(val day: String, val todos: List<Todo> = emptyList()) {
     }
 
     /** The most pressing status among the undone todos: overdue, then reminding, else normal. */
-    fun attention(now: Instant, zone: ZoneId): TodoStatus = TodoStatus.NORMAL
+    fun attention(now: Instant, zone: ZoneId): TodoStatus = undone.maxOfOrNull { it.status(now, zone) } ?: TodoStatus.NORMAL
 
     /** Applies [change] to the current todo with this id; unchanged if there is none. */
     fun edit(id: UUID, change: (Todo) -> Todo) = copy(todos = todos.map { if (it.id == id) change(it) else it })
