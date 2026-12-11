@@ -158,4 +158,21 @@ class TodoListTest {
         // From 10:00 EDT the next alarm is midnight EDT.
         assertEquals(Instant.parse("2026-03-09T04:00:00Z"), list.nextAlarm(Instant.parse("2026-03-08T14:00:00Z"), newYork))
     }
+
+    private fun attention(vararg todos: Todo) =
+        TodoList("2026-12-09", todos.toList()).attention(at("2026-12-09 10:00"), zone)
+
+    @Test fun attentionIsNormalWhenNothingHasComeDue() {
+        assertEquals(TodoStatus.NORMAL, attention())
+        assertEquals(TodoStatus.NORMAL, attention(Todo(title = "later", remindAt = at("2026-12-09 11:00"))))
+    }
+
+    @Test fun attentionIsRemindingOnceAReminderHasCome() = assertEquals(TodoStatus.REMINDING,
+        attention(Todo(title = "plain"), Todo(title = "r", remindAt = at("2026-12-09 09:00"))))
+
+    @Test fun attentionPrefersOverdue() = assertEquals(TodoStatus.OVERDUE,
+        attention(Todo(title = "r", remindAt = at("2026-12-09 09:00")), Todo(title = "d", dueAt = at("2026-12-09 09:30"))))
+
+    @Test fun attentionIgnoresDone() = assertEquals(TodoStatus.NORMAL,
+        attention(Todo(title = "d", dueAt = at("2026-12-09 09:30"), completedAt = at("2026-12-09 09:45"))))
 }
