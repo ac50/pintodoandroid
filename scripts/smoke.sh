@@ -1,9 +1,9 @@
 #!/bin/sh
 # Installs the APK given as $1 on the running emulator, adds and completes a todo in the app
 # and in the floating panel, collapses the panel, drags it (also past the screen's corner) and
-# restores it, then in edge mode folds it into a tab, unfolds it, moves it to the other edge,
-# restores it and leaves the mode, takes screenshots into screenshots/, and fails if the app
-# crashed or is not running.
+# restores it, then in edge mode folds it into a tab, unfolds it, leaves the mode and comes back,
+# moves it to the other edge, restores it and leaves the mode, takes screenshots into screenshots/,
+# and fails if the app crashed or is not running.
 set -eu
 apk=$1
 app=io.github.ac50.pintodo
@@ -129,6 +129,15 @@ set -- $panel $size
 [ "$3" -eq "$5" ] || { echo "smoke: the unfolded panel at $panel is not on the right edge of the $size screen" >&2; exit 1; }
 tap 'content-desc="折叠"'
 tab_at "$tab"
+# Switched off with the tab on the right, edge mode leaves the panel open where it unfolded, whole
+# on the screen; switched on again, it brings the tab back.
+toggle_edge
+shot 12-edge-off-right
+bounds 'text="smoke"' > /dev/null
+now=$(bounds "package=\"$app\"")
+[ "$now" = "$panel" ] || { echo "smoke: with edge mode off, the panel at $now is not where it unfolded on the right edge, at $panel" >&2; exit 1; }
+toggle_edge
+tab_at "$tab"
 # Dragged into the left half, the panel goes to the left edge, and a tap on its title folds it there.
 tap 'content-desc="展开待办"'
 from=$(centre 'text="都做完了"')
@@ -136,23 +145,24 @@ swipe $from 200 ${from#* }
 panel=$(bounds "package=\"$app\"")
 [ "${panel%% *}" -eq 0 ] || { echo "smoke: dragged into the left half, the panel at $panel is not on the left edge" >&2; exit 1; }
 tap 'text="都做完了"'
-shot 12-edge-left
+shot 13-edge-left
 tab=$(bounds 'content-desc="展开待办"')
 [ "${tab%% *}" -eq 0 ] || { echo "smoke: the tab at $tab is not on the left edge" >&2; exit 1; }
 adb shell am force-stop "$app"
 adb shell am start -W -n "$app/.MainActivity"
 adb shell input keyevent 3
 sleep 2
-shot 13-edge-restored
+shot 14-edge-restored
 tab_at "$tab"
 # Switched off, edge mode leaves the panel open where the tab was, without its fold button.
+folded=$(bounds "package=\"$app\"")
 toggle_edge
-shot 14-edge-off
+shot 15-edge-off
 bounds 'text="smoke"' > /dev/null
 panel=$(bounds "package=\"$app\"")
-set -- $panel $size
-[ "$1" -eq 0 ] && [ "$2" -ge 0 ] && [ "$3" -le "$5" ] && [ "$4" -le "$6" ] \
-  || { echo "smoke: with edge mode off, the panel at $panel is not on the left of the $size screen" >&2; exit 1; }
+set -- $panel $size $folded
+[ "$1" -eq 0 ] && [ "$2" -eq "$8" ] && [ "$3" -le "$5" ] && [ "$4" -le "$6" ] \
+  || { echo "smoke: with edge mode off, the panel at $panel is not on the left of the $size screen with its top where the tab's window at $folded had it" >&2; exit 1; }
 if (bounds 'content-desc="折叠"') > /dev/null 2>&1; then
   echo "smoke: with edge mode off, the panel still has its fold button" >&2
   exit 1
