@@ -7,6 +7,7 @@ import android.graphics.PixelFormat
 import android.os.IBinder
 import android.provider.Settings
 import android.util.Log
+import android.util.Size
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
@@ -14,10 +15,12 @@ import android.view.ViewConfiguration
 import android.view.WindowInsets
 import android.view.WindowManager
 import android.view.WindowManager.LayoutParams
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.systemGestureExclusion
@@ -26,11 +29,17 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInteropFilter
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleRegistry
@@ -38,8 +47,11 @@ import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
+import io.github.ac50.pintodo.core.TodoStatus
+import io.github.ac50.pintodo.core.hugsRight
 import io.github.ac50.pintodo.ui.PinTodoTheme
 import io.github.ac50.pintodo.ui.TodoRows
+import io.github.ac50.pintodo.ui.statusColor
 import kotlin.math.hypot
 import kotlin.math.roundToInt
 
@@ -48,11 +60,18 @@ class OverlayService : Service() {
     private val windows by lazy { getSystemService(WindowManager::class.java) }
     private var panel: Panel? = null
 
+    /** In edge mode, whether the panel hugs the right edge of the screen and not the left. */
+    private var right by mutableStateOf(false)
+
+    /** Whether the window was last placed for edge mode. */
+    private var edged = false
+
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onCreate() {
         super.onCreate()
         instance = this
+        right = model.overlayRight
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -73,9 +92,27 @@ class OverlayService : Service() {
         super.onDestroy()
     }
 
-    /** Shows the panel while the overlay is on and allowed, and removes it otherwise. */
+    /**
+     * Shows the panel while the overlay is on and allowed, and removes it otherwise. A switch of modes leaves the panel
+     * where it is: into edge mode it takes the nearer edge, out of it the spot that edge gave it.
+     */
     fun updateOverlay() {
-        if (!model.overlayOn || !Settings.canDrawOverlays(this)) removePanel() else if (panel == null) addPanel()
+        val panel = panel
+        when {
+            !model.overlayOn || !Settings.canDrawOverlays(this) -> removePanel()
+            panel == null -> addPanel()
+            // Only a switch places the window again: any other refresh may come in the middle of a drag.
+            model.edgeOn != edged -> with(panel) {
+                if (model.edgeOn) {
+                    moveTo(view, params, params.x, params.y)
+                    hug(view, params.x)
+                } else {
+                    model.overlayX = edgeLeft(view)
+                }
+                place(params)
+                windows.updateViewLayout(view, params)
+            }
+        }
     }
 
     private fun addPanel() {
@@ -86,16 +123,14 @@ class OverlayService : Service() {
             LayoutParams.FLAG_NOT_FOCUSABLE,
             PixelFormat.TRANSLUCENT,
         ).apply {
-            gravity = Gravity.TOP or Gravity.START
             // Keep the window between the bars even when the app below hides them, as the drag clamp assumes.
             isFitInsetsIgnoringVisibility = true
-            x = model.overlayX
-            y = model.overlayY
         }
+        place(params)
         val view = ComposeView(this)
         val onTitle = titleTouches(view, params)
         view.setContent { PinTodoTheme { Content(onTitle) } }
-        val panel = Panel(view)
+        val panel = Panel(view, params)
         try {
             windows.addView(view, params)
             this.panel = panel
@@ -111,9 +146,44 @@ class OverlayService : Service() {
         panel.destroy()
     }
 
+    /** Places the window as its mode says: against its edge, or at the remembered x; at the remembered y in both. */
+    private fun place(params: LayoutParams) {
+        edged = model.edgeOn
+        params.gravity = Gravity.TOP or if (edged && right) Gravity.RIGHT else Gravity.LEFT
+        params.x = if (edged) 0 else model.overlayX
+        params.y = model.overlayY
+    }
+
+    /** The size of the area between the system bars, in which the window's x and y are measured. */
+    private fun area(): Size {
+        val metrics = windows.currentWindowMetrics
+        val bars = metrics.windowInsets.getInsetsIgnoringVisibility(
+            WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout(),
+        )
+        return Size(metrics.bounds.width() - bars.left - bars.right, metrics.bounds.height() - bars.top - bars.bottom)
+    }
+
+    /** Moves the window to [x], [y] from the area's top left, kept inside the area, so its position is where it is. */
+    private fun moveTo(view: View, params: LayoutParams, x: Int, y: Int) {
+        val area = area()
+        params.x = x.coerceAtMost(area.width - view.width).coerceAtLeast(0)
+        params.y = y.coerceAtMost(area.height - view.height).coerceAtLeast(0)
+        windows.updateViewLayout(view, params)
+    }
+
+    /** Where the window's left is while it hugs its edge, measured as [moveTo] does. */
+    private fun edgeLeft(view: View): Int = if (right) area().width - view.width else 0
+
+    /** Hugs the edge nearer to the window with its left at [left], and remembers which. */
+    private fun hug(view: View, left: Int) {
+        right = hugsRight(left, view.width, area().width)
+        model.overlayRight = right
+    }
+
     /**
      * A drag on the title moves the window with the finger, in screen coordinates and kept between the system bars,
      * so the position it keeps and saves is always where the window is; a tap expands or collapses the list.
+     * In edge mode every touch ends with the window against an edge again: the nearer one after a drag.
      */
     private fun titleTouches(view: View, params: LayoutParams): (MotionEvent) -> Boolean {
         val slop = ViewConfiguration.get(this).scaledTouchSlop
@@ -122,27 +192,23 @@ class OverlayService : Service() {
         var fromX = 0
         var fromY = 0
         var moved = false
-        fun moveTo(x: Int, y: Int) {
-            val metrics = windows.currentWindowMetrics
-            val bars = metrics.windowInsets.getInsetsIgnoringVisibility(
-                WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout(),
-            )
-            params.x = x.coerceAtMost(metrics.bounds.width() - bars.left - bars.right - view.width).coerceAtLeast(0)
-            params.y = y.coerceAtMost(metrics.bounds.height() - bars.top - bars.bottom - view.height).coerceAtLeast(0)
-            windows.updateViewLayout(view, params)
-        }
         fun follow(event: MotionEvent) {
             val dx = event.rawX - downX
             val dy = event.rawY - downY
             if (hypot(dx, dy) > slop) moved = true
-            if (moved) moveTo(fromX + dx.roundToInt(), fromY + dy.roundToInt())
+            if (moved) moveTo(view, params, fromX + dx.roundToInt(), fromY + dy.roundToInt())
         }
         return { event ->
             when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
                     downX = event.rawX
                     downY = event.rawY
-                    moveTo(params.x, params.y)
+                    if (model.edgeOn) {
+                        // The same place, measured from the left as the drag needs.
+                        params.gravity = Gravity.TOP or Gravity.LEFT
+                        params.x = edgeLeft(view)
+                    }
+                    moveTo(view, params, params.x, params.y)
                     fromX = params.x
                     fromY = params.y
                     moved = false
@@ -153,10 +219,15 @@ class OverlayService : Service() {
                     val up = event.actionMasked == MotionEvent.ACTION_UP
                     if (up) follow(event)
                     if (moved) {
-                        model.overlayX = params.x
+                        if (model.edgeOn) hug(view, params.x) else model.overlayX = params.x
                         model.overlayY = params.y
                     } else if (up) {
                         model.overlayExpanded = !model.overlayExpanded
+                    }
+                    if (model.edgeOn) {
+                        // After a tap too: left as the drag measures it, the window would not keep to its edge when it folds.
+                        place(params)
+                        windows.updateViewLayout(view, params)
                     }
                 }
             }
@@ -166,6 +237,7 @@ class OverlayService : Service() {
 
     @Composable
     private fun Content(onTitle: (MotionEvent) -> Boolean) {
+        if (model.edgeOn && !model.overlayExpanded) return Tab()
         Surface(
             Modifier.padding(6.dp),
             shape = RoundedCornerShape(12.dp),
@@ -188,9 +260,47 @@ class OverlayService : Service() {
                     TextButton({
                         startActivity(Intent(this@OverlayService, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                     }) { Text("＋") }
+                    if (model.edgeOn) {
+                        TextButton({ model.overlayExpanded = false }, Modifier.semantics { contentDescription = "折叠" }) {
+                            Text(if (right) "›" else "‹")
+                        }
+                    }
                 }
                 if (model.overlayExpanded) TodoRows(model, Modifier.heightIn(max = 240.dp))
             }
+        }
+    }
+
+    /** The panel folded in edge mode: a bar on the edge, as high up as the panel, in the colour of what needs attention. */
+    @Composable
+    private fun Tab() {
+        val status = model.list.attention(model.now, model.zone)
+        Box(
+            Modifier
+                .padding(top = 6.dp)
+                .size(24.dp, 64.dp)
+                // A swipe in from the screen's edge would otherwise be the system's back gesture.
+                .systemGestureExclusion()
+                .semantics {
+                    contentDescription = "展开待办"
+                    onClick {
+                        model.overlayExpanded = true
+                        true
+                    }
+                }
+                .pointerInteropFilter {
+                    if (it.actionMasked == MotionEvent.ACTION_DOWN) model.overlayExpanded = true
+                    true
+                },
+            contentAlignment = if (right) Alignment.CenterEnd else Alignment.CenterStart,
+        ) {
+            Surface(
+                Modifier.size(8.dp, 64.dp),
+                shape = if (right) RoundedCornerShape(topStart = 4.dp, bottomStart = 4.dp)
+                else RoundedCornerShape(topEnd = 4.dp, bottomEnd = 4.dp),
+                color = colorResource(if (status == TodoStatus.NORMAL) R.color.todo_done else statusColor(status)),
+                shadowElevation = 2.dp,
+            ) {}
         }
     }
 
@@ -215,7 +325,7 @@ class OverlayService : Service() {
 }
 
 /** A window's view with the lifecycle and saved state Compose needs outside an activity; resumed until [destroy]. */
-private class Panel(val view: ComposeView) : SavedStateRegistryOwner {
+private class Panel(val view: ComposeView, val params: LayoutParams) : SavedStateRegistryOwner {
     override val lifecycle = LifecycleRegistry(this)
     private val saved = SavedStateRegistryController.create(this)
     override val savedStateRegistry = saved.savedStateRegistry

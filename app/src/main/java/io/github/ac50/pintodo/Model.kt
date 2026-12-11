@@ -25,12 +25,16 @@ class Model(private val context: Context) {
     var overlayOn by stored("overlayOn", true)
     var ongoingOn by stored("ongoingOn", true)
     var overlayExpanded by stored("overlayExpanded", true)
+    var edgeOn by stored("edgeOn", false)
     var overlayX: Int
         get() = prefs.getInt("overlayX", 0)
         set(value) = prefs.edit().putInt("overlayX", value).apply()
     var overlayY: Int
         get() = prefs.getInt("overlayY", 300)
         set(value) = prefs.edit().putInt("overlayY", value).apply()
+    var overlayRight: Boolean
+        get() = prefs.getBoolean("overlayRight", false)
+        set(value) = prefs.edit().putBoolean("overlayRight", value).apply()
 
     var list by mutableStateOf(storage.load() ?: TodoList(Stamp.day(Instant.now(), zone)))
         private set

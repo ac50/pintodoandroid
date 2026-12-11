@@ -122,6 +122,14 @@ class MainActivity : ComponentActivity() {
                         trailingIcon = { Checkbox(model.overlayOn, null) },
                     )
                     DropdownMenuItem(
+                        { Text("贴边收起") },
+                        {
+                            model.edgeOn = !model.edgeOn
+                            model.overlayExpanded = !model.edgeOn
+                        },
+                        trailingIcon = { Checkbox(model.edgeOn, null) },
+                    )
+                    DropdownMenuItem(
                         { Text("常驻通知") },
                         {
                             model.ongoingOn = !model.ongoingOn

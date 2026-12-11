@@ -1,7 +1,9 @@
 #!/bin/sh
 # Installs the APK given as $1 on the running emulator, adds and completes a todo in the app
 # and in the floating panel, collapses the panel, drags it (also past the screen's corner) and
-# restores it, takes screenshots into screenshots/, and fails if the app crashed or is not running.
+# restores it, then in edge mode folds it into a tab, unfolds it, moves it to the other edge,
+# restores it and leaves the mode, takes screenshots into screenshots/, and fails if the app
+# crashed or is not running.
 set -eu
 apk=$1
 app=io.github.ac50.pintodo
@@ -38,6 +40,19 @@ drag() {
   set -- $from $(( ${from% *} + $1 )) $(( ${from#* } + $2 ))
   swipe "$@"
   [ "$to" = "$3 $4" ] || { echo "smoke: dragging the title from $from to $3 $4 left it at $to" >&2; exit 1; }
+}
+# Opens the app, flips "贴边收起" in its menu and goes back to the home screen.
+toggle_edge() {
+  adb shell am start -W -n "$app/.MainActivity"
+  tap 'text="⋮"'
+  tap 'text="贴边收起"'
+  adb shell input keyevent 3
+  sleep 2
+}
+# Fails unless the edge tab is at the bounds $1.
+tab_at() {
+  now=$(bounds 'content-desc="展开待办"')
+  [ "$now" = "$1" ] || { echo "smoke: the tab is at $now, not back at $1" >&2; exit 1; }
 }
 shot() { adb exec-out screencap -p > "screenshots/$1.png"; }
 
@@ -97,6 +112,51 @@ adb shell input keyevent 3
 sleep 2
 shot 9-restored
 [ "$(centre 'text="都做完了"')" = "$to" ] || { echo "smoke: the panel did not come back where it was" >&2; exit 1; }
+
+# Edge mode, switched on with the panel in the right half, folds it into a tab on the right edge.
+toggle_edge
+shot 10-edge-tab
+tab=$(bounds 'content-desc="展开待办"')
+set -- $tab $size
+[ "$3" -eq "$5" ] || { echo "smoke: the tab at $tab is not on the right edge of the $size screen" >&2; exit 1; }
+# A swipe in from the tab unfolds the panel on that edge, and its fold button brings the tab back.
+at=$(centre 'content-desc="展开待办"')
+adb shell input swipe $at $(( ${at% *} - 300 )) ${at#* } 300
+sleep 2
+shot 11-edge-open
+panel=$(bounds "package=\"$app\"")
+set -- $panel $size
+[ "$3" -eq "$5" ] || { echo "smoke: the unfolded panel at $panel is not on the right edge of the $size screen" >&2; exit 1; }
+tap 'content-desc="折叠"'
+tab_at "$tab"
+# Dragged into the left half, the panel goes to the left edge, and a tap on its title folds it there.
+tap 'content-desc="展开待办"'
+from=$(centre 'text="都做完了"')
+swipe $from 200 ${from#* }
+panel=$(bounds "package=\"$app\"")
+[ "${panel%% *}" -eq 0 ] || { echo "smoke: dragged into the left half, the panel at $panel is not on the left edge" >&2; exit 1; }
+tap 'text="都做完了"'
+shot 12-edge-left
+tab=$(bounds 'content-desc="展开待办"')
+[ "${tab%% *}" -eq 0 ] || { echo "smoke: the tab at $tab is not on the left edge" >&2; exit 1; }
+adb shell am force-stop "$app"
+adb shell am start -W -n "$app/.MainActivity"
+adb shell input keyevent 3
+sleep 2
+shot 13-edge-restored
+tab_at "$tab"
+# Switched off, edge mode leaves the panel open where the tab was, without its fold button.
+toggle_edge
+shot 14-edge-off
+bounds 'text="smoke"' > /dev/null
+panel=$(bounds "package=\"$app\"")
+set -- $panel $size
+[ "$1" -eq 0 ] && [ "$2" -ge 0 ] && [ "$3" -le "$5" ] && [ "$4" -le "$6" ] \
+  || { echo "smoke: with edge mode off, the panel at $panel is not on the left of the $size screen" >&2; exit 1; }
+if (bounds 'content-desc="折叠"') > /dev/null 2>&1; then
+  echo "smoke: with edge mode off, the panel still has its fold button" >&2
+  exit 1
+fi
 
 if adb logcat -b crash -d | grep -F "$app"; then
   echo "smoke: $app crashed" >&2
