@@ -125,4 +125,38 @@ class BoardTest {
         val after = abc().commit(id(1), opened, opened.copy(remindAt = at("2026-12-12 18:00:37")), now)
         assertEquals(at("2026-12-12 18:00"), after.todo(id(1))!!.remindAt)
     }
+
+    private val tickNow = at("2026-12-12 09:00:30")
+
+    @Test fun toggleTicksADailyDoneYesterday() {
+        val board = Board(listOf(todo(1, "V", completedAt = at("2026-12-11 20:00")).copy(isDaily = true)))
+        val after = board.toggle(id(1), tickNow, zone)
+        assertEquals(WireTime.second(tickNow), after.todo(id(1))!!.completedAt)
+        val row = after.result(RecordKey(id(1), "2026-12-12"))!!
+        assertEquals(WireTime.second(tickNow), row.completedAt)
+    }
+
+    @Test fun toggleUnticksAOneOffDoneToday() {
+        val done = at("2026-12-12 08:00")
+        val row = DayResult(id(1), "2026-12-12", "T1", false, 2, 2, null, null, done)
+        val board = Board(listOf(todo(1, "V", completedAt = done)), listOf(row))
+        val after = board.toggle(id(1), tickNow, zone)
+        assertEquals(null, after.todo(id(1))!!.completedAt)
+        val changed = after.result(RecordKey(id(1), "2026-12-12"))!!
+        assertEquals(null, changed.completedAt)
+        assertTrue(ResultField.COMPLETED_AT in changed.pending)
+        assertEquals(1, after.results.size)
+    }
+
+    @Test fun tickOnADeletedTodoChangesNothing() {
+        val board = Board(listOf(todo(1, "V").copy(deletedAt = at("2026-12-12 08:00"))))
+        assertEquals(board, board.tick(id(1), tickNow, zone))
+        assertEquals(board, board.untick(id(1), tickNow, zone))
+        assertEquals(board, board.toggle(id(1), tickNow, zone))
+    }
+
+    @Test fun untickOfAnEarlierDayChangesNothing() {
+        val board = Board(listOf(todo(1, "V", completedAt = at("2026-12-11 20:00"))))
+        assertEquals(board, board.untick(id(1), tickNow, zone))
+    }
 }
