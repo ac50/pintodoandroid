@@ -21,9 +21,7 @@ data class Todo(
     val stamps: Map<TodoField, Long> = TodoField.ZERO_STAMPS, // always all nine keys
     val pending: Set<TodoField> = emptySet(), // fields changed here and not uploaded yet
     val rejected: Boolean = false, // the server refused the record
-) {
-    val isDone: Boolean get() = completedAt != null
-}
+)
 
 enum class TodoStatus { NORMAL, REMINDING, OVERDUE, DONE }
 
@@ -40,11 +38,6 @@ fun Todo.status(now: Instant, zone: ZoneId): TodoStatus = when {
     occurrence(remindAt, now, zone)?.let { it <= now } == true -> TodoStatus.REMINDING
     else -> TodoStatus.NORMAL
 }
-
-/** Turning daily off moves the times onto the day of [now]. */
-fun Todo.withDaily(daily: Boolean, now: Instant, zone: ZoneId): Todo =
-    if (isDaily && !daily) copy(isDaily = false, remindAt = occurrence(remindAt, now, zone), dueAt = occurrence(dueAt, now, zone))
-    else copy(isDaily = daily)
 
 /** The time shown at the end of a row: due time, else remind time; `null` when neither is set. */
 fun Todo.timeLabel(now: Instant, zone: ZoneId): String? {

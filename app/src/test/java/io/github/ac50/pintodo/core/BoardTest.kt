@@ -313,4 +313,60 @@ class BoardTest {
         assertEquals(1797040800000, a.stamps[TodoField.REMIND_AT])
         assertFalse(a.isDaily)
     }
+
+    private fun oldHasAlert(todo: Todo, after: String, upTo: String) =
+        Board(todos = listOf(todo)).alerts(at(after), at(upTo), zone).isNotEmpty()
+
+    private fun oldNext(vararg todos: Todo) = Board(todos = todos.toList()).nextAlarm(at("2026-12-09 10:00"), zone)
+
+    private fun oldAttention(vararg todos: Todo) = Board(todos = todos.toList()).attention(at("2026-12-09 10:00"), zone)
+
+    @Test fun alertsWindowIsExclusiveAtLastInclusiveAtNow() {
+        val todo = Todo(title = "r", remindAt = at("2026-12-09 09:00"))
+        assertEquals(false, oldHasAlert(todo, "2026-12-09 08:58", "2026-12-09 08:59"))
+        assertEquals(true, oldHasAlert(todo, "2026-12-09 08:59", "2026-12-09 09:00"))
+        assertEquals(false, oldHasAlert(todo, "2026-12-09 09:00", "2026-12-09 09:01"))
+    }
+
+    @Test fun alertsOnDueTime() =
+        assertEquals(true, oldHasAlert(Todo(title = "d", dueAt = at("2026-12-09 18:00")), "2026-12-09 17:59", "2026-12-09 18:00"))
+
+    @Test fun alertsSkipDone() {
+        val todo = Todo(title = "d", dueAt = at("2026-12-09 18:00"), completedAt = at("2026-12-09 12:00"))
+        assertEquals(false, oldHasAlert(todo, "2026-12-09 17:59", "2026-12-09 18:00"))
+    }
+
+    @Test fun alertsDailyUseDayOfNow() =
+        assertEquals(true, oldHasAlert(Todo(title = "r", isDaily = true, remindAt = at("2026-12-01 09:00")), "2026-12-09 08:59", "2026-12-09 09:00"))
+
+    @Test fun nextAlarmSkipsPastNowDoneAndLaterDays() = assertEquals(at("2026-12-10 00:00"), oldNext(
+        Todo(title = "past daily", isDaily = true, remindAt = at("2026-12-01 09:00")),
+        Todo(title = "now", dueAt = at("2026-12-09 10:00")),
+        Todo(title = "done", dueAt = at("2026-12-09 11:00"), completedAt = at("2026-12-09 09:30")),
+        Todo(title = "later", dueAt = at("2026-12-12 08:00"))))
+
+    /** In New York 2026-03-08 has 23 hours: at 02:00 EST (UTC-5) the clocks jump to 03:00 EDT (UTC-4). */
+    @Test fun nextAlarmFollowsDstChange() {
+        val newYork = ZoneId.of("America/New_York")
+        val daily = Todo(title = "d", isDaily = true, remindAt = Instant.parse("2026-03-01T14:00:00Z")) // 09:00 EST
+        val list = Board(todos = listOf(daily))
+        // From 00:00 EST the daily's 09:00 is 09:00 EDT, eight hours later.
+        assertEquals(Instant.parse("2026-03-08T13:00:00Z"), list.nextAlarm(Instant.parse("2026-03-08T05:00:00Z"), newYork))
+        // From 10:00 EDT the next alarm is midnight EDT.
+        assertEquals(Instant.parse("2026-03-09T04:00:00Z"), list.nextAlarm(Instant.parse("2026-03-08T14:00:00Z"), newYork))
+    }
+
+    @Test fun attentionIsNormalWhenNothingIsDue() {
+        assertEquals(TodoStatus.NORMAL, oldAttention())
+        assertEquals(TodoStatus.NORMAL, oldAttention(Todo(title = "later", remindAt = at("2026-12-09 11:00"))))
+    }
+
+    @Test fun attentionIsRemindingOnceAReminderHasPassed() = assertEquals(TodoStatus.REMINDING,
+        oldAttention(Todo(title = "plain"), Todo(title = "r", remindAt = at("2026-12-09 09:00"))))
+
+    @Test fun attentionOverdueWinsOverReminding() = assertEquals(TodoStatus.OVERDUE,
+        oldAttention(Todo(title = "r", remindAt = at("2026-12-09 09:00")), Todo(title = "d", dueAt = at("2026-12-09 09:30"))))
+
+    @Test fun attentionIgnoresDoneTodos() = assertEquals(TodoStatus.NORMAL,
+        oldAttention(Todo(title = "d", dueAt = at("2026-12-09 09:30"), completedAt = at("2026-12-09 09:45"))))
 }
