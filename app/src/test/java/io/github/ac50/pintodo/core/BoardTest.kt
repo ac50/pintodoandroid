@@ -1,6 +1,8 @@
 package io.github.ac50.pintodo.core
 
+import org.json.JSONObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.Instant
@@ -165,5 +167,85 @@ class BoardTest {
         assertTrue(closed.results.isEmpty())
         assertEquals("2026-12-11", closed.state.lastClosedDay)
         assertEquals(closed, closed.closeDays(at("2026-12-12 09:00"), zone))
+    }
+
+    private fun titlePending(todo: Todo) = todo.copy(pending = setOf(TodoField.TITLE))
+
+    private fun pendingRow(n: Int, day: String) =
+        DayResult(id(n), day, "T$n", false, 2, 2, null, null, null, pending = setOf(ResultField.COMPLETED_AT))
+
+    @Test fun outgoingStopsAtTheLimitAndSkipsRejected() {
+        val refused = titlePending(todo(0, "V")).copy(rejected = true)
+        val board = Board(listOf(refused) + (1..250).map { titlePending(Todo(id = UUID(0, it.toLong()), title = "T$it")) })
+        val batch = board.outgoing()
+        assertEquals(200, batch.todos.size)
+        assertTrue(batch.todos.none { it.id == refused.id })
+        assertEquals(board.todos.subList(1, 201), batch.todos)
+        assertEquals(200, batch.sent.size)
+    }
+
+    @Test fun outgoingKeepsATodoWithItsResults() {
+        val t1 = titlePending(todo(1, "F"))
+        val t2 = titlePending(todo(2, "V"))
+        val rows = listOf(
+            pendingRow(2, "2026-12-10"), pendingRow(2, "2026-12-11"), pendingRow(1, "2026-12-10"), pendingRow(1, "2026-12-11"),
+        )
+        val batch = Board(listOf(t1, t2), rows).outgoing(limit = 3)
+        assertEquals(listOf(t1), batch.todos)
+        assertEquals(rows.drop(2), batch.results)
+    }
+
+    @Test fun outgoingRemembersTheStampsSent() {
+        val t = titlePending(todo(1, "V")).let { it.copy(stamps = it.stamps + (TodoField.TITLE to 7L)) }
+        val stamps = mapOf(
+            "title" to 7L, "isDaily" to 0L, "remindAt" to 0L, "dueAt" to 0L, "completedAt" to 0L,
+            "urgency" to 0L, "importance" to 0L, "position" to 0L, "deletedAt" to 0L,
+        )
+        assertEquals(listOf(SentRecord(t.key, stamps)), Board(listOf(t)).outgoing().sent)
+    }
+
+    @Test fun rejectedEntriesAreReadLeniently() {
+        val a = UUID.fromString("0F6B0000-0000-4000-8000-0000000000AB")
+        val json = JSONObject(
+            """{"epoch": "e1", "seq": 3, "more": false, "todos": [], "results": [], "clock": 0, "rejected": [
+                1, {"kind": "x"}, {"kind": "todo", "id": null, "reason": "r"}, {"kind": "todo", "id": "todo-1"},
+                {"kind": "result", "todoId": "${Ids.text(a).lowercase()}", "day": "2026-12-9", "reason": "r"},
+                {"kind": "result", "todoId": "${Ids.text(a)}", "day": null}]}""",
+        )
+        assertEquals(listOf(RecordKey(a, "2026-12-9")), SyncResponse.fromWire(json).rejected)
+    }
+
+    @Test fun restartMarksEverythingPending() {
+        val row = DayResult(id(1), "2026-12-11", "T1", false, 2, 2, null, null, null, rejected = true)
+        val board = Board(listOf(todo(1, "V")), listOf(row), DeviceState(epoch = "e1", lastSeq = 12))
+        assertEquals(1, board.rejectedCount)
+        val after = board.restart(null)
+        assertEquals(TodoField.entries.toSet(), after.todo(id(1))!!.pending)
+        val restarted = after.result(row.key)!!
+        assertEquals(ResultField.entries.toSet(), restarted.pending)
+        assertFalse(restarted.rejected)
+        assertEquals(0L, after.state.lastSeq)
+        assertEquals(null, after.state.epoch)
+        assertEquals(0, after.rejectedCount)
+    }
+
+    @Test fun restartKeepsTheNewerLocalValue() {
+        val local = todo(1, "V").let { it.copy(title = "新", stamps = it.stamps + (TodoField.TITLE to 2000L)) }
+        val board = Board(listOf(local), state = DeviceState(epoch = "e1", lastSeq = 12))
+        // Like a restored older backup: the same todo with an older title.
+        val backup = local.copy(title = "旧", stamps = local.stamps + (TodoField.TITLE to 1000L))
+        val unknown = todo(2, "k")
+        val response = SyncResponse("e2", 3, false, listOf(backup, unknown), emptyList(), emptyList(), clock = 2000)
+        val outcome = board.applyResponse(response, emptyList(), since = 12)
+        assertTrue(outcome.restart)
+        assertTrue(outcome.syncAgain)
+        val t = outcome.board.todo(id(1))!!
+        assertEquals("新", t.title)
+        assertEquals(2000L, t.stamps[TodoField.TITLE])
+        assertEquals(TodoField.entries.toSet(), t.pending)
+        assertEquals(unknown, outcome.board.todo(id(2)))
+        assertEquals(emptySet<TodoField>(), outcome.board.todo(id(2))!!.pending)
+        assertEquals(0L, outcome.board.state.lastSeq)
+        assertEquals("e2", outcome.board.state.epoch)
     }
 }
