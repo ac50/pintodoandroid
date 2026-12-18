@@ -267,7 +267,7 @@ class BoardTest {
     private val dailySwitched = Board(listOf(dailyA, todo(2, "V"), todo(3, "k"))).setDaily(id(1), false, now, zone)
 
     @Test fun dailySwitchCarriesUntouchedTimesIntoTheEditor() {
-        val s = dailyOpened.afterDailySwitch(dailySwitched.todo(id(1))!!)
+        val s = dailyOpened.afterDailySwitch(dailySwitched.todo(id(1))!!, now, zone)
         assertTrue(s.dailyToggled)
         assertEquals(at("2026-12-12 09:00"), s.left.remindAt)
         assertEquals(null, s.left.dueAt)
@@ -275,15 +275,37 @@ class BoardTest {
         assertEquals("A", s.left.title)
     }
 
-    @Test fun dailySwitchKeepsTimesTheUserSet() {
-        val t = dailyOpened.copy(left = dailyOpened.left.copy(remindAt = at("2026-12-15 18:00")))
-        val s = t.afterDailySwitch(dailySwitched.todo(id(1))!!)
-        assertEquals(at("2026-12-15 18:00"), s.left.remindAt)
+    @Test fun dailySwitchMovesATimeTheUserSetOntoToday() {
+        // The daily picker keeps the stored date: 18:00 picked on A is 2026-12-10 18:00.
+        val t = dailyOpened.copy(left = dailyOpened.left.copy(remindAt = at("2026-12-10 18:00")))
+        val s = t.afterDailySwitch(dailySwitched.todo(id(1))!!, now, zone)
+        assertEquals(at("2026-12-12 18:00"), s.left.remindAt)
+        assertTrue(s.dailyToggled)
+        val later = now.plusSeconds(60)
+        val a = dailySwitched.finishEditing(id(1), s.opened, s.left, true, later, zone).todo(id(1))!!
+        assertEquals(at("2026-12-12 18:00"), a.remindAt)
+        assertEquals(TodoStatus.NORMAL, a.status(later, zone))
+    }
+
+    @Test fun dailySwitchKeepsATimeTurnedOff() {
+        val t = dailyOpened.copy(left = dailyOpened.left.copy(remindAt = null))
+        val s = t.afterDailySwitch(dailySwitched.todo(id(1))!!, now, zone)
+        assertEquals(null, s.left.remindAt)
+        assertTrue(s.dailyToggled)
+    }
+
+    @Test fun switchingToDailyKeepsATouchedTime() {
+        val oneOff = todo(1, "F").copy(remindAt = at("2026-12-14 09:00"))
+        val opened = EditSession(oneOff)
+        val t = opened.copy(left = opened.left.copy(remindAt = at("2026-12-14 10:00")))
+        val switched = Board(listOf(oneOff, todo(2, "V"), todo(3, "k"))).setDaily(id(1), true, now, zone)
+        val s = t.afterDailySwitch(switched.todo(id(1))!!, now, zone)
+        assertEquals(at("2026-12-14 10:00"), s.left.remindAt)
         assertTrue(s.dailyToggled)
     }
 
     @Test fun finishingAfterADailySwitchWritesNoNewTimeStamp() {
-        val s = dailyOpened.afterDailySwitch(dailySwitched.todo(id(1))!!)
+        val s = dailyOpened.afterDailySwitch(dailySwitched.todo(id(1))!!, now, zone)
         val after = dailySwitched.finishEditing(id(1), s.opened, s.left, s.dailyToggled, now.plusSeconds(60), zone)
         val a = after.todo(id(1))!!
         assertEquals(at("2026-12-12 09:00"), a.remindAt)

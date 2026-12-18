@@ -131,12 +131,16 @@ class Model(private val context: Context) {
         sessions[id] = session.copy(left = left)
     }
 
-    /** Board.setDaily at once (its own local change), then session = session.afterDailySwitch(record). */
+    /** Board.setDaily at once (its own local change), then session = session.afterDailySwitch(record) when the
+     *  switch changed 每天必做; a switch to the value it already had leaves the session as it is. */
     fun setDaily(id: UUID, daily: Boolean) {
+        val was = board.todo(id)?.isDaily
         change { b, t -> b.setDaily(id, daily, t, zone) }
+        if (was == null || was == daily) return
         val session = sessions[id] ?: return
         val todo = board.todo(id) ?: return
-        sessions[id] = session.afterDailySwitch(todo)
+        // now is the change's moment: change's alert set it.
+        sessions[id] = session.afterDailySwitch(todo, now, zone)
     }
 
     /** Board.finishEditing with the session's values, then forgets it. No session: nothing. */

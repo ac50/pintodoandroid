@@ -1,6 +1,7 @@
 package io.github.ac50.pintodo.ui
 
 import android.app.DatePickerDialog
+import android.app.Dialog
 import android.app.TimePickerDialog
 import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
@@ -21,6 +22,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -87,12 +93,16 @@ fun EditDialog(model: Model, todo: Todo, session: EditSession, onClose: () -> Un
 @Composable
 private fun TimeRow(model: Model, todo: Todo, label: String, time: Instant?, onChange: (Instant?) -> Unit) {
     val context = LocalContext.current
+    // The system picker lives outside the editor; it closes with it, so a pick never lands after the session ended
+    // (and a turn of the screen leaks no window).
+    var picker by remember { mutableStateOf<Dialog?>(null) }
+    DisposableEffect(Unit) { onDispose { picker?.dismiss() } }
     Row(verticalAlignment = Alignment.CenterVertically) {
         CheckRow(label, time != null, Modifier.weight(1f)) { v ->
             onChange(if (v) Instant.now().plus(1, ChronoUnit.HOURS).truncatedTo(ChronoUnit.MINUTES) else null)
         }
         if (time != null) {
-            TextButton({ pickTime(context, time, !todo.isDaily, model.zone, onChange) }) {
+            TextButton({ pickTime(context, time, !todo.isDaily, model.zone, { picker = it }, onChange) }) {
                 Text(Stamp.format(time, if (todo.isDaily) "HH:mm" else "MM-dd HH:mm", model.zone))
             }
         }
@@ -119,15 +129,20 @@ private fun CheckRow(label: String, checked: Boolean, modifier: Modifier = Modif
     }
 }
 
-/** Asks for a time with the system's pickers: a date first when [withDate], then the time of day (24-hour). */
-fun pickTime(context: Context, initial: Instant, withDate: Boolean, zone: ZoneId, onPicked: (Instant) -> Unit) {
+/** Asks for a time with the system's pickers: a date first when [withDate], then the time of day (24-hour).
+ *  [shown] gets each picker as it opens, so the caller can close it. */
+fun pickTime(context: Context, initial: Instant, withDate: Boolean, zone: ZoneId, shown: (Dialog) -> Unit, onPicked: (Instant) -> Unit) {
     val start = initial.atZone(zone)
-    fun askTime(date: java.time.LocalDate) = TimePickerDialog(context, { _, hour, minute ->
+    fun present(dialog: Dialog) {
+        dialog.show()
+        shown(dialog)
+    }
+    fun askTime(date: java.time.LocalDate) = present(TimePickerDialog(context, { _, hour, minute ->
         onPicked(date.atTime(hour, minute).atZone(zone).toInstant())
-    }, start.hour, start.minute, true).show()
+    }, start.hour, start.minute, true))
     if (withDate) {
-        DatePickerDialog(context, { _, y, m, d -> askTime(java.time.LocalDate.of(y, m + 1, d)) },
-            start.year, start.monthValue - 1, start.dayOfMonth).show()
+        present(DatePickerDialog(context, { _, y, m, d -> askTime(java.time.LocalDate.of(y, m + 1, d)) },
+            start.year, start.monthValue - 1, start.dayOfMonth))
     } else {
         askTime(start.toLocalDate())
     }

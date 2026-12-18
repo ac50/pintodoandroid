@@ -14,15 +14,25 @@ data class EditorValues(val title: String, val remindAt: Instant?, val dueAt: In
 data class EditSession(val opened: EditorValues, val left: EditorValues, val dailyToggled: Boolean = false) {
     constructor(todo: Todo) : this(EditorValues(todo), EditorValues(todo))
 
-    /** After 每天必做 was switched on the record ([todo] is the record after setDaily): dailyToggled is set, and
-     *  left.remindAt / left.dueAt take [todo]'s values where the user left them as opened. opened is unchanged. */
-    fun afterDailySwitch(todo: Todo): EditSession = copy(
-        left = left.copy(
-            remindAt = if (left.remindAt == opened.remindAt) todo.remindAt else left.remindAt,
-            dueAt = if (left.dueAt == opened.dueAt) todo.dueAt else left.dueAt,
-        ),
-        dailyToggled = true,
-    )
+    /** After 每天必做 was switched on the record ([todo] is the record after setDaily at [now]): dailyToggled is set,
+     *  and left.remindAt / left.dueAt follow the switch. A time the user left as opened takes [todo]'s value. A time
+     *  the user touched stays touched, so the end of the editing still commits it; from daily to one-off it moves
+     *  onto today at the clock time the user chose, as the record's own times do (5.5), not onto the date it was
+     *  first stored on. opened is unchanged. */
+    fun afterDailySwitch(todo: Todo, now: Instant, zone: ZoneId): EditSession {
+        fun follow(chosen: Instant?, shown: Instant?, record: Instant?): Instant? = when {
+            chosen == shown -> record
+            todo.isDaily -> chosen
+            else -> todo.copy(isDaily = true).occurrence(chosen, now, zone)
+        }
+        return copy(
+            left = left.copy(
+                remindAt = follow(left.remindAt, opened.remindAt, todo.remindAt),
+                dueAt = follow(left.dueAt, opened.dueAt, todo.dueAt),
+            ),
+            dailyToggled = true,
+        )
+    }
 }
 
 /** A new todo from one operation (one stamp for all nine fields), auto-placed (5.6) with the same stamp.
