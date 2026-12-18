@@ -128,3 +128,23 @@ private fun specItems(value: Any?): List<Any?> = when {
     value is JSONArray -> (0 until value.length()).map { value.opt(it) }
     else -> throw AssertionError("not an array: $value")
 }
+
+/** The board of an operation case (format doc §3.6): todos, results, and clock as state.clock. */
+fun specBoard(c: SpecCase): Board =
+    Board(specTodos(c.value("todos")), specResults(c.value("results")), DeviceState(clock = c.long("clock")))
+
+/** Format doc §1: each record in expect.changedTodos / changedResults equals its counterpart in [after]
+ *  (new ones included); every other record of [after] equals the same record of [before]; no record of
+ *  [before] is missing from [after]; after.state.clock equals expect.clock. */
+fun assertChanged(c: SpecCase, before: Board, after: Board) {
+    val expect = c.obj("expect")
+    val changedTodos = specTodos(expect.opt("changedTodos")).associateBy { it.id }
+    val changedResults = specResults(expect.opt("changedResults")).associateBy { it.key }
+    val expectedTodos = before.todos.associate { it.id to it } + changedTodos
+    val expectedResults = before.results.associate { it.key to it } + changedResults
+    org.junit.Assert.assertEquals("todos", expectedTodos, after.todos.associateBy { it.id })
+    org.junit.Assert.assertEquals("todo count", expectedTodos.size, after.todos.size)
+    org.junit.Assert.assertEquals("results", expectedResults, after.results.associateBy { it.key })
+    org.junit.Assert.assertEquals("result count", expectedResults.size, after.results.size)
+    org.junit.Assert.assertEquals("clock", expect.opt("clock").let { plain(it) }, after.state.clock)
+}
