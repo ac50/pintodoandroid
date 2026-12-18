@@ -42,10 +42,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import io.github.ac50.pintodo.core.Csv
 import io.github.ac50.pintodo.ui.EditDialog
 import io.github.ac50.pintodo.ui.PinTodoTheme
 import io.github.ac50.pintodo.ui.TodoRows
 import java.io.IOException
+import java.util.UUID
 
 class MainActivity : ComponentActivity() {
     private var canOverlay by mutableStateOf(false)
@@ -74,8 +76,14 @@ class MainActivity : ComponentActivity() {
                                 color = MaterialTheme.colorScheme.primary,
                             )
                         }
-                        TodoRows(model, Modifier.weight(1f)) { editing = it.id.toString() }
-                        model.list.todos.find { it.id.toString() == editing }?.let { EditDialog(model, it) { editing = null } }
+                        TodoRows(model, Modifier.weight(1f)) { model.beginEditing(it.id)?.let { _ -> editing = it.id.toString() } }
+                        val id = editing?.let(UUID::fromString)
+                        val session = id?.let(model::session)
+                        val todo = id?.let { model.board.todo(it) }
+                        if (session != null && todo != null) EditDialog(model, todo, session) { editing = null }
+                        // The session ended in the model (its row went away, the app left the screen), or the
+                        // process was recreated without it: the dialog goes too.
+                        LaunchedEffect(editing, session == null) { if (session == null) editing = null }
                         var draft by rememberSaveable { mutableStateOf("") }
                         OutlinedTextField(
                             draft,
@@ -85,7 +93,7 @@ class MainActivity : ComponentActivity() {
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                             keyboardActions = KeyboardActions(onDone = {
-                                model.change { it.add(draft) }
+                                model.add(draft)
                                 draft = ""
                             }),
                         )
@@ -101,7 +109,8 @@ class MainActivity : ComponentActivity() {
             if (uri != null) {
                 try {
                     val out = contentResolver.openOutputStream(uri) ?: throw IOException("no stream")
-                    out.use { model.storage.historyFile.inputStream().use { input -> input.copyTo(it) } }
+                    // Generated again as of this moment (5.12): what is written is never older than the tap.
+                    out.use { it.write(model.historyCsv().toByteArray(Charsets.UTF_8)) }
                 } catch (e: IOException) {
                     Toast.makeText(this, "导出失败", Toast.LENGTH_SHORT).show()
                 }
@@ -139,8 +148,11 @@ class MainActivity : ComponentActivity() {
                     )
                     DropdownMenuItem({ Text("导出记录…") }, {
                         open = false
-                        if (model.storage.historyFile.exists()) export.launch("PinTodo-history.csv")
-                        else Toast.makeText(this@MainActivity, "还没有记录", Toast.LENGTH_SHORT).show()
+                        if (model.historyCsv() == "\uFEFF" + Csv.HEADER + "\n") {
+                            Toast.makeText(this@MainActivity, "还没有记录", Toast.LENGTH_SHORT).show()
+                        } else {
+                            export.launch("PinTodo-history.csv")
+                        }
                     })
                 }
             }
@@ -161,5 +173,11 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         canOverlay = Settings.canDrawOverlays(this)
         model.check()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        // Leaving the screen ends the editing (5.6); turning the screen does not.
+        if (!isChangingConfigurations) model.endAllEditing()
     }
 }

@@ -247,7 +247,7 @@ class OverlayService : Service() {
             Column(Modifier.width(220.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        model.list.headline,
+                        model.headline,
                         Modifier
                             .weight(1f)
                             // At the screen's edge a drag would otherwise start the system's back gesture.
@@ -277,7 +277,7 @@ class OverlayService : Service() {
     /** The panel folded in edge mode: a bar on the edge, as high up as the panel, in the colour of what needs attention. */
     @Composable
     private fun Tab() {
-        val status = model.list.attention(model.now, model.zone)
+        val status = model.attention
         Box(
             Modifier
                 .padding(top = 6.dp)

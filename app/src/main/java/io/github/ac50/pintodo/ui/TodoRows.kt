@@ -27,9 +27,9 @@ import io.github.ac50.pintodo.Model
 import io.github.ac50.pintodo.R
 import io.github.ac50.pintodo.core.Todo
 import io.github.ac50.pintodo.core.TodoStatus
+import io.github.ac50.pintodo.core.isDoneAt
 import io.github.ac50.pintodo.core.status
 import io.github.ac50.pintodo.core.timeLabel
-import java.time.Instant
 
 /** Material 3 in the system's dynamic colours, light or dark as the system is. */
 @Composable
@@ -54,19 +54,20 @@ fun statusColor(status: TodoStatus): Int = when (status) {
 fun TodoRows(model: Model, modifier: Modifier = Modifier, onOpen: ((Todo) -> Unit)? = null) {
     LazyColumn(modifier) {
         // No keys: a ticked row moves, and a keyed list would scroll after it.
-        items(model.list.ordered) { TodoRow(model, it, onOpen) }
+        items(model.rows) { TodoRow(model, it, onOpen) }
     }
 }
 
 @Composable
 private fun TodoRow(model: Model, todo: Todo, onOpen: ((Todo) -> Unit)?) {
+    val done = todo.isDoneAt(model.now, model.zone)
     CompositionLocalProvider(LocalContentColor provides colorResource(statusColor(todo.status(model.now, model.zone)))) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
-                Modifier.size(40.dp).clickable { model.change { it.toggle(todo.id, Instant.now()) } },
+                Modifier.size(40.dp).clickable { model.toggle(todo.id) },
                 contentAlignment = Alignment.Center,
             ) {
-                Text(if (todo.isDone) "✓" else "○")
+                Text(if (done) "✓" else "○")
             }
             Row(
                 Modifier
@@ -81,7 +82,7 @@ private fun TodoRow(model: Model, todo: Todo, onOpen: ((Todo) -> Unit)?) {
                         Modifier.weight(1f, fill = false),
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
-                        textDecoration = if (todo.isDone) TextDecoration.LineThrough else null,
+                        textDecoration = if (done) TextDecoration.LineThrough else null,
                     )
                     if (todo.isDaily) Text(" ↻")
                 }

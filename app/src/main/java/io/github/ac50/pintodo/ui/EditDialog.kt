@@ -7,67 +7,73 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.unit.dp
 import io.github.ac50.pintodo.Model
+import io.github.ac50.pintodo.core.EditSession
+import io.github.ac50.pintodo.core.EditorValues
 import io.github.ac50.pintodo.core.Stamp
 import io.github.ac50.pintodo.core.Todo
-import io.github.ac50.pintodo.core.withDaily
+import io.github.ac50.pintodo.core.isDoneAt
 import java.time.Instant
 import java.time.ZoneId
 import java.time.temporal.ChronoUnit
 
-/** Edits [todo]: the checks and times apply at once, the title when the dialog is closed or "完成" is tapped. */
+/** Edits [todo] in [session] (5.5, 5.6): title, times and the two levels change only the session and are committed
+ *  once when the editing ends; 每天必做, 上移, 下移 and 删除 take effect at once. */
 @Composable
-fun EditDialog(model: Model, todo: Todo, onClose: () -> Unit) {
-    var draft by rememberSaveable(todo.id) { mutableStateOf(todo.title) }
+fun EditDialog(model: Model, todo: Todo, session: EditSession, onClose: () -> Unit) {
+    fun left(values: EditorValues) = model.updateEditing(todo.id, values)
     fun close() {
-        model.change { it.rename(todo.id, draft) }
+        model.endEditing(todo.id)
         onClose()
     }
+    // Only undone todos can be moved (5.6).
+    val movable = !todo.isDoneAt(model.now, model.zone)
     AlertDialog(
         onDismissRequest = ::close,
         title = { Text("编辑") },
         text = {
             Column {
                 OutlinedTextField(
-                    draft,
-                    { draft = it },
+                    session.left.title,
+                    { left(session.left.copy(title = it)) },
                     Modifier.fillMaxWidth(),
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = { close() }),
                 )
-                CheckRow("每天必做", todo.isDaily) { v ->
-                    model.change { it.edit(todo.id) { cur -> cur.withDaily(v, Instant.now(), model.zone) } }
-                }
-                TimeRow(model, todo, "提醒时间", todo.remindAt) { cur, v -> cur.copy(remindAt = v) }
-                TimeRow(model, todo, "最晚完成", todo.dueAt) { cur, v -> cur.copy(dueAt = v) }
+                CheckRow("每天必做", todo.isDaily) { model.setDaily(todo.id, it) }
+                TimeRow(model, todo, "提醒时间", session.left.remindAt) { left(session.left.copy(remindAt = it)) }
+                TimeRow(model, todo, "最晚完成", session.left.dueAt) { left(session.left.copy(dueAt = it)) }
+                LevelRow("紧急", session.left.urgency) { left(session.left.copy(urgency = it)) }
+                LevelRow("重要", session.left.importance) { left(session.left.copy(importance = it)) }
             }
         },
         confirmButton = {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                TextButton({ model.change { it.moveUndone(todo.id, -1) } }, enabled = !todo.isDone) { Text("上移") }
-                TextButton({ model.change { it.moveUndone(todo.id, 1) } }, enabled = !todo.isDone) { Text("下移") }
+                TextButton({ model.moveUp(todo.id) }, enabled = movable) { Text("上移") }
+                TextButton({ model.moveDown(todo.id) }, enabled = movable) { Text("下移") }
                 TextButton({
-                    model.change { it.remove(todo.id) }
+                    model.delete(todo.id)
                     onClose()
                 }) { Text("删除") }
                 TextButton(::close) { Text("完成") }
@@ -76,17 +82,30 @@ fun EditDialog(model: Model, todo: Todo, onClose: () -> Unit) {
     )
 }
 
+/** One of the session's times: checking it sets an hour from now, a tap on the time picks another. Shown as the
+ *  record's 每天必做 says: a time of day, or a date and time. */
 @Composable
-private fun TimeRow(model: Model, todo: Todo, label: String, time: Instant?, set: (Todo, Instant?) -> Todo) {
+private fun TimeRow(model: Model, todo: Todo, label: String, time: Instant?, onChange: (Instant?) -> Unit) {
     val context = LocalContext.current
-    fun setTime(value: Instant?) = model.change { it.edit(todo.id) { cur -> set(cur, value) } }
     Row(verticalAlignment = Alignment.CenterVertically) {
         CheckRow(label, time != null, Modifier.weight(1f)) { v ->
-            setTime(if (v) Instant.now().plus(1, ChronoUnit.HOURS).truncatedTo(ChronoUnit.MINUTES) else null)
+            onChange(if (v) Instant.now().plus(1, ChronoUnit.HOURS).truncatedTo(ChronoUnit.MINUTES) else null)
         }
         if (time != null) {
-            TextButton({ pickTime(context, time, !todo.isDaily, model.zone, ::setTime) }) {
+            TextButton({ pickTime(context, time, !todo.isDaily, model.zone, onChange) }) {
                 Text(Stamp.format(time, if (todo.isDaily) "HH:mm" else "MM-dd HH:mm", model.zone))
+            }
+        }
+    }
+}
+
+@Composable
+private fun LevelRow(label: String, level: Int, onChange: (Int) -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(label)
+        SingleChoiceSegmentedButtonRow(Modifier.weight(1f).padding(start = 12.dp)) {
+            listOf("低", "中", "高").forEachIndexed { index, text ->
+                SegmentedButton(level == index + 1, { onChange(index + 1) }, SegmentedButtonDefaults.itemShape(index, 3)) { Text(text) }
             }
         }
     }

@@ -9,6 +9,22 @@ data class EditorValues(val title: String, val remindAt: Instant?, val dueAt: In
     constructor(todo: Todo) : this(todo.title, todo.remindAt, todo.dueAt, todo.urgency, todo.importance)
 }
 
+/** An open editor (5.5, 5.6): the values it showed on opening, the values it shows now, and whether
+ *  每天必做 was switched while it was open. */
+data class EditSession(val opened: EditorValues, val left: EditorValues, val dailyToggled: Boolean = false) {
+    constructor(todo: Todo) : this(EditorValues(todo), EditorValues(todo))
+
+    /** After 每天必做 was switched on the record ([todo] is the record after setDaily): dailyToggled is set, and
+     *  left.remindAt / left.dueAt take [todo]'s values where the user left them as opened. opened is unchanged. */
+    fun afterDailySwitch(todo: Todo): EditSession = copy(
+        left = left.copy(
+            remindAt = if (left.remindAt == opened.remindAt) todo.remindAt else left.remindAt,
+            dueAt = if (left.dueAt == opened.dueAt) todo.dueAt else left.dueAt,
+        ),
+        dailyToggled = true,
+    )
+}
+
 /** A new todo from one operation (one stamp for all nine fields), auto-placed (5.6) with the same stamp.
  *  A title that is blank after trimming, or an id already in use, adds nothing. */
 fun Board.add(id: UUID, title: String, now: Instant, zone: ZoneId): Board {

@@ -260,4 +260,35 @@ class BoardTest {
         assertEquals("2026-12-11,\uFF21,每天,中,中,,", lines[1])
         assertEquals("2026-12-11,\uD83D\uDE00,每天,中,中,,", lines[2])
     }
+
+    // A as a daily reminding at 09:00, an editor opened on it, and then 每天必做 switched off on the record.
+    private val dailyA = todo(1, "F").copy(title = "A", isDaily = true, remindAt = at("2026-12-10 09:00"), dueAt = null)
+    private val dailyOpened = EditSession(dailyA)
+    private val dailySwitched = Board(listOf(dailyA, todo(2, "V"), todo(3, "k"))).setDaily(id(1), false, now, zone)
+
+    @Test fun dailySwitchCarriesUntouchedTimesIntoTheEditor() {
+        val s = dailyOpened.afterDailySwitch(dailySwitched.todo(id(1))!!)
+        assertTrue(s.dailyToggled)
+        assertEquals(at("2026-12-12 09:00"), s.left.remindAt)
+        assertEquals(null, s.left.dueAt)
+        assertEquals(dailyOpened.opened, s.opened)
+        assertEquals("A", s.left.title)
+    }
+
+    @Test fun dailySwitchKeepsTimesTheUserSet() {
+        val t = dailyOpened.copy(left = dailyOpened.left.copy(remindAt = at("2026-12-15 18:00")))
+        val s = t.afterDailySwitch(dailySwitched.todo(id(1))!!)
+        assertEquals(at("2026-12-15 18:00"), s.left.remindAt)
+        assertTrue(s.dailyToggled)
+    }
+
+    @Test fun finishingAfterADailySwitchWritesNoNewTimeStamp() {
+        val s = dailyOpened.afterDailySwitch(dailySwitched.todo(id(1))!!)
+        val after = dailySwitched.finishEditing(id(1), s.opened, s.left, s.dailyToggled, now.plusSeconds(60), zone)
+        val a = after.todo(id(1))!!
+        assertEquals(at("2026-12-12 09:00"), a.remindAt)
+        // Still the switch's stamp: on commit, left equals the record, so remindAt is no change.
+        assertEquals(1797040800000, a.stamps[TodoField.REMIND_AT])
+        assertFalse(a.isDaily)
+    }
 }

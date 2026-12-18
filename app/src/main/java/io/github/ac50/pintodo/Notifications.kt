@@ -24,7 +24,7 @@ object Notifications {
 
     /** The silent, lasting notification that lists the undone todos. */
     fun ongoing(context: Context, model: Model): Notification {
-        val undone = model.list.undone
+        val undone = model.undone
         val lines = Notification.InboxStyle()
         // The expanded view shows at most seven lines; with more todos the seventh says how many are left.
         val shown = undone.take(if (undone.size > 7) 6 else 7)
@@ -34,7 +34,7 @@ object Notifications {
         if (undone.size > shown.size) lines.addLine("…还有 ${undone.size - shown.size} 件")
         return Notification.Builder(context, ONGOING)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(model.list.headline)
+            .setContentTitle(model.headline)
             .setContentText(undone.joinToString("、") { it.title })
             .setStyle(lines)
             .setOngoing(true)
@@ -44,7 +44,7 @@ object Notifications {
             .setPublicVersion(
                 Notification.Builder(context, ONGOING)
                     .setSmallIcon(R.drawable.ic_notification)
-                    .setContentTitle(model.list.headline)
+                    .setContentTitle(model.headline)
                     .build(),
             )
             .setContentIntent(context.openAppIntent())
