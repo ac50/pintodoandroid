@@ -10,6 +10,7 @@ import android.text.SpannableStringBuilder
 import android.text.style.StrikethroughSpan
 import android.widget.RemoteViews
 import android.widget.RemoteViews.RemoteCollectionItems
+import io.github.ac50.pintodo.core.SyncTrigger
 import io.github.ac50.pintodo.core.Todo
 import io.github.ac50.pintodo.core.isDoneAt
 import io.github.ac50.pintodo.core.status
@@ -24,7 +25,11 @@ class TodoWidget : AppWidgetProvider() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != ACTION_TOGGLE) return super.onReceive(context, intent)
         val id = runCatching { UUID.fromString(intent.getStringExtra(EXTRA_ID)) }.getOrNull() ?: return
-        context.model.toggle(id)
+        // The tick is saved first, without waiting for the network; then one sync attempt (5.9 点小组件).
+        finishLater { done ->
+            context.model.toggle(id)
+            context.model.syncEngine.syncFromBroadcast(SyncTrigger.WIDGET, done)
+        }
     }
 
     companion object {

@@ -10,10 +10,18 @@ import androidx.compose.runtime.setValue
 import io.github.ac50.pintodo.core.Board
 import io.github.ac50.pintodo.core.EditSession
 import io.github.ac50.pintodo.core.EditorValues
+import io.github.ac50.pintodo.core.Ids
+import io.github.ac50.pintodo.core.SentRecord
 import io.github.ac50.pintodo.core.Storage
+import io.github.ac50.pintodo.core.SyncOutcome
+import io.github.ac50.pintodo.core.SyncResponse
+import io.github.ac50.pintodo.core.SyncSettings
+import io.github.ac50.pintodo.core.SyncStatusLine
+import io.github.ac50.pintodo.core.SyncTrigger
 import io.github.ac50.pintodo.core.Todo
 import io.github.ac50.pintodo.core.TodoStatus
 import io.github.ac50.pintodo.core.add
+import io.github.ac50.pintodo.core.applyResponse
 import io.github.ac50.pintodo.core.closeDays
 import io.github.ac50.pintodo.core.delete
 import io.github.ac50.pintodo.core.finishEditing
@@ -21,6 +29,9 @@ import io.github.ac50.pintodo.core.historyCsv
 import io.github.ac50.pintodo.core.isShownAt
 import io.github.ac50.pintodo.core.moveDown
 import io.github.ac50.pintodo.core.moveUp
+import io.github.ac50.pintodo.core.rejectedCount
+import io.github.ac50.pintodo.core.restart
+import io.github.ac50.pintodo.core.restartsFrom
 import io.github.ac50.pintodo.core.setDaily
 import io.github.ac50.pintodo.core.toggle
 import java.io.IOException
@@ -66,8 +77,36 @@ class Model(private val context: Context) {
     private val sessions = mutableStateMapOf<UUID, EditSession>()
 
     /** Runs before every check (5.7 step 1). It must call proceed exactly once, on the main thread.
-     *  Until Task 15 it proceeds at once; Task 15 sets it to the sync wait (PreCheckGate). */
-    var preCheck: (proceed: () -> Unit) -> Unit = { proceed -> proceed() }
+     *  init sets it to SyncEngine.beforeCheck, the sync wait (PreCheckGate). */
+    var preCheck: (fromBroadcast: Boolean, proceed: () -> Unit) -> Unit = { _, proceed -> proceed() }
+
+    private val syncPrefs = context.getSharedPreferences("sync", Context.MODE_PRIVATE)
+
+    /** The 同步… settings, in their own preferences file "sync" (keys "enabled", "server", "token"), so the backup
+     *  rules can leave it out (5.10). Snapshot state. */
+    var syncSettings: SyncSettings by mutableStateOf(
+        SyncSettings(syncPrefs.getBoolean("enabled", false), syncPrefs.getString("server", "")!!, syncPrefs.getString("token", "")!!),
+    )
+        private set
+
+    /** How the last sync attempt ended; None at process start. Snapshot state. */
+    var syncOutcome: SyncOutcome by mutableStateOf<SyncOutcome>(SyncOutcome.None)
+        internal set
+
+    /** When a sync last succeeded; memory only. Snapshot state. */
+    var lastSyncSuccess: Instant? by mutableStateOf<Instant?>(null)
+        internal set
+
+    /** Whether the /v1/events stream is open; false until one opens. Snapshot state. */
+    var streamConnected: Boolean by mutableStateOf(false)
+        internal set
+
+    // Its init reads syncSettings.
+    val syncEngine = SyncEngine(context, this)
+
+    /** The 5.11 status line, read as snapshot state. */
+    val syncStatus: String
+        get() = SyncStatusLine.text(syncSettings, syncOutcome, streamConnected, lastSyncSuccess, board.rejectedCount, zone)
 
     val rows: List<Todo> get() = board.undone(now, zone) + board.done(now, zone)
     val undone: List<Todo> get() = board.undone(now, zone)
@@ -75,19 +114,28 @@ class Model(private val context: Context) {
     val attention: TodoStatus get() = board.attention(now, zone)
 
     init {
+        preCheck = syncEngine::beforeCheck
         check()
     }
 
-    /** preCheck, then: day-closing → alerts → refresh displays → next alarm (5.7). */
-    fun check() {
-        preCheck { runCheck() }
+    /** preCheck, then: day-closing → alerts → refresh displays → next alarm (5.7); then [then], on the main thread
+     *  (receivers finish goAsync with it). [fromBroadcast]: a check in a receiver (alarm, boot, periodic sync); its
+     *  step-1 sync tries once (5.9). */
+    fun check(fromBroadcast: Boolean = false, then: () -> Unit = {}) {
+        preCheck(fromBroadcast) {
+            runCheck()
+            then()
+        }
     }
 
     private fun runCheck() {
         // Taken after preCheck, which may have waited.
         val time = Instant.now()
+        val before = board
         board = board.closeDays(time, zone)
         endHiddenSessions(time)
+        // Closed days' rows and the fields of ended sessions are local changes, to send even while the stream is open.
+        localChangeSince(before)
         save()
         alert(time)
         refresh()
@@ -162,15 +210,69 @@ class Model(private val context: Context) {
     /** history.csv as of this moment (5.12), generated on each export. */
     fun historyCsv(): String = board.historyCsv(Instant.now(), zone)
 
+    /** Stores [settings]. When restartsFrom(old): board.restart(null) and save. When it is on: deviceId() first.
+     *  Any change: syncOutcome = None, then syncEngine.settingsChanged(), then request(SETTINGS) when on. */
+    fun updateSyncSettings(settings: SyncSettings) {
+        if (settings == syncSettings) return
+        val old = syncSettings
+        syncPrefs.edit()
+            .putBoolean("enabled", settings.enabled)
+            .putString("server", settings.server)
+            .putString("token", settings.token)
+            .apply()
+        syncSettings = settings
+        if (settings.restartsFrom(old)) {
+            // 5.9 重新开始: lastSeq 0, everything pending, no rejected marks; the new epoch comes from the server.
+            board = board.restart(null)
+            save()
+        }
+        if (settings.enabled) deviceId()
+        syncOutcome = SyncOutcome.None
+        syncEngine.settingsChanged()
+        syncEngine.request(SyncTrigger.SETTINGS)
+        refresh()
+    }
+
+    /** board.state.deviceId; when null, Ids.text(UUID.randomUUID()) is stored and saved first (5.9: made the first time
+     *  sync is used; state.json may also have been reset). */
+    internal fun deviceId(): String = board.state.deviceId ?: Ids.text(UUID.randomUUID()).also {
+        board = board.copy(state = board.state.copy(deviceId = it))
+        save()
+    }
+
+    /** Main thread. board.applyResponse(response, sent, since), endHiddenSessions, save, refresh (displays and the
+     *  reminder alarm, 5.9 step 2.6), then syncEngine.localChange() when endHiddenSessions changed todos or results.
+     *  No alert, no preCheck. Returns the outcome's syncAgain. */
+    internal fun applySync(response: SyncResponse, sent: List<SentRecord>, since: Long): Boolean {
+        val outcome = board.applyResponse(response, sent, since)
+        board = outcome.board
+        // Applying a response is not a local change; committing the sessions it hid is.
+        val applied = board
+        endHiddenSessions(Instant.now())
+        save()
+        refresh()
+        localChangeSince(applied)
+        return outcome.syncAgain
+    }
+
     /** A local change (5.7): alerts on the data before it at once, with no day-closing, no preCheck and no waiting;
-     *  then applies [body] at one moment, ends the sessions whose row went away, saves and refreshes. */
+     *  then applies [body] at one moment, ends the sessions whose row went away, saves, refreshes, and asks for a
+     *  sync when todos or results changed. */
     private fun change(body: (Board, Instant) -> Board) {
+        val before = board
         val time = Instant.now()
         alert(time)
         board = body(board, time)
         endHiddenSessions(time)
         save()
         refresh()
+        localChangeSince(before)
+    }
+
+    /** Asks for a sync when todos or results differ from [before]; a change of state alone is not one. An operation
+     *  that changed nothing (moving the top row up) sends nothing. */
+    private fun localChangeSince(before: Board) {
+        if (board.todos != before.todos || board.results != before.results) syncEngine.localChange()
     }
 
     /** Commits and ends each session whose todo is gone or no longer shown (5.6 "这一行消失了"); a deleted todo
