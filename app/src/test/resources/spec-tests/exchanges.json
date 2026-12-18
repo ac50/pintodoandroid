@@ -1,0 +1,3122 @@
+{
+ "file": "exchanges.json",
+ "version": 1,
+ "cases": [
+  {
+   "name": "empty request returns everything",
+   "serverNow": 1797040800000,
+   "before": {
+    "epoch": "e1",
+    "seq": 3,
+    "todos": [
+     {
+      "seq": 1,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T1",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     },
+     {
+      "seq": 3,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000002",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T2",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     }
+    ],
+    "results": [
+     {
+      "seq": 2,
+      "record": {
+       "todoId": "00000000-0000-4000-8000-000000000001",
+       "day": "2026-12-11",
+       "title": "T1",
+       "isDaily": false,
+       "urgency": 2,
+       "importance": 2,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": "2026-12-11T12:00:00Z",
+       "stamps": {
+        "title": 1796990400000,
+        "isDaily": 1796990400000,
+        "urgency": 1796990400000,
+        "importance": 1796990400000,
+        "remindAt": 1796990400000,
+        "dueAt": 1796990400000,
+        "completedAt": 1796990400000
+       }
+      }
+     }
+    ]
+   },
+   "request": {
+    "deviceId": "D1",
+    "since": 0,
+    "todos": [],
+    "results": []
+   },
+   "status": 200,
+   "response": {
+    "epoch": "e1",
+    "seq": 3,
+    "more": false,
+    "todos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T1",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1796864400000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      }
+     },
+     {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T2",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1796864400000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      }
+     }
+    ],
+    "results": [
+     {
+      "todoId": "00000000-0000-4000-8000-000000000001",
+      "day": "2026-12-11",
+      "title": "T1",
+      "isDaily": false,
+      "urgency": 2,
+      "importance": 2,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": "2026-12-11T12:00:00Z",
+      "stamps": {
+       "title": 1796990400000,
+       "isDaily": 1796990400000,
+       "urgency": 1796990400000,
+       "importance": 1796990400000,
+       "remindAt": 1796990400000,
+       "dueAt": 1796990400000,
+       "completedAt": 1796990400000
+      }
+     }
+    ],
+    "rejected": [],
+    "clock": 1796990400000
+   },
+   "after": {
+    "epoch": "e1",
+    "seq": 3,
+    "todos": [
+     {
+      "seq": 1,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T1",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     },
+     {
+      "seq": 3,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000002",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T2",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     }
+    ],
+    "results": [
+     {
+      "seq": 2,
+      "record": {
+       "todoId": "00000000-0000-4000-8000-000000000001",
+       "day": "2026-12-11",
+       "title": "T1",
+       "isDaily": false,
+       "urgency": 2,
+       "importance": 2,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": "2026-12-11T12:00:00Z",
+       "stamps": {
+        "title": 1796990400000,
+        "isDaily": 1796990400000,
+        "urgency": 1796990400000,
+        "importance": 1796990400000,
+        "remindAt": 1796990400000,
+        "dueAt": 1796990400000,
+        "completedAt": 1796990400000
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "plain upload is stored and echoed",
+   "serverNow": 1797040800000,
+   "before": {
+    "epoch": "e1",
+    "seq": 5,
+    "todos": [
+     {
+      "seq": 5,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T1",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     }
+    ],
+    "results": []
+   },
+   "request": {
+    "deviceId": "D1",
+    "since": 5,
+    "todos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T2",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1797040000000,
+       "isDaily": 1797040000000,
+       "remindAt": 1797040000000,
+       "dueAt": 1797040000000,
+       "completedAt": 1797040000000,
+       "urgency": 1797040000000,
+       "importance": 1797040000000,
+       "position": 1797040000000,
+       "deletedAt": 1797040000000
+      }
+     }
+    ],
+    "results": []
+   },
+   "status": 200,
+   "response": {
+    "epoch": "e1",
+    "seq": 6,
+    "more": false,
+    "todos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T2",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1797040000000,
+       "isDaily": 1797040000000,
+       "remindAt": 1797040000000,
+       "dueAt": 1797040000000,
+       "completedAt": 1797040000000,
+       "urgency": 1797040000000,
+       "importance": 1797040000000,
+       "position": 1797040000000,
+       "deletedAt": 1797040000000
+      }
+     }
+    ],
+    "results": [],
+    "rejected": [],
+    "clock": 1797040000000
+   },
+   "after": {
+    "epoch": "e1",
+    "seq": 6,
+    "todos": [
+     {
+      "seq": 5,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T1",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     },
+     {
+      "seq": 6,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000002",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T2",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1797040000000,
+        "isDaily": 1797040000000,
+        "remindAt": 1797040000000,
+        "dueAt": 1797040000000,
+        "completedAt": 1797040000000,
+        "urgency": 1797040000000,
+        "importance": 1797040000000,
+        "position": 1797040000000,
+        "deletedAt": 1797040000000
+       }
+      }
+     }
+    ],
+    "results": []
+   }
+  },
+  {
+   "name": "losing upload is still echoed",
+   "serverNow": 1797040800000,
+   "before": {
+    "epoch": "e1",
+    "seq": 7,
+    "todos": [
+     {
+      "seq": 7,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "Read",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1797030000000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     }
+    ],
+    "results": []
+   },
+   "request": {
+    "deviceId": "D1",
+    "since": 7,
+    "todos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T1",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1797000000000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      }
+     }
+    ],
+    "results": []
+   },
+   "status": 200,
+   "response": {
+    "epoch": "e1",
+    "seq": 7,
+    "more": false,
+    "todos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "Read",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1797030000000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      }
+     }
+    ],
+    "results": [],
+    "rejected": [],
+    "clock": 1797030000000
+   },
+   "after": {
+    "epoch": "e1",
+    "seq": 7,
+    "todos": [
+     {
+      "seq": 7,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "Read",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1797030000000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     }
+    ],
+    "results": []
+   }
+  },
+  {
+   "name": "upload merges field by field",
+   "serverNow": 1797040800000,
+   "before": {
+    "epoch": "e1",
+    "seq": 4,
+    "todos": [
+     {
+      "seq": 4,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "Read",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1797030000000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     }
+    ],
+    "results": []
+   },
+   "request": {
+    "deviceId": "D1",
+    "since": 4,
+    "todos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T1",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 3,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1797020000000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1797035000000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      }
+     }
+    ],
+    "results": []
+   },
+   "status": 200,
+   "response": {
+    "epoch": "e1",
+    "seq": 5,
+    "more": false,
+    "todos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "Read",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 3,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1797030000000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1797035000000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      }
+     }
+    ],
+    "results": [],
+    "rejected": [],
+    "clock": 1797035000000
+   },
+   "after": {
+    "epoch": "e1",
+    "seq": 5,
+    "todos": [
+     {
+      "seq": 5,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "Read",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 3,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1797030000000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1797035000000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     }
+    ],
+    "results": []
+   }
+  },
+  {
+   "name": "invalid records are rejected and the rest stored",
+   "serverNow": 1797040800000,
+   "before": {
+    "epoch": "e1",
+    "seq": 2,
+    "todos": [
+     {
+      "seq": 2,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T1",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     }
+    ],
+    "results": []
+   },
+   "request": {
+    "deviceId": "D1",
+    "since": 2,
+    "todos": [
+     {
+      "id": "7f000000-0000-4000-8000-000000000000",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T7F",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 4,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1797040500000,
+       "isDaily": 1797040500000,
+       "remindAt": 1797040500000,
+       "dueAt": 1797040500000,
+       "completedAt": 1797040500000,
+       "urgency": 1797040500000,
+       "importance": 1797040500000,
+       "position": 1797040500000,
+       "deletedAt": 1797040500000
+      }
+     },
+     {
+      "id": "00000000-0000-4000-8000-000000000003",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T3",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1797040000000,
+       "isDaily": 1797040000000,
+       "remindAt": 1797040000000,
+       "dueAt": 1797040000000,
+       "completedAt": 1797040000000,
+       "urgency": 1797040000000,
+       "importance": 1797040000000,
+       "position": 1797040000000,
+       "deletedAt": 1797040000000
+      }
+     }
+    ],
+    "results": [
+     {
+      "todoId": "00000000-0000-4000-8000-000000000001",
+      "day": "2026-12-9",
+      "title": "T1",
+      "isDaily": false,
+      "urgency": 2,
+      "importance": 2,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": "2026-12-11T12:00:00Z",
+      "stamps": {
+       "title": 1797040600000,
+       "isDaily": 1797040600000,
+       "urgency": 1797040600000,
+       "importance": 1797040600000,
+       "remindAt": 1797040600000,
+       "dueAt": 1797040600000,
+       "completedAt": 1797040600000
+      }
+     }
+    ]
+   },
+   "status": 200,
+   "response": {
+    "epoch": "e1",
+    "seq": 3,
+    "more": false,
+    "todos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000003",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T3",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1797040000000,
+       "isDaily": 1797040000000,
+       "remindAt": 1797040000000,
+       "dueAt": 1797040000000,
+       "completedAt": 1797040000000,
+       "urgency": 1797040000000,
+       "importance": 1797040000000,
+       "position": 1797040000000,
+       "deletedAt": 1797040000000
+      }
+     }
+    ],
+    "results": [],
+    "rejected": [
+     {
+      "kind": "todo",
+      "id": "7F000000-0000-4000-8000-000000000000",
+      "reason": "urgency must be 1, 2 or 3"
+     },
+     {
+      "kind": "result",
+      "todoId": "00000000-0000-4000-8000-000000000001",
+      "day": "2026-12-9",
+      "reason": "day must be a date like 2026-12-12"
+     }
+    ],
+    "clock": 1797040000000
+   },
+   "after": {
+    "epoch": "e1",
+    "seq": 3,
+    "todos": [
+     {
+      "seq": 2,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T1",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     },
+     {
+      "seq": 3,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000003",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T3",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1797040000000,
+        "isDaily": 1797040000000,
+        "remindAt": 1797040000000,
+        "dueAt": 1797040000000,
+        "completedAt": 1797040000000,
+        "urgency": 1797040000000,
+        "importance": 1797040000000,
+        "position": 1797040000000,
+        "deletedAt": 1797040000000
+       }
+      }
+     }
+    ],
+    "results": []
+   }
+  },
+  {
+   "name": "entry that is not an object is rejected",
+   "serverNow": 1797040800000,
+   "before": {
+    "epoch": "e1",
+    "seq": 2,
+    "todos": [
+     {
+      "seq": 2,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T1",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     }
+    ],
+    "results": []
+   },
+   "request": {
+    "deviceId": "D1",
+    "since": 2,
+    "todos": [
+     1
+    ],
+    "results": []
+   },
+   "status": 200,
+   "response": {
+    "epoch": "e1",
+    "seq": 2,
+    "more": false,
+    "todos": [],
+    "results": [],
+    "rejected": [
+     {
+      "kind": "todo",
+      "id": null,
+      "reason": "record must be an object"
+     }
+    ],
+    "clock": 1796864400000
+   },
+   "after": {
+    "epoch": "e1",
+    "seq": 2,
+    "todos": [
+     {
+      "seq": 2,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T1",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     }
+    ],
+    "results": []
+   }
+  },
+  {
+   "name": "batch at the request limit is accepted",
+   "serverNow": 1797040800000,
+   "limits": {
+    "maxRequestRecords": 2,
+    "pageSize": 500
+   },
+   "before": {
+    "epoch": "e1",
+    "seq": 0,
+    "todos": [],
+    "results": []
+   },
+   "request": {
+    "deviceId": "D1",
+    "since": 0,
+    "todos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T1",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1796864400000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      }
+     }
+    ],
+    "results": [
+     {
+      "todoId": "00000000-0000-4000-8000-000000000001",
+      "day": "2026-12-11",
+      "title": "T1",
+      "isDaily": false,
+      "urgency": 2,
+      "importance": 2,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": "2026-12-11T12:00:00Z",
+      "stamps": {
+       "title": 1796990400000,
+       "isDaily": 1796990400000,
+       "urgency": 1796990400000,
+       "importance": 1796990400000,
+       "remindAt": 1796990400000,
+       "dueAt": 1796990400000,
+       "completedAt": 1796990400000
+      }
+     }
+    ]
+   },
+   "status": 200,
+   "response": {
+    "epoch": "e1",
+    "seq": 2,
+    "more": false,
+    "todos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T1",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1796864400000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      }
+     }
+    ],
+    "results": [
+     {
+      "todoId": "00000000-0000-4000-8000-000000000001",
+      "day": "2026-12-11",
+      "title": "T1",
+      "isDaily": false,
+      "urgency": 2,
+      "importance": 2,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": "2026-12-11T12:00:00Z",
+      "stamps": {
+       "title": 1796990400000,
+       "isDaily": 1796990400000,
+       "urgency": 1796990400000,
+       "importance": 1796990400000,
+       "remindAt": 1796990400000,
+       "dueAt": 1796990400000,
+       "completedAt": 1796990400000
+      }
+     }
+    ],
+    "rejected": [],
+    "clock": 1796990400000
+   },
+   "after": {
+    "epoch": "e1",
+    "seq": 2,
+    "todos": [
+     {
+      "seq": 1,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T1",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     }
+    ],
+    "results": [
+     {
+      "seq": 2,
+      "record": {
+       "todoId": "00000000-0000-4000-8000-000000000001",
+       "day": "2026-12-11",
+       "title": "T1",
+       "isDaily": false,
+       "urgency": 2,
+       "importance": 2,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": "2026-12-11T12:00:00Z",
+       "stamps": {
+        "title": 1796990400000,
+        "isDaily": 1796990400000,
+        "urgency": 1796990400000,
+        "importance": 1796990400000,
+        "remindAt": 1796990400000,
+        "dueAt": 1796990400000,
+        "completedAt": 1796990400000
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "too many records are refused",
+   "serverNow": 1797040800000,
+   "limits": {
+    "maxRequestRecords": 2,
+    "pageSize": 500
+   },
+   "before": {
+    "epoch": "e1",
+    "seq": 0,
+    "todos": [],
+    "results": []
+   },
+   "request": {
+    "deviceId": "D1",
+    "since": 0,
+    "todos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T1",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1796864400000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      }
+     },
+     {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T2",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1796864400000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      }
+     }
+    ],
+    "results": [
+     {
+      "todoId": "00000000-0000-4000-8000-000000000001",
+      "day": "2026-12-11",
+      "title": "T1",
+      "isDaily": false,
+      "urgency": 2,
+      "importance": 2,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": "2026-12-11T12:00:00Z",
+      "stamps": {
+       "title": 1796990400000,
+       "isDaily": 1796990400000,
+       "urgency": 1796990400000,
+       "importance": 1796990400000,
+       "remindAt": 1796990400000,
+       "dueAt": 1796990400000,
+       "completedAt": 1796990400000
+      }
+     }
+    ]
+   },
+   "status": 400
+  },
+  {
+   "name": "first page says more",
+   "serverNow": 1797040800000,
+   "limits": {
+    "maxRequestRecords": 200,
+    "pageSize": 2
+   },
+   "before": {
+    "epoch": "e1",
+    "seq": 6,
+    "todos": [
+     {
+      "seq": 2,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000003",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T3",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     },
+     {
+      "seq": 4,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T1",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     },
+     {
+      "seq": 6,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000002",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T2",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     }
+    ],
+    "results": [
+     {
+      "seq": 5,
+      "record": {
+       "todoId": "00000000-0000-4000-8000-000000000001",
+       "day": "2026-12-11",
+       "title": "T1",
+       "isDaily": false,
+       "urgency": 2,
+       "importance": 2,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": "2026-12-11T12:00:00Z",
+       "stamps": {
+        "title": 1796990400000,
+        "isDaily": 1796990400000,
+        "urgency": 1796990400000,
+        "importance": 1796990400000,
+        "remindAt": 1796990400000,
+        "dueAt": 1796990400000,
+        "completedAt": 1796990400000
+       }
+      }
+     }
+    ]
+   },
+   "request": {
+    "deviceId": "D1",
+    "since": 3,
+    "todos": [],
+    "results": []
+   },
+   "status": 200,
+   "response": {
+    "epoch": "e1",
+    "seq": 5,
+    "more": true,
+    "todos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T1",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1796864400000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      }
+     }
+    ],
+    "results": [
+     {
+      "todoId": "00000000-0000-4000-8000-000000000001",
+      "day": "2026-12-11",
+      "title": "T1",
+      "isDaily": false,
+      "urgency": 2,
+      "importance": 2,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": "2026-12-11T12:00:00Z",
+      "stamps": {
+       "title": 1796990400000,
+       "isDaily": 1796990400000,
+       "urgency": 1796990400000,
+       "importance": 1796990400000,
+       "remindAt": 1796990400000,
+       "dueAt": 1796990400000,
+       "completedAt": 1796990400000
+      }
+     }
+    ],
+    "rejected": [],
+    "clock": 1796990400000
+   },
+   "after": {
+    "epoch": "e1",
+    "seq": 6,
+    "todos": [
+     {
+      "seq": 2,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000003",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T3",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     },
+     {
+      "seq": 4,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T1",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     },
+     {
+      "seq": 6,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000002",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T2",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     }
+    ],
+    "results": [
+     {
+      "seq": 5,
+      "record": {
+       "todoId": "00000000-0000-4000-8000-000000000001",
+       "day": "2026-12-11",
+       "title": "T1",
+       "isDaily": false,
+       "urgency": 2,
+       "importance": 2,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": "2026-12-11T12:00:00Z",
+       "stamps": {
+        "title": 1796990400000,
+        "isDaily": 1796990400000,
+        "urgency": 1796990400000,
+        "importance": 1796990400000,
+        "remindAt": 1796990400000,
+        "dueAt": 1796990400000,
+        "completedAt": 1796990400000
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "last page says no more",
+   "serverNow": 1797040800000,
+   "limits": {
+    "maxRequestRecords": 200,
+    "pageSize": 2
+   },
+   "before": {
+    "epoch": "e1",
+    "seq": 6,
+    "todos": [
+     {
+      "seq": 2,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000003",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T3",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     },
+     {
+      "seq": 4,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T1",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     },
+     {
+      "seq": 6,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000002",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T2",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     }
+    ],
+    "results": [
+     {
+      "seq": 5,
+      "record": {
+       "todoId": "00000000-0000-4000-8000-000000000001",
+       "day": "2026-12-11",
+       "title": "T1",
+       "isDaily": false,
+       "urgency": 2,
+       "importance": 2,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": "2026-12-11T12:00:00Z",
+       "stamps": {
+        "title": 1796990400000,
+        "isDaily": 1796990400000,
+        "urgency": 1796990400000,
+        "importance": 1796990400000,
+        "remindAt": 1796990400000,
+        "dueAt": 1796990400000,
+        "completedAt": 1796990400000
+       }
+      }
+     }
+    ]
+   },
+   "request": {
+    "deviceId": "D1",
+    "since": 5,
+    "todos": [],
+    "results": []
+   },
+   "status": 200,
+   "response": {
+    "epoch": "e1",
+    "seq": 6,
+    "more": false,
+    "todos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T2",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1796864400000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      }
+     }
+    ],
+    "results": [],
+    "rejected": [],
+    "clock": 1796990400000
+   },
+   "after": {
+    "epoch": "e1",
+    "seq": 6,
+    "todos": [
+     {
+      "seq": 2,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000003",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T3",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     },
+     {
+      "seq": 4,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T1",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     },
+     {
+      "seq": 6,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000002",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T2",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     }
+    ],
+    "results": [
+     {
+      "seq": 5,
+      "record": {
+       "todoId": "00000000-0000-4000-8000-000000000001",
+       "day": "2026-12-11",
+       "title": "T1",
+       "isDaily": false,
+       "urgency": 2,
+       "importance": 2,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": "2026-12-11T12:00:00Z",
+       "stamps": {
+        "title": 1796990400000,
+        "isDaily": 1796990400000,
+        "urgency": 1796990400000,
+        "importance": 1796990400000,
+        "remindAt": 1796990400000,
+        "dueAt": 1796990400000,
+        "completedAt": 1796990400000
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "uploaded record is not repeated in the page",
+   "serverNow": 1797040800000,
+   "limits": {
+    "maxRequestRecords": 200,
+    "pageSize": 2
+   },
+   "before": {
+    "epoch": "e1",
+    "seq": 3,
+    "todos": [
+     {
+      "seq": 1,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T1",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     },
+     {
+      "seq": 2,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000002",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T2",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     },
+     {
+      "seq": 3,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000003",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T3",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     }
+    ],
+    "results": []
+   },
+   "request": {
+    "deviceId": "D1",
+    "since": 1,
+    "todos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "Read",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1797040000000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      }
+     }
+    ],
+    "results": []
+   },
+   "status": 200,
+   "response": {
+    "epoch": "e1",
+    "seq": 4,
+    "more": false,
+    "todos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "Read",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1797040000000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      }
+     },
+     {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T2",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1796864400000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      }
+     },
+     {
+      "id": "00000000-0000-4000-8000-000000000003",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T3",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1796864400000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      }
+     }
+    ],
+    "results": [],
+    "rejected": [],
+    "clock": 1797040000000
+   },
+   "after": {
+    "epoch": "e1",
+    "seq": 4,
+    "todos": [
+     {
+      "seq": 2,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000002",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T2",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     },
+     {
+      "seq": 3,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000003",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T3",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     },
+     {
+      "seq": 4,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "Read",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1797040000000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     }
+    ],
+    "results": []
+   }
+  },
+  {
+   "name": "since above the server seq",
+   "serverNow": 1797040800000,
+   "before": {
+    "epoch": "e1",
+    "seq": 12,
+    "todos": [
+     {
+      "seq": 10,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T1",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     },
+     {
+      "seq": 12,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000002",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T2",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     }
+    ],
+    "results": []
+   },
+   "request": {
+    "deviceId": "D1",
+    "since": 20,
+    "todos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T1",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1796864400000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      }
+     }
+    ],
+    "results": []
+   },
+   "status": 200,
+   "response": {
+    "epoch": "e1",
+    "seq": 12,
+    "more": false,
+    "todos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T1",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1796864400000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      }
+     }
+    ],
+    "results": [],
+    "rejected": [],
+    "clock": 1796864400000
+   },
+   "after": {
+    "epoch": "e1",
+    "seq": 12,
+    "todos": [
+     {
+      "seq": 10,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T1",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     },
+     {
+      "seq": 12,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000002",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T2",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     }
+    ],
+    "results": []
+   }
+  },
+  {
+   "name": "epoch is returned as stored",
+   "serverNow": 1797040800000,
+   "before": {
+    "epoch": "k3Jx9QmP2a",
+    "seq": 1,
+    "todos": [
+     {
+      "seq": 1,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T1",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     }
+    ],
+    "results": []
+   },
+   "request": {
+    "deviceId": "D1",
+    "since": 1,
+    "todos": [],
+    "results": []
+   },
+   "status": 200,
+   "response": {
+    "epoch": "k3Jx9QmP2a",
+    "seq": 1,
+    "more": false,
+    "todos": [],
+    "results": [],
+    "rejected": [],
+    "clock": 1796864400000
+   },
+   "after": {
+    "epoch": "k3Jx9QmP2a",
+    "seq": 1,
+    "todos": [
+     {
+      "seq": 1,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T1",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     }
+    ],
+    "results": []
+   }
+  },
+  {
+   "name": "future stamp is clamped and clock follows",
+   "serverNow": 1797040800000,
+   "before": {
+    "epoch": "e1",
+    "seq": 1,
+    "todos": [
+     {
+      "seq": 1,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T1",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     }
+    ],
+    "results": []
+   },
+   "request": {
+    "deviceId": "D1",
+    "since": 1,
+    "todos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "Read",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1797041400000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      }
+     }
+    ],
+    "results": []
+   },
+   "status": 200,
+   "response": {
+    "epoch": "e1",
+    "seq": 2,
+    "more": false,
+    "todos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "Read",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1797040860000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      }
+     }
+    ],
+    "results": [],
+    "rejected": [],
+    "clock": 1797040860000
+   },
+   "after": {
+    "epoch": "e1",
+    "seq": 2,
+    "todos": [
+     {
+      "seq": 2,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "Read",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1797040860000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     }
+    ],
+    "results": []
+   }
+  },
+  {
+   "name": "duplicate record in one request is echoed once",
+   "serverNow": 1797040800000,
+   "before": {
+    "epoch": "e1",
+    "seq": 3,
+    "todos": [
+     {
+      "seq": 3,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T1",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     }
+    ],
+    "results": []
+   },
+   "request": {
+    "deviceId": "D1",
+    "since": 3,
+    "todos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "First",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1797039000000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      }
+     },
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "Second",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1797040000000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      }
+     }
+    ],
+    "results": []
+   },
+   "status": 200,
+   "response": {
+    "epoch": "e1",
+    "seq": 5,
+    "more": false,
+    "todos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "Second",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1797040000000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      }
+     }
+    ],
+    "results": [],
+    "rejected": [],
+    "clock": 1797040000000
+   },
+   "after": {
+    "epoch": "e1",
+    "seq": 5,
+    "todos": [
+     {
+      "seq": 5,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "Second",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1797040000000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     }
+    ],
+    "results": []
+   }
+  },
+  {
+   "name": "lowercase id merges into the stored record",
+   "serverNow": 1797040800000,
+   "before": {
+    "epoch": "e1",
+    "seq": 2,
+    "todos": [
+     {
+      "seq": 2,
+      "record": {
+       "id": "7F000000-0000-4000-8000-000000000000",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T7F",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     }
+    ],
+    "results": []
+   },
+   "request": {
+    "deviceId": "D1",
+    "since": 2,
+    "todos": [
+     {
+      "id": "7f000000-0000-4000-8000-000000000000",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "Read",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1797040000000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      }
+     }
+    ],
+    "results": []
+   },
+   "status": 200,
+   "response": {
+    "epoch": "e1",
+    "seq": 3,
+    "more": false,
+    "todos": [
+     {
+      "id": "7F000000-0000-4000-8000-000000000000",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "Read",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1797040000000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      }
+     }
+    ],
+    "results": [],
+    "rejected": [],
+    "clock": 1797040000000
+   },
+   "after": {
+    "epoch": "e1",
+    "seq": 3,
+    "todos": [
+     {
+      "seq": 3,
+      "record": {
+       "id": "7F000000-0000-4000-8000-000000000000",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "Read",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1797040000000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     }
+    ],
+    "results": []
+   }
+  },
+  {
+   "name": "result for an unknown todo is accepted",
+   "serverNow": 1797040800000,
+   "before": {
+    "epoch": "e1",
+    "seq": 1,
+    "todos": [
+     {
+      "seq": 1,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T1",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     }
+    ],
+    "results": []
+   },
+   "request": {
+    "deviceId": "D1",
+    "since": 1,
+    "todos": [],
+    "results": [
+     {
+      "todoId": "00000000-0000-4000-8000-000000000009",
+      "day": "2026-12-11",
+      "title": "T9",
+      "isDaily": false,
+      "urgency": 2,
+      "importance": 2,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": "2026-12-11T12:00:00Z",
+      "stamps": {
+       "title": 1796990400000,
+       "isDaily": 1796990400000,
+       "urgency": 1796990400000,
+       "importance": 1796990400000,
+       "remindAt": 1796990400000,
+       "dueAt": 1796990400000,
+       "completedAt": 1796990400000
+      }
+     }
+    ]
+   },
+   "status": 200,
+   "response": {
+    "epoch": "e1",
+    "seq": 2,
+    "more": false,
+    "todos": [],
+    "results": [
+     {
+      "todoId": "00000000-0000-4000-8000-000000000009",
+      "day": "2026-12-11",
+      "title": "T9",
+      "isDaily": false,
+      "urgency": 2,
+      "importance": 2,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": "2026-12-11T12:00:00Z",
+      "stamps": {
+       "title": 1796990400000,
+       "isDaily": 1796990400000,
+       "urgency": 1796990400000,
+       "importance": 1796990400000,
+       "remindAt": 1796990400000,
+       "dueAt": 1796990400000,
+       "completedAt": 1796990400000
+      }
+     }
+    ],
+    "rejected": [],
+    "clock": 1796990400000
+   },
+   "after": {
+    "epoch": "e1",
+    "seq": 2,
+    "todos": [
+     {
+      "seq": 1,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T1",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     }
+    ],
+    "results": [
+     {
+      "seq": 2,
+      "record": {
+       "todoId": "00000000-0000-4000-8000-000000000009",
+       "day": "2026-12-11",
+       "title": "T9",
+       "isDaily": false,
+       "urgency": 2,
+       "importance": 2,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": "2026-12-11T12:00:00Z",
+       "stamps": {
+        "title": 1796990400000,
+        "isDaily": 1796990400000,
+        "urgency": 1796990400000,
+        "importance": 1796990400000,
+        "remindAt": 1796990400000,
+        "dueAt": 1796990400000,
+        "completedAt": 1796990400000
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "negative since is refused",
+   "serverNow": 1797040800000,
+   "before": {
+    "epoch": "e1",
+    "seq": 1,
+    "todos": [
+     {
+      "seq": 1,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T1",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     }
+    ],
+    "results": []
+   },
+   "request": {
+    "deviceId": "D1",
+    "since": -1,
+    "todos": [],
+    "results": []
+   },
+   "status": 400
+  },
+  {
+   "name": "missing results key is refused",
+   "serverNow": 1797040800000,
+   "before": {
+    "epoch": "e1",
+    "seq": 1,
+    "todos": [
+     {
+      "seq": 1,
+      "record": {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T1",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     }
+    ],
+    "results": []
+   },
+   "request": {
+    "deviceId": "D1",
+    "since": 1,
+    "todos": []
+   },
+   "status": 400
+  }
+ ]
+}

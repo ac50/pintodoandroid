@@ -1,0 +1,119 @@
+{
+ "file": "times.json",
+ "version": 1,
+ "cases": [
+  {
+   "name": "utc",
+   "text": "2026-12-12T12:41:07Z",
+   "valid": true,
+   "epochSeconds": 1797079267,
+   "canonical": "2026-12-12T12:41:07Z"
+  },
+  {
+   "name": "zero fraction",
+   "text": "2026-12-12T12:41:07.000Z",
+   "valid": true,
+   "epochSeconds": 1797079267,
+   "canonical": "2026-12-12T12:41:07Z"
+  },
+  {
+   "name": "fraction is dropped",
+   "text": "2026-12-12T12:41:07.750Z",
+   "valid": true,
+   "epochSeconds": 1797079267,
+   "canonical": "2026-12-12T12:41:07Z"
+  },
+  {
+   "name": "microseconds are dropped",
+   "text": "2026-12-12T12:41:07.123456Z",
+   "valid": true,
+   "epochSeconds": 1797079267,
+   "canonical": "2026-12-12T12:41:07Z"
+  },
+  {
+   "name": "nine fraction digits",
+   "text": "2026-12-12T12:41:07.123456789Z",
+   "valid": true,
+   "epochSeconds": 1797079267,
+   "canonical": "2026-12-12T12:41:07Z"
+  },
+  {
+   "name": "east offset",
+   "text": "2026-12-12T20:41:07+08:00",
+   "valid": true,
+   "epochSeconds": 1797079267,
+   "canonical": "2026-12-12T12:41:07Z"
+  },
+  {
+   "name": "west offset",
+   "text": "2026-12-12T07:41:07-05:00",
+   "valid": true,
+   "epochSeconds": 1797079267,
+   "canonical": "2026-12-12T12:41:07Z"
+  },
+  {
+   "name": "fraction with offset",
+   "text": "2026-12-12T20:41:07.123456+08:00",
+   "valid": true,
+   "epochSeconds": 1797079267,
+   "canonical": "2026-12-12T12:41:07Z"
+  },
+  {
+   "name": "offset moves the date back",
+   "text": "2026-12-13T00:30:00+08:00",
+   "valid": true,
+   "epochSeconds": 1797093000,
+   "canonical": "2026-12-12T16:30:00Z"
+  },
+  {
+   "name": "no seconds",
+   "text": "2026-12-12T12:41Z",
+   "valid": false
+  },
+  {
+   "name": "no time zone",
+   "text": "2026-12-12T12:41:07",
+   "valid": false
+  },
+  {
+   "name": "date only",
+   "text": "2026-12-12",
+   "valid": false
+  },
+  {
+   "name": "number as text",
+   "text": "1797079267",
+   "valid": false
+  },
+  {
+   "name": "empty",
+   "text": "",
+   "valid": false
+  },
+  {
+   "name": "lowercase t and z",
+   "text": "2026-12-12t12:41:07z",
+   "valid": false
+  },
+  {
+   "name": "impossible date",
+   "text": "2026-02-30T12:41:07Z",
+   "valid": false
+  },
+  {
+   "name": "hour 24",
+   "text": "2026-12-12T24:00:00Z",
+   "valid": false
+  },
+  {
+   "name": "offset without colon",
+   "text": "2026-12-12T20:41:07+0800",
+   "valid": false
+  },
+  {
+   "name": "ten fraction digits",
+   "text": "2026-12-12T12:41:07.1234567890Z",
+   "valid": false
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "file": "days.json",
+ "version": 1,
+ "cases": [
+  {
+   "name": "padded",
+   "text": "2026-12-09",
+   "valid": true
+  },
+  {
+   "name": "leap day",
+   "text": "2024-02-29",
+   "valid": true
+  },
+  {
+   "name": "unpadded",
+   "text": "2026-12-9",
+   "valid": false
+  },
+  {
+   "name": "unpadded month",
+   "text": "2026-1-09",
+   "valid": false
+  },
+  {
+   "name": "february 30",
+   "text": "2026-02-30",
+   "valid": false
+  },
+  {
+   "name": "february 29 in a common year",
+   "text": "2026-02-29",
+   "valid": false
+  },
+  {
+   "name": "month 13",
+   "text": "2026-13-01",
+   "valid": false
+  },
+  {
+   "name": "month 00",
+   "text": "2026-00-10",
+   "valid": false
+  },
+  {
+   "name": "day 00",
+   "text": "2026-12-00",
+   "valid": false
+  },
+  {
+   "name": "not a number",
+   "text": "abcd-ef-gh",
+   "valid": false
+  },
+  {
+   "name": "time attached",
+   "text": "2026-12-09T00:00:00Z",
+   "valid": false
+  }
+ ]
+}

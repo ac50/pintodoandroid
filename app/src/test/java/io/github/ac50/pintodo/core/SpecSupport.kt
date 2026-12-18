@@ -1,0 +1,97 @@
+package io.github.ac50.pintodo.core
+
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.File
+import java.time.ZoneId
+
+/** The verbatim copy of pintodoserver/spec-tests; app/build.gradle.kts passes its path as the system property "specTests". */
+val specDir: File
+    get() {
+        val path = System.getProperty("specTests")
+        if (path.isNullOrEmpty()) throw AssertionError("system property specTests is not set; run the tests through Gradle")
+        return File(path)
+    }
+
+/** The files this client runs (design 5.14): the 13 names under 前置条件. merge.json is the server's. */
+val CLIENT_SPEC_FILES: List<String> = listOf(
+    "alerts.json", "dayclose.json", "days.json", "display.json", "edits.json", "exchanges.json", "export.json",
+    "overlay.json", "placement.json", "positions.json", "records.json", "times.json", "toggle.json",
+)
+
+class SpecCase(val file: String, val json: JSONObject) {
+    val name: String get() = string("name")
+
+    /** "<file> — <name>"; every failure of the case is reported under it. */
+    val label: String get() = "$file — $name"
+
+    /** Cases without "zone" never ask. */
+    val zone: ZoneId get() = ZoneId.of(string("zone"))
+
+    /** The value under [key], JSONObject.NULL included; a missing key fails the case. */
+    fun value(key: String): Any {
+        if (!json.has(key)) throw AssertionError("$key is missing")
+        return json.get(key)
+    }
+
+    fun obj(key: String): JSONObject = value(key) as? JSONObject ?: throw AssertionError("$key is not an object")
+    fun array(key: String): JSONArray = value(key) as? JSONArray ?: throw AssertionError("$key is not an array")
+    fun string(key: String): String = value(key) as? String ?: throw AssertionError("$key is not a string")
+    fun stringOrNull(key: String): String? = specStringOrNull(value(key))
+    fun long(key: String): Long = when (val v = value(key)) {
+        is Int -> v.toLong()
+        is Long -> v
+        else -> throw AssertionError("$key is not an integer")
+    }
+    fun bool(key: String): Boolean = value(key) as? Boolean ?: throw AssertionError("$key is not a boolean")
+}
+
+/** The "cases" of [file], after checking that "file" equals [file] and "version" is 1. */
+fun specCases(file: String): JSONArray {
+    val root = JSONObject(File(specDir, file).readText())
+    if (root.opt("file") != file) throw AssertionError("$file: \"file\" is ${root.opt("file")}")
+    if (root.opt("version") != 1) throw AssertionError("$file: \"version\" is ${root.opt("version")}, expected 1")
+    return root.opt("cases") as? JSONArray ?: throw AssertionError("$file: \"cases\" is not an array")
+}
+
+/** Runs [body] once per case. A case that throws (assertion or not) is recorded as "<label>: <message>" and the
+ *  rest still run. At the end asserts that the number of cases run equals the length of "cases", then fails with
+ *  every recorded message, one per line. */
+fun runCases(file: String, body: (SpecCase) -> Unit) {
+    val cases = specCases(file)
+    val failures = mutableListOf<String>()
+    var ran = 0
+    for (i in 0 until cases.length()) {
+        val case = SpecCase(file, cases.get(i) as? JSONObject ?: throw AssertionError("$file: case $i is not an object"))
+        ran++
+        try {
+            body(case)
+        } catch (e: Throwable) {
+            failures += "${case.label}: ${e.message ?: e.toString()}"
+        }
+    }
+    org.junit.Assert.assertEquals("$file: cases run", cases.length(), ran)
+    if (failures.isNotEmpty()) throw AssertionError(failures.joinToString("\n"))
+}
+
+/** JSON as plain Kotlin values, for comparing: JSONObject → Map, JSONArray → List, JSONObject.NULL → null,
+ *  Int → Long; strings and booleans as they are. */
+fun plain(value: Any?): Any? = when (value) {
+    null, JSONObject.NULL -> null
+    is JSONObject -> {
+        val map = LinkedHashMap<String, Any?>()
+        for (key in value.keys()) map[key] = plain(value.get(key))
+        map
+    }
+    is JSONArray -> (0 until value.length()).map { plain(value.get(it)) }
+    is Int -> value.toLong()
+    is Long, is String, is Boolean -> value
+    else -> throw AssertionError("not a plain JSON value: $value")
+}
+
+/** A JSON string or null as String?; anything else fails. */
+fun specStringOrNull(value: Any?): String? = when {
+    value == null || value === JSONObject.NULL -> null
+    value is String -> value
+    else -> throw AssertionError("not a string or null: $value")
+}

@@ -1,0 +1,2186 @@
+{
+ "file": "edits.json",
+ "version": 1,
+ "cases": [
+  {
+   "name": "add to an empty list",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 1796864400000,
+   "todos": [],
+   "results": [],
+   "op": {
+    "type": "add",
+    "id": "00000000-0000-4000-8000-000000000001",
+    "title": "  T1  "
+   },
+   "expect": {
+    "changedTodos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-12T02:00:00Z",
+      "title": "T1",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1797040800000,
+       "isDaily": 1797040800000,
+       "remindAt": 1797040800000,
+       "dueAt": 1797040800000,
+       "completedAt": 1797040800000,
+       "urgency": 1797040800000,
+       "importance": 1797040800000,
+       "position": 1797040800000,
+       "deletedAt": 1797040800000
+      },
+      "pending": [
+       "title",
+       "isDaily",
+       "remindAt",
+       "dueAt",
+       "completedAt",
+       "urgency",
+       "importance",
+       "position",
+       "deletedAt"
+      ],
+      "rejected": false
+     }
+    ],
+    "changedResults": [],
+    "clock": 1797040800000
+   }
+  },
+  {
+   "name": "add to an ordered list",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 1796864400000,
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T1",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 3,
+     "position": "F",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000002",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T2",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000003",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T3",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 1,
+     "position": "k",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [],
+   "op": {
+    "type": "add",
+    "id": "00000000-0000-4000-8000-000000000004",
+    "title": "T4"
+   },
+   "expect": {
+    "changedTodos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000004",
+      "createdAt": "2026-12-12T02:00:00Z",
+      "title": "T4",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "c",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1797040800000,
+       "isDaily": 1797040800000,
+       "remindAt": 1797040800000,
+       "dueAt": 1797040800000,
+       "completedAt": 1797040800000,
+       "urgency": 1797040800000,
+       "importance": 1797040800000,
+       "position": 1797040800000,
+       "deletedAt": 1797040800000
+      },
+      "pending": [
+       "title",
+       "isDaily",
+       "remindAt",
+       "dueAt",
+       "completedAt",
+       "urgency",
+       "importance",
+       "position",
+       "deletedAt"
+      ],
+      "rejected": false
+     }
+    ],
+    "changedResults": [],
+    "clock": 1797040800000
+   }
+  },
+  {
+   "name": "add to a manually moved list",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 1796864400000,
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T1",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 1,
+     "position": "F",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000002",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T2",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 3,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000003",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T3",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 1,
+     "position": "k",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [],
+   "op": {
+    "type": "add",
+    "id": "00000000-0000-4000-8000-000000000004",
+    "title": "T4"
+   },
+   "expect": {
+    "changedTodos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000004",
+      "createdAt": "2026-12-12T02:00:00Z",
+      "title": "T4",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "c",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1797040800000,
+       "isDaily": 1797040800000,
+       "remindAt": 1797040800000,
+       "dueAt": 1797040800000,
+       "completedAt": 1797040800000,
+       "urgency": 1797040800000,
+       "importance": 1797040800000,
+       "position": 1797040800000,
+       "deletedAt": 1797040800000
+      },
+      "pending": [
+       "title",
+       "isDaily",
+       "remindAt",
+       "dueAt",
+       "completedAt",
+       "urgency",
+       "importance",
+       "position",
+       "deletedAt"
+      ],
+      "rejected": false
+     }
+    ],
+    "changedResults": [],
+    "clock": 1797040800000
+   }
+  },
+  {
+   "name": "add with a blank title",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 1796864400000,
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T1",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [],
+   "op": {
+    "type": "add",
+    "id": "00000000-0000-4000-8000-000000000002",
+    "title": "   "
+   },
+   "expect": {
+    "changedTodos": [],
+    "changedResults": [],
+    "clock": 1796864400000
+   }
+  },
+  {
+   "name": "add when the clock is ahead",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 1797040805000,
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T1",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [],
+   "op": {
+    "type": "add",
+    "id": "00000000-0000-4000-8000-000000000002",
+    "title": "T2"
+   },
+   "expect": {
+    "changedTodos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "createdAt": "2026-12-12T02:00:00Z",
+      "title": "T2",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "k",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1797040805001,
+       "isDaily": 1797040805001,
+       "remindAt": 1797040805001,
+       "dueAt": 1797040805001,
+       "completedAt": 1797040805001,
+       "urgency": 1797040805001,
+       "importance": 1797040805001,
+       "position": 1797040805001,
+       "deletedAt": 1797040805001
+      },
+      "pending": [
+       "title",
+       "isDaily",
+       "remindAt",
+       "dueAt",
+       "completedAt",
+       "urgency",
+       "importance",
+       "position",
+       "deletedAt"
+      ],
+      "rejected": false
+     }
+    ],
+    "changedResults": [],
+    "clock": 1797040805001
+   }
+  },
+  {
+   "name": "rename",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 1796864400000,
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T1",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [],
+   "op": {
+    "type": "rename",
+    "id": "00000000-0000-4000-8000-000000000001",
+    "title": "  Read a book  "
+   },
+   "expect": {
+    "changedTodos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "Read a book",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1797040800000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      },
+      "pending": [
+       "title"
+      ],
+      "rejected": false
+     }
+    ],
+    "changedResults": [],
+    "clock": 1797040800000
+   }
+  },
+  {
+   "name": "rename to the same title",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 1796864400000,
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T1",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [],
+   "op": {
+    "type": "rename",
+    "id": "00000000-0000-4000-8000-000000000001",
+    "title": " T1 "
+   },
+   "expect": {
+    "changedTodos": [],
+    "changedResults": [],
+    "clock": 1796864400000
+   }
+  },
+  {
+   "name": "rename to spaces",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 1796864400000,
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T1",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [],
+   "op": {
+    "type": "rename",
+    "id": "00000000-0000-4000-8000-000000000001",
+    "title": "   "
+   },
+   "expect": {
+    "changedTodos": [],
+    "changedResults": [],
+    "clock": 1796864400000
+   }
+  },
+  {
+   "name": "commit one changed field",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 1796864400000,
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T1",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [],
+   "op": {
+    "type": "commit",
+    "id": "00000000-0000-4000-8000-000000000001",
+    "opened": {
+     "title": "T1",
+     "remindAt": null,
+     "dueAt": null,
+     "urgency": 2,
+     "importance": 2
+    },
+    "left": {
+     "title": "T1",
+     "remindAt": null,
+     "dueAt": null,
+     "urgency": 2,
+     "importance": 3
+    }
+   },
+   "expect": {
+    "changedTodos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T1",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 3,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1796864400000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1797040800000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      },
+      "pending": [
+       "importance"
+      ],
+      "rejected": false
+     }
+    ],
+    "changedResults": [],
+    "clock": 1797040800000
+   }
+  },
+  {
+   "name": "commit untouched editor after a remote rename",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 1796950800000,
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "Remote name",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796950800000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [],
+   "op": {
+    "type": "commit",
+    "id": "00000000-0000-4000-8000-000000000001",
+    "opened": {
+     "title": "T1",
+     "remindAt": null,
+     "dueAt": null,
+     "urgency": 2,
+     "importance": 2
+    },
+    "left": {
+     "title": "T1",
+     "remindAt": null,
+     "dueAt": null,
+     "urgency": 2,
+     "importance": 2
+    }
+   },
+   "expect": {
+    "changedTodos": [],
+    "changedResults": [],
+    "clock": 1796950800000
+   }
+  },
+  {
+   "name": "commit urgency only keeps the remote title",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 1796950800000,
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "Remote name",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796950800000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [],
+   "op": {
+    "type": "commit",
+    "id": "00000000-0000-4000-8000-000000000001",
+    "opened": {
+     "title": "T1",
+     "remindAt": null,
+     "dueAt": null,
+     "urgency": 2,
+     "importance": 2
+    },
+    "left": {
+     "title": "T1",
+     "remindAt": null,
+     "dueAt": null,
+     "urgency": 3,
+     "importance": 2
+    }
+   },
+   "expect": {
+    "changedTodos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "Remote name",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 3,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1796950800000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1797040800000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      },
+      "pending": [
+       "urgency"
+      ],
+      "rejected": false
+     }
+    ],
+    "changedResults": [],
+    "clock": 1797040800000
+   }
+  },
+  {
+   "name": "commit a value equal to the current one",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 1796950800000,
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T1",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 3,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796950800000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [],
+   "op": {
+    "type": "commit",
+    "id": "00000000-0000-4000-8000-000000000001",
+    "opened": {
+     "title": "T1",
+     "remindAt": null,
+     "dueAt": null,
+     "urgency": 2,
+     "importance": 2
+    },
+    "left": {
+     "title": "T1",
+     "remindAt": null,
+     "dueAt": null,
+     "urgency": 2,
+     "importance": 3
+    }
+   },
+   "expect": {
+    "changedTodos": [],
+    "changedResults": [],
+    "clock": 1796950800000
+   }
+  },
+  {
+   "name": "daily to one-off completed yesterday",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 1797003000000,
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T1",
+     "isDaily": true,
+     "remindAt": "2026-12-09T23:30:00Z",
+     "dueAt": "2026-12-10T13:30:00Z",
+     "completedAt": "2026-12-11T15:30:00Z",
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1797003000000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [],
+   "op": {
+    "type": "setDaily",
+    "id": "00000000-0000-4000-8000-000000000001",
+    "value": false
+   },
+   "expect": {
+    "changedTodos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T1",
+      "isDaily": false,
+      "remindAt": "2026-12-11T23:30:00Z",
+      "dueAt": "2026-12-12T13:30:00Z",
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1796864400000,
+       "isDaily": 1797040800000,
+       "remindAt": 1797040800000,
+       "dueAt": 1797040800000,
+       "completedAt": 1797040800000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      },
+      "pending": [
+       "isDaily",
+       "remindAt",
+       "dueAt",
+       "completedAt"
+      ],
+      "rejected": false
+     }
+    ],
+    "changedResults": [],
+    "clock": 1797040800000
+   }
+  },
+  {
+   "name": "daily to one-off completed today",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 1797008400000,
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T1",
+     "isDaily": true,
+     "remindAt": "2026-12-12T12:00:00Z",
+     "dueAt": null,
+     "completedAt": "2026-12-11T17:00:00Z",
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1797008400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [],
+   "op": {
+    "type": "setDaily",
+    "id": "00000000-0000-4000-8000-000000000001",
+    "value": false
+   },
+   "expect": {
+    "changedTodos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T1",
+      "isDaily": false,
+      "remindAt": "2026-12-12T12:00:00Z",
+      "dueAt": null,
+      "completedAt": "2026-12-11T17:00:00Z",
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1796864400000,
+       "isDaily": 1797040800000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1797040800000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      },
+      "pending": [
+       "isDaily",
+       "completedAt"
+      ],
+      "rejected": false
+     }
+    ],
+    "changedResults": [],
+    "clock": 1797040800000
+   }
+  },
+  {
+   "name": "daily to one-off never completed",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 1796864400000,
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T1",
+     "isDaily": true,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [],
+   "op": {
+    "type": "setDaily",
+    "id": "00000000-0000-4000-8000-000000000001",
+    "value": false
+   },
+   "expect": {
+    "changedTodos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T1",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1796864400000,
+       "isDaily": 1797040800000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1797040800000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      },
+      "pending": [
+       "isDaily",
+       "completedAt"
+      ],
+      "rejected": false
+     }
+    ],
+    "changedResults": [],
+    "clock": 1797040800000
+   }
+  },
+  {
+   "name": "one-off to daily",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 1797006600000,
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T1",
+     "isDaily": false,
+     "remindAt": "2026-12-11T01:00:00Z",
+     "dueAt": "2026-12-11T04:00:00Z",
+     "completedAt": "2026-12-11T16:30:00Z",
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1797006600000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [],
+   "op": {
+    "type": "setDaily",
+    "id": "00000000-0000-4000-8000-000000000001",
+    "value": true
+   },
+   "expect": {
+    "changedTodos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T1",
+      "isDaily": true,
+      "remindAt": "2026-12-11T01:00:00Z",
+      "dueAt": "2026-12-11T04:00:00Z",
+      "completedAt": "2026-12-11T16:30:00Z",
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1796864400000,
+       "isDaily": 1797040800000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1797040800000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      },
+      "pending": [
+       "isDaily",
+       "completedAt"
+      ],
+      "rejected": false
+     }
+    ],
+    "changedResults": [],
+    "clock": 1797040800000
+   }
+  },
+  {
+   "name": "delete",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 1796864400000,
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T1",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [],
+   "op": {
+    "type": "delete",
+    "id": "00000000-0000-4000-8000-000000000001"
+   },
+   "expect": {
+    "changedTodos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T1",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": "2026-12-12T02:00:00Z",
+      "stamps": {
+       "title": 1796864400000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1797040800000
+      },
+      "pending": [
+       "deletedAt"
+      ],
+      "rejected": false
+     }
+    ],
+    "changedResults": [],
+    "clock": 1797040800000
+   }
+  },
+  {
+   "name": "move up",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 1797037200000,
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T1",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "F",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000002",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T2",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-12T01:00:00Z",
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1797037200000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000003",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T3",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "k",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000004",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T4",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "s",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [],
+   "op": {
+    "type": "moveBefore",
+    "id": "00000000-0000-4000-8000-000000000004",
+    "target": "00000000-0000-4000-8000-000000000003"
+   },
+   "expect": {
+    "changedTodos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000004",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T4",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "c",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1796864400000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1797040800000,
+       "deletedAt": 1796864400000
+      },
+      "pending": [
+       "position"
+      ],
+      "rejected": false
+     }
+    ],
+    "changedResults": [],
+    "clock": 1797040800000
+   }
+  },
+  {
+   "name": "move down",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 1797037200000,
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T1",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "F",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000002",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T2",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "N",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000003",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T3",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-12T01:00:00Z",
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1797037200000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000004",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T4",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "k",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [],
+   "op": {
+    "type": "moveAfter",
+    "id": "00000000-0000-4000-8000-000000000001",
+    "target": "00000000-0000-4000-8000-000000000002"
+   },
+   "expect": {
+    "changedTodos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T1",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "R",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1796864400000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1797040800000,
+       "deletedAt": 1796864400000
+      },
+      "pending": [
+       "position"
+      ],
+      "rejected": false
+     }
+    ],
+    "changedResults": [],
+    "clock": 1797040800000
+   }
+  },
+  {
+   "name": "move between two equal keys",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 1796864400000,
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T1",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "F",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000002",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T2",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000003",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T3",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000004",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T4",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000005",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T5",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "k",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [],
+   "op": {
+    "type": "moveAfter",
+    "id": "00000000-0000-4000-8000-000000000001",
+    "target": "00000000-0000-4000-8000-000000000002"
+   },
+   "expect": {
+    "changedTodos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T1",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "Y",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1796864400000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1797040800000,
+       "deletedAt": 1796864400000
+      },
+      "pending": [
+       "position"
+      ],
+      "rejected": false
+     },
+     {
+      "id": "00000000-0000-4000-8000-000000000003",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T3",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "c",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1796864400000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1797040800000,
+       "deletedAt": 1796864400000
+      },
+      "pending": [
+       "position"
+      ],
+      "rejected": false
+     },
+     {
+      "id": "00000000-0000-4000-8000-000000000004",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T4",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "g",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1796864400000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1797040800000,
+       "deletedAt": 1796864400000
+      },
+      "pending": [
+       "position"
+      ],
+      "rejected": false
+     }
+    ],
+    "changedResults": [],
+    "clock": 1797040800000
+   }
+  },
+  {
+   "name": "move to where it already is",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 1796864400000,
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T1",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "F",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000002",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T2",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000003",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T3",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "k",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [],
+   "op": {
+    "type": "moveBefore",
+    "id": "00000000-0000-4000-8000-000000000001",
+    "target": "00000000-0000-4000-8000-000000000002"
+   },
+   "expect": {
+    "changedTodos": [],
+    "changedResults": [],
+    "clock": 1796864400000
+   }
+  },
+  {
+   "name": "local change clears the rejected flag",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 1796950800000,
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T1",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 3,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796950800000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     },
+     "pending": [
+      "urgency"
+     ],
+     "rejected": true
+    }
+   ],
+   "results": [],
+   "op": {
+    "type": "rename",
+    "id": "00000000-0000-4000-8000-000000000001",
+    "title": "Renamed"
+   },
+   "expect": {
+    "changedTodos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "Renamed",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 3,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1797040800000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796950800000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      },
+      "pending": [
+       "title",
+       "urgency"
+      ],
+      "rejected": false
+     }
+    ],
+    "changedResults": [],
+    "clock": 1797040800000
+   }
+  },
+  {
+   "name": "move after the todo it already follows",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 1797037200000,
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T1",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "F",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000002",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T2",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000003",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T3",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": "2026-12-12T01:00:00Z",
+     "urgency": 2,
+     "importance": 2,
+     "position": "k",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1797037200000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [],
+   "op": {
+    "type": "moveAfter",
+    "id": "00000000-0000-4000-8000-000000000002",
+    "target": "00000000-0000-4000-8000-000000000001"
+   },
+   "expect": {
+    "changedTodos": [],
+    "changedResults": [],
+    "clock": 1797037200000
+   }
+  },
+  {
+   "name": "commit trims the title",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 1796864400000,
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T1",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [],
+   "op": {
+    "type": "commit",
+    "id": "00000000-0000-4000-8000-000000000001",
+    "opened": {
+     "title": "T1",
+     "remindAt": null,
+     "dueAt": null,
+     "urgency": 2,
+     "importance": 2
+    },
+    "left": {
+     "title": "  Read a book  ",
+     "remindAt": null,
+     "dueAt": null,
+     "urgency": 2,
+     "importance": 2
+    }
+   },
+   "expect": {
+    "changedTodos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "Read a book",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1797040800000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      },
+      "pending": [
+       "title"
+      ],
+      "rejected": false
+     }
+    ],
+    "changedResults": [],
+    "clock": 1797040800000
+   }
+  },
+  {
+   "name": "commit ignores a blank title",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 1796864400000,
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T1",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [],
+   "op": {
+    "type": "commit",
+    "id": "00000000-0000-4000-8000-000000000001",
+    "opened": {
+     "title": "T1",
+     "remindAt": null,
+     "dueAt": null,
+     "urgency": 2,
+     "importance": 2
+    },
+    "left": {
+     "title": "   ",
+     "remindAt": null,
+     "dueAt": null,
+     "urgency": 3,
+     "importance": 2
+    }
+   },
+   "expect": {
+    "changedTodos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T1",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 3,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1796864400000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1797040800000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      },
+      "pending": [
+       "urgency"
+      ],
+      "rejected": false
+     }
+    ],
+    "changedResults": [],
+    "clock": 1797040800000
+   }
+  }
+ ]
+}

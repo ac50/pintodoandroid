@@ -1,0 +1,2615 @@
+{
+ "file": "overlay.json",
+ "version": 1,
+ "cases": [
+  {
+   "name": "plain apply",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 1797040680000,
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "Buy milk",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1797040680000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     },
+     "pending": [
+      "title"
+     ]
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000002",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T2",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "k",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [],
+   "op": {
+    "type": "applyResponse",
+    "state": {
+     "lastSeq": 12,
+     "epoch": "e1"
+    },
+    "since": 12,
+    "sent": [
+     {
+      "kind": "todo",
+      "id": "00000000-0000-4000-8000-000000000001",
+      "stamps": {
+       "title": 1797040680000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      }
+     }
+    ],
+    "response": {
+     "epoch": "e1",
+     "seq": 14,
+     "more": false,
+     "todos": [
+      {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "Buy milk",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1797040680000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000002",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T2",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 3,
+       "importance": 2,
+       "position": "F",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1797039000000,
+        "importance": 1796864400000,
+        "position": 1797039000000,
+        "deletedAt": 1796864400000
+       }
+      }
+     ],
+     "results": [],
+     "rejected": [],
+     "clock": 1797040680000
+    }
+   },
+   "expect": {
+    "changedTodos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "Buy milk",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1797040680000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      },
+      "pending": [],
+      "rejected": false
+     },
+     {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T2",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 3,
+      "importance": 2,
+      "position": "F",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1796864400000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1797039000000,
+       "importance": 1796864400000,
+       "position": 1797039000000,
+       "deletedAt": 1796864400000
+      },
+      "pending": [],
+      "rejected": false
+     }
+    ],
+    "changedResults": [],
+    "clock": 1797040680000,
+    "state": {
+     "lastSeq": 14,
+     "epoch": "e1"
+    },
+    "restart": false,
+    "syncAgain": false
+   }
+  },
+  {
+   "name": "new record from the server is added",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 1797040680000,
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "Buy milk",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1797040680000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [],
+   "op": {
+    "type": "applyResponse",
+    "state": {
+     "lastSeq": 12,
+     "epoch": "e1"
+    },
+    "since": 12,
+    "sent": [],
+    "response": {
+     "epoch": "e1",
+     "seq": 14,
+     "more": false,
+     "todos": [
+      {
+       "id": "00000000-0000-4000-8000-000000000002",
+       "createdAt": "2026-12-12T01:30:00Z",
+       "title": "Water plants",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": "2026-12-12T01:40:00Z",
+       "urgency": 2,
+       "importance": 2,
+       "position": "k",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1797039000000,
+        "isDaily": 1797039000000,
+        "remindAt": 1797039000000,
+        "dueAt": 1797039000000,
+        "completedAt": 1797039600000,
+        "urgency": 1797039000000,
+        "importance": 1797039000000,
+        "position": 1797039000000,
+        "deletedAt": 1797039000000
+       }
+      }
+     ],
+     "results": [
+      {
+       "todoId": "00000000-0000-4000-8000-000000000002",
+       "day": "2026-12-12",
+       "title": "Water plants",
+       "isDaily": false,
+       "urgency": 2,
+       "importance": 2,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": "2026-12-12T01:40:00Z",
+       "stamps": {
+        "title": 1797039600000,
+        "isDaily": 1797039600000,
+        "urgency": 1797039600000,
+        "importance": 1797039600000,
+        "remindAt": 1797039600000,
+        "dueAt": 1797039600000,
+        "completedAt": 1797039600000
+       }
+      }
+     ],
+     "rejected": [],
+     "clock": 1797040680000
+    }
+   },
+   "expect": {
+    "changedTodos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "createdAt": "2026-12-12T01:30:00Z",
+      "title": "Water plants",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": "2026-12-12T01:40:00Z",
+      "urgency": 2,
+      "importance": 2,
+      "position": "k",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1797039000000,
+       "isDaily": 1797039000000,
+       "remindAt": 1797039000000,
+       "dueAt": 1797039000000,
+       "completedAt": 1797039600000,
+       "urgency": 1797039000000,
+       "importance": 1797039000000,
+       "position": 1797039000000,
+       "deletedAt": 1797039000000
+      },
+      "pending": [],
+      "rejected": false
+     }
+    ],
+    "changedResults": [
+     {
+      "todoId": "00000000-0000-4000-8000-000000000002",
+      "day": "2026-12-12",
+      "title": "Water plants",
+      "isDaily": false,
+      "urgency": 2,
+      "importance": 2,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": "2026-12-12T01:40:00Z",
+      "stamps": {
+       "title": 1797039600000,
+       "isDaily": 1797039600000,
+       "urgency": 1797039600000,
+       "importance": 1797039600000,
+       "remindAt": 1797039600000,
+       "dueAt": 1797039600000,
+       "completedAt": 1797039600000
+      },
+      "pending": [],
+      "rejected": false
+     }
+    ],
+    "clock": 1797040680000,
+    "state": {
+     "lastSeq": 14,
+     "epoch": "e1"
+    },
+    "restart": false,
+    "syncAgain": false
+   }
+  },
+  {
+   "name": "field changed while waiting stays pending",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 1797040688000,
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "Plan the trip",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1797040685000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     },
+     "pending": [
+      "title"
+     ]
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000002",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T2",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "k",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1797040688000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     },
+     "pending": [
+      "completedAt"
+     ]
+    }
+   ],
+   "results": [
+    {
+     "todoId": "00000000-0000-4000-8000-000000000002",
+     "day": "2026-12-12",
+     "title": "T2",
+     "isDaily": false,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "stamps": {
+      "title": 1797040680000,
+      "isDaily": 1797040680000,
+      "urgency": 1797040680000,
+      "importance": 1797040680000,
+      "remindAt": 1797040680000,
+      "dueAt": 1797040680000,
+      "completedAt": 1797040688000
+     },
+     "pending": [
+      "title",
+      "isDaily",
+      "urgency",
+      "importance",
+      "remindAt",
+      "dueAt",
+      "completedAt"
+     ]
+    }
+   ],
+   "op": {
+    "type": "applyResponse",
+    "state": {
+     "lastSeq": 12,
+     "epoch": "e1"
+    },
+    "since": 12,
+    "sent": [
+     {
+      "kind": "todo",
+      "id": "00000000-0000-4000-8000-000000000001",
+      "stamps": {
+       "title": 1797040620000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      }
+     },
+     {
+      "kind": "todo",
+      "id": "00000000-0000-4000-8000-000000000002",
+      "stamps": {
+       "title": 1796864400000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1797040680000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      }
+     },
+     {
+      "kind": "result",
+      "todoId": "00000000-0000-4000-8000-000000000002",
+      "day": "2026-12-12",
+      "stamps": {
+       "title": 1797040680000,
+       "isDaily": 1797040680000,
+       "urgency": 1797040680000,
+       "importance": 1797040680000,
+       "remindAt": 1797040680000,
+       "dueAt": 1797040680000,
+       "completedAt": 1797040680000
+      }
+     }
+    ],
+    "response": {
+     "epoch": "e1",
+     "seq": 16,
+     "more": false,
+     "todos": [
+      {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "Plan trip",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 3,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1797040620000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1797039000000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000002",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T2",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": "2026-12-12T01:58:00Z",
+       "urgency": 2,
+       "importance": 2,
+       "position": "k",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1797040680000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     ],
+     "results": [
+      {
+       "todoId": "00000000-0000-4000-8000-000000000002",
+       "day": "2026-12-12",
+       "title": "T2",
+       "isDaily": false,
+       "urgency": 2,
+       "importance": 2,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": "2026-12-12T01:58:00Z",
+       "stamps": {
+        "title": 1797040680000,
+        "isDaily": 1797040680000,
+        "urgency": 1797040680000,
+        "importance": 1797040680000,
+        "remindAt": 1797040680000,
+        "dueAt": 1797040680000,
+        "completedAt": 1797040680000
+       }
+      }
+     ],
+     "rejected": [],
+     "clock": 1797040680000
+    }
+   },
+   "expect": {
+    "changedTodos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "Plan the trip",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 3,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1797040685000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1797039000000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      },
+      "pending": [
+       "title"
+      ],
+      "rejected": false
+     }
+    ],
+    "changedResults": [
+     {
+      "todoId": "00000000-0000-4000-8000-000000000002",
+      "day": "2026-12-12",
+      "title": "T2",
+      "isDaily": false,
+      "urgency": 2,
+      "importance": 2,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "stamps": {
+       "title": 1797040680000,
+       "isDaily": 1797040680000,
+       "urgency": 1797040680000,
+       "importance": 1797040680000,
+       "remindAt": 1797040680000,
+       "dueAt": 1797040680000,
+       "completedAt": 1797040688000
+      },
+      "pending": [
+       "completedAt"
+      ],
+      "rejected": false
+     }
+    ],
+    "clock": 1797040688000,
+    "state": {
+     "lastSeq": 16,
+     "epoch": "e1"
+    },
+    "restart": false,
+    "syncAgain": true
+   }
+  },
+  {
+   "name": "losing upload takes the winning value",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 1797040680000,
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "Call Ann",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1797040680000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     },
+     "pending": [
+      "title"
+     ]
+    }
+   ],
+   "results": [],
+   "op": {
+    "type": "applyResponse",
+    "state": {
+     "lastSeq": 12,
+     "epoch": "e1"
+    },
+    "since": 12,
+    "sent": [
+     {
+      "kind": "todo",
+      "id": "00000000-0000-4000-8000-000000000001",
+      "stamps": {
+       "title": 1797040680000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      }
+     }
+    ],
+    "response": {
+     "epoch": "e1",
+     "seq": 13,
+     "more": false,
+     "todos": [
+      {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "Call Bob",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1797040740000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     ],
+     "results": [],
+     "rejected": [],
+     "clock": 1797040740000
+    }
+   },
+   "expect": {
+    "changedTodos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "Call Bob",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1797040740000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      },
+      "pending": [],
+      "rejected": false
+     }
+    ],
+    "changedResults": [],
+    "clock": 1797040740000,
+    "state": {
+     "lastSeq": 13,
+     "epoch": "e1"
+    },
+    "restart": false,
+    "syncAgain": false
+   }
+  },
+  {
+   "name": "rejected record is flagged and stays pending",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 1797040680000,
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T1",
+     "isDaily": true,
+     "remindAt": "2026-12-10T23:30:00Z",
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000002",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "Pay rent",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "k",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1797040680000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     },
+     "pending": [
+      "title"
+     ]
+    }
+   ],
+   "results": [
+    {
+     "todoId": "00000000-0000-4000-8000-000000000001",
+     "day": "2026-12-11",
+     "title": "T1",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": "2026-12-10T23:30:00Z",
+     "dueAt": null,
+     "completedAt": null,
+     "stamps": {
+      "title": 0,
+      "isDaily": 0,
+      "urgency": 0,
+      "importance": 0,
+      "remindAt": 0,
+      "dueAt": 0,
+      "completedAt": 0
+     },
+     "pending": [
+      "title",
+      "isDaily",
+      "urgency",
+      "importance",
+      "remindAt",
+      "dueAt",
+      "completedAt"
+     ]
+    }
+   ],
+   "op": {
+    "type": "applyResponse",
+    "state": {
+     "lastSeq": 12,
+     "epoch": "e1"
+    },
+    "since": 12,
+    "sent": [
+     {
+      "kind": "todo",
+      "id": "00000000-0000-4000-8000-000000000002",
+      "stamps": {
+       "title": 1797040680000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      }
+     },
+     {
+      "kind": "result",
+      "todoId": "00000000-0000-4000-8000-000000000001",
+      "day": "2026-12-11",
+      "stamps": {
+       "title": 0,
+       "isDaily": 0,
+       "urgency": 0,
+       "importance": 0,
+       "remindAt": 0,
+       "dueAt": 0,
+       "completedAt": 0
+      }
+     }
+    ],
+    "response": {
+     "epoch": "e1",
+     "seq": 12,
+     "more": false,
+     "todos": [],
+     "results": [],
+     "rejected": [
+      {
+       "kind": "todo",
+       "id": "00000000-0000-4000-8000-000000000002",
+       "reason": "urgency must be 1, 2 or 3"
+      },
+      {
+       "kind": "result",
+       "todoId": "00000000-0000-4000-8000-000000000001",
+       "day": "2026-12-11",
+       "reason": "remindAt must be a time like 2026-12-12T12:41:07Z"
+      }
+     ],
+     "clock": 1797037200000
+    }
+   },
+   "expect": {
+    "changedTodos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "Pay rent",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "k",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1797040680000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      },
+      "pending": [
+       "title"
+      ],
+      "rejected": true
+     }
+    ],
+    "changedResults": [
+     {
+      "todoId": "00000000-0000-4000-8000-000000000001",
+      "day": "2026-12-11",
+      "title": "T1",
+      "isDaily": true,
+      "urgency": 2,
+      "importance": 2,
+      "remindAt": "2026-12-10T23:30:00Z",
+      "dueAt": null,
+      "completedAt": null,
+      "stamps": {
+       "title": 0,
+       "isDaily": 0,
+       "urgency": 0,
+       "importance": 0,
+       "remindAt": 0,
+       "dueAt": 0,
+       "completedAt": 0
+      },
+      "pending": [
+       "title",
+       "isDaily",
+       "urgency",
+       "importance",
+       "remindAt",
+       "dueAt",
+       "completedAt"
+      ],
+      "rejected": true
+     }
+    ],
+    "clock": 1797040680000,
+    "state": {
+     "lastSeq": 12,
+     "epoch": "e1"
+    },
+    "restart": false,
+    "syncAgain": false
+   }
+  },
+  {
+   "name": "only rejected records left means no sync again",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 1797040680000,
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "Email Li",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1797040680000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     },
+     "pending": [
+      "title"
+     ]
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000002",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T2",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 3,
+     "importance": 2,
+     "position": "k",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1797037200000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     },
+     "pending": [
+      "urgency"
+     ],
+     "rejected": true
+    }
+   ],
+   "results": [],
+   "op": {
+    "type": "applyResponse",
+    "state": {
+     "lastSeq": 12,
+     "epoch": "e1"
+    },
+    "since": 12,
+    "sent": [
+     {
+      "kind": "todo",
+      "id": "00000000-0000-4000-8000-000000000001",
+      "stamps": {
+       "title": 1797040680000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      }
+     }
+    ],
+    "response": {
+     "epoch": "e1",
+     "seq": 14,
+     "more": false,
+     "todos": [
+      {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "Email Li",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1797040680000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000002",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "Clean desk",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "k",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1797039000000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     ],
+     "results": [],
+     "rejected": [],
+     "clock": 1797040680000
+    }
+   },
+   "expect": {
+    "changedTodos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "Email Li",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1797040680000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      },
+      "pending": [],
+      "rejected": false
+     },
+     {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "Clean desk",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 3,
+      "importance": 2,
+      "position": "k",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1797039000000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1797037200000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      },
+      "pending": [
+       "urgency"
+      ],
+      "rejected": true
+     }
+    ],
+    "changedResults": [],
+    "clock": 1797040680000,
+    "state": {
+     "lastSeq": 14,
+     "epoch": "e1"
+    },
+    "restart": false,
+    "syncAgain": false
+   }
+  },
+  {
+   "name": "more means sync again",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 1797040680000,
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "Book tickets",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1797040680000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     },
+     "pending": [
+      "title"
+     ]
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000002",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T2",
+     "isDaily": true,
+     "remindAt": "2026-12-10T23:30:00Z",
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "k",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [
+    {
+     "todoId": "00000000-0000-4000-8000-000000000002",
+     "day": "2026-12-11",
+     "title": "T2",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": "2026-12-10T23:30:00Z",
+     "dueAt": null,
+     "completedAt": null,
+     "stamps": {
+      "title": 0,
+      "isDaily": 0,
+      "urgency": 0,
+      "importance": 0,
+      "remindAt": 0,
+      "dueAt": 0,
+      "completedAt": 0
+     }
+    }
+   ],
+   "op": {
+    "type": "applyResponse",
+    "state": {
+     "lastSeq": 12,
+     "epoch": "e1"
+    },
+    "since": 12,
+    "sent": [
+     {
+      "kind": "todo",
+      "id": "00000000-0000-4000-8000-000000000001",
+      "stamps": {
+       "title": 1797040680000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      }
+     }
+    ],
+    "response": {
+     "epoch": "e1",
+     "seq": 14,
+     "more": true,
+     "todos": [
+      {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "Book tickets",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1797040680000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000002",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T2",
+       "isDaily": true,
+       "remindAt": "2026-12-10T23:30:00Z",
+       "dueAt": null,
+       "completedAt": "2026-12-11T15:50:00Z",
+       "urgency": 2,
+       "importance": 2,
+       "position": "k",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1797004200000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     ],
+     "results": [
+      {
+       "todoId": "00000000-0000-4000-8000-000000000002",
+       "day": "2026-12-11",
+       "title": "T2",
+       "isDaily": true,
+       "urgency": 2,
+       "importance": 2,
+       "remindAt": "2026-12-10T23:30:00Z",
+       "dueAt": null,
+       "completedAt": "2026-12-11T15:50:00Z",
+       "stamps": {
+        "title": 1797004200000,
+        "isDaily": 1797004200000,
+        "urgency": 1797004200000,
+        "importance": 1797004200000,
+        "remindAt": 1797004200000,
+        "dueAt": 1797004200000,
+        "completedAt": 1797004200000
+       }
+      }
+     ],
+     "rejected": [],
+     "clock": 1797040680000
+    }
+   },
+   "expect": {
+    "changedTodos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "Book tickets",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1797040680000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      },
+      "pending": [],
+      "rejected": false
+     },
+     {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T2",
+      "isDaily": true,
+      "remindAt": "2026-12-10T23:30:00Z",
+      "dueAt": null,
+      "completedAt": "2026-12-11T15:50:00Z",
+      "urgency": 2,
+      "importance": 2,
+      "position": "k",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1796864400000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1797004200000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      },
+      "pending": [],
+      "rejected": false
+     }
+    ],
+    "changedResults": [
+     {
+      "todoId": "00000000-0000-4000-8000-000000000002",
+      "day": "2026-12-11",
+      "title": "T2",
+      "isDaily": true,
+      "urgency": 2,
+      "importance": 2,
+      "remindAt": "2026-12-10T23:30:00Z",
+      "dueAt": null,
+      "completedAt": "2026-12-11T15:50:00Z",
+      "stamps": {
+       "title": 1797004200000,
+       "isDaily": 1797004200000,
+       "urgency": 1797004200000,
+       "importance": 1797004200000,
+       "remindAt": 1797004200000,
+       "dueAt": 1797004200000,
+       "completedAt": 1797004200000
+      },
+      "pending": [],
+      "rejected": false
+     }
+    ],
+    "clock": 1797040680000,
+    "state": {
+     "lastSeq": 14,
+     "epoch": "e1"
+    },
+    "restart": false,
+    "syncAgain": true
+   }
+  },
+  {
+   "name": "changed epoch restarts",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 1797040680000,
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "Buy bread",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1797040680000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     },
+     "pending": [
+      "title"
+     ]
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000002",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T2",
+     "isDaily": true,
+     "remindAt": "2026-12-10T23:30:00Z",
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 3,
+     "importance": 2,
+     "position": "k",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1797037200000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000004",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T4",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 1,
+     "position": "s",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1797036000000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     },
+     "pending": [
+      "importance"
+     ],
+     "rejected": true
+    }
+   ],
+   "results": [
+    {
+     "todoId": "00000000-0000-4000-8000-000000000002",
+     "day": "2026-12-11",
+     "title": "T2",
+     "isDaily": true,
+     "urgency": 2,
+     "importance": 2,
+     "remindAt": "2026-12-10T23:30:00Z",
+     "dueAt": null,
+     "completedAt": null,
+     "stamps": {
+      "title": 0,
+      "isDaily": 0,
+      "urgency": 0,
+      "importance": 0,
+      "remindAt": 0,
+      "dueAt": 0,
+      "completedAt": 0
+     }
+    }
+   ],
+   "op": {
+    "type": "applyResponse",
+    "state": {
+     "lastSeq": 12,
+     "epoch": "e1"
+    },
+    "since": 12,
+    "sent": [
+     {
+      "kind": "todo",
+      "id": "00000000-0000-4000-8000-000000000001",
+      "stamps": {
+       "title": 1797040680000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      }
+     }
+    ],
+    "response": {
+     "epoch": "e2",
+     "seq": 15,
+     "more": false,
+     "todos": [
+      {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "Buy bread",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1797040680000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000002",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T2",
+       "isDaily": true,
+       "remindAt": "2026-12-10T23:30:00Z",
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "k",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000003",
+       "createdAt": "2026-12-11T09:00:00Z",
+       "title": "Renew passport",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "c",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796979600000,
+        "isDaily": 1796979600000,
+        "remindAt": 1796979600000,
+        "dueAt": 1796979600000,
+        "completedAt": 1796979600000,
+        "urgency": 1796979600000,
+        "importance": 1796979600000,
+        "position": 1796979600000,
+        "deletedAt": 1796979600000
+       }
+      }
+     ],
+     "results": [],
+     "rejected": [],
+     "clock": 1797040680000
+    }
+   },
+   "expect": {
+    "changedTodos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "Buy bread",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1797040680000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      },
+      "pending": [
+       "title",
+       "isDaily",
+       "remindAt",
+       "dueAt",
+       "completedAt",
+       "urgency",
+       "importance",
+       "position",
+       "deletedAt"
+      ],
+      "rejected": false
+     },
+     {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T2",
+      "isDaily": true,
+      "remindAt": "2026-12-10T23:30:00Z",
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 3,
+      "importance": 2,
+      "position": "k",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1796864400000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1797037200000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      },
+      "pending": [
+       "title",
+       "isDaily",
+       "remindAt",
+       "dueAt",
+       "completedAt",
+       "urgency",
+       "importance",
+       "position",
+       "deletedAt"
+      ],
+      "rejected": false
+     },
+     {
+      "id": "00000000-0000-4000-8000-000000000003",
+      "createdAt": "2026-12-11T09:00:00Z",
+      "title": "Renew passport",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "c",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1796979600000,
+       "isDaily": 1796979600000,
+       "remindAt": 1796979600000,
+       "dueAt": 1796979600000,
+       "completedAt": 1796979600000,
+       "urgency": 1796979600000,
+       "importance": 1796979600000,
+       "position": 1796979600000,
+       "deletedAt": 1796979600000
+      },
+      "pending": [],
+      "rejected": false
+     },
+     {
+      "id": "00000000-0000-4000-8000-000000000004",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T4",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 1,
+      "position": "s",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1796864400000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1797036000000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      },
+      "pending": [
+       "title",
+       "isDaily",
+       "remindAt",
+       "dueAt",
+       "completedAt",
+       "urgency",
+       "importance",
+       "position",
+       "deletedAt"
+      ],
+      "rejected": false
+     }
+    ],
+    "changedResults": [
+     {
+      "todoId": "00000000-0000-4000-8000-000000000002",
+      "day": "2026-12-11",
+      "title": "T2",
+      "isDaily": true,
+      "urgency": 2,
+      "importance": 2,
+      "remindAt": "2026-12-10T23:30:00Z",
+      "dueAt": null,
+      "completedAt": null,
+      "stamps": {
+       "title": 0,
+       "isDaily": 0,
+       "urgency": 0,
+       "importance": 0,
+       "remindAt": 0,
+       "dueAt": 0,
+       "completedAt": 0
+      },
+      "pending": [
+       "title",
+       "isDaily",
+       "urgency",
+       "importance",
+       "remindAt",
+       "dueAt",
+       "completedAt"
+      ],
+      "rejected": false
+     }
+    ],
+    "clock": 1797040680000,
+    "state": {
+     "lastSeq": 0,
+     "epoch": "e2"
+    },
+    "restart": true,
+    "syncAgain": true
+   }
+  },
+  {
+   "name": "no epoch yet does not restart",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 1796864400000,
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T1",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     },
+     "pending": [
+      "title",
+      "isDaily",
+      "remindAt",
+      "dueAt",
+      "completedAt",
+      "urgency",
+      "importance",
+      "position",
+      "deletedAt"
+     ]
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000002",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T2",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "k",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     },
+     "pending": [
+      "title",
+      "isDaily",
+      "remindAt",
+      "dueAt",
+      "completedAt",
+      "urgency",
+      "importance",
+      "position",
+      "deletedAt"
+     ]
+    }
+   ],
+   "results": [],
+   "op": {
+    "type": "applyResponse",
+    "state": {
+     "lastSeq": 0,
+     "epoch": null
+    },
+    "since": 0,
+    "sent": [
+     {
+      "kind": "todo",
+      "id": "00000000-0000-4000-8000-000000000001",
+      "stamps": {
+       "title": 1796864400000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      }
+     },
+     {
+      "kind": "todo",
+      "id": "00000000-0000-4000-8000-000000000002",
+      "stamps": {
+       "title": 1796864400000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      }
+     }
+    ],
+    "response": {
+     "epoch": "e1",
+     "seq": 7,
+     "more": false,
+     "todos": [
+      {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T1",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000002",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "T2",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "k",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796864400000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000003",
+       "createdAt": "2026-12-11T09:00:00Z",
+       "title": "Renew passport",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "c",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796979600000,
+        "isDaily": 1796979600000,
+        "remindAt": 1796979600000,
+        "dueAt": 1796979600000,
+        "completedAt": 1796979600000,
+        "urgency": 1796979600000,
+        "importance": 1796979600000,
+        "position": 1796979600000,
+        "deletedAt": 1796979600000
+       }
+      }
+     ],
+     "results": [],
+     "rejected": [],
+     "clock": 1796979600000
+    }
+   },
+   "expect": {
+    "changedTodos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T1",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1796864400000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      },
+      "pending": [],
+      "rejected": false
+     },
+     {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T2",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "k",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1796864400000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      },
+      "pending": [],
+      "rejected": false
+     },
+     {
+      "id": "00000000-0000-4000-8000-000000000003",
+      "createdAt": "2026-12-11T09:00:00Z",
+      "title": "Renew passport",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "c",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1796979600000,
+       "isDaily": 1796979600000,
+       "remindAt": 1796979600000,
+       "dueAt": 1796979600000,
+       "completedAt": 1796979600000,
+       "urgency": 1796979600000,
+       "importance": 1796979600000,
+       "position": 1796979600000,
+       "deletedAt": 1796979600000
+      },
+      "pending": [],
+      "rejected": false
+     }
+    ],
+    "changedResults": [],
+    "clock": 1796979600000,
+    "state": {
+     "lastSeq": 7,
+     "epoch": "e1"
+    },
+    "restart": false,
+    "syncAgain": false
+   }
+  },
+  {
+   "name": "seq below since restarts",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 1797040680000,
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "Fix bike",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1797040680000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     },
+     "pending": [
+      "title"
+     ]
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000002",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T2",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "k",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [],
+   "op": {
+    "type": "applyResponse",
+    "state": {
+     "lastSeq": 12,
+     "epoch": "e1"
+    },
+    "since": 12,
+    "sent": [
+     {
+      "kind": "todo",
+      "id": "00000000-0000-4000-8000-000000000001",
+      "stamps": {
+       "title": 1797040680000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      }
+     }
+    ],
+    "response": {
+     "epoch": "e1",
+     "seq": 10,
+     "more": false,
+     "todos": [
+      {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "Fix bike",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1797040680000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     ],
+     "results": [],
+     "rejected": [],
+     "clock": 1797040680000
+    }
+   },
+   "expect": {
+    "changedTodos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "Fix bike",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1797040680000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      },
+      "pending": [
+       "title",
+       "isDaily",
+       "remindAt",
+       "dueAt",
+       "completedAt",
+       "urgency",
+       "importance",
+       "position",
+       "deletedAt"
+      ],
+      "rejected": false
+     },
+     {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "T2",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "k",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1796864400000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      },
+      "pending": [
+       "title",
+       "isDaily",
+       "remindAt",
+       "dueAt",
+       "completedAt",
+       "urgency",
+       "importance",
+       "position",
+       "deletedAt"
+      ],
+      "rejected": false
+     }
+    ],
+    "changedResults": [],
+    "clock": 1797040680000,
+    "state": {
+     "lastSeq": 0,
+     "epoch": "e1"
+    },
+    "restart": true,
+    "syncAgain": true
+   }
+  },
+  {
+   "name": "clock takes the larger",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 1797040680000,
+   "todos": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "Buy milk",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "V",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1797040680000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000002",
+     "createdAt": "2026-12-10T01:00:00Z",
+     "title": "T2",
+     "isDaily": false,
+     "remindAt": null,
+     "dueAt": null,
+     "completedAt": null,
+     "urgency": 2,
+     "importance": 2,
+     "position": "k",
+     "deletedAt": null,
+     "stamps": {
+      "title": 1796864400000,
+      "isDaily": 1796864400000,
+      "remindAt": 1796864400000,
+      "dueAt": 1796864400000,
+      "completedAt": 1796864400000,
+      "urgency": 1796864400000,
+      "importance": 1796864400000,
+      "position": 1796864400000,
+      "deletedAt": 1796864400000
+     }
+    }
+   ],
+   "results": [],
+   "op": {
+    "type": "applyResponse",
+    "state": {
+     "lastSeq": 12,
+     "epoch": "e1"
+    },
+    "since": 12,
+    "sent": [],
+    "response": {
+     "epoch": "e1",
+     "seq": 13,
+     "more": false,
+     "todos": [
+      {
+       "id": "00000000-0000-4000-8000-000000000002",
+       "createdAt": "2026-12-10T01:00:00Z",
+       "title": "Walk the dog",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "k",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1797040790000,
+        "isDaily": 1796864400000,
+        "remindAt": 1796864400000,
+        "dueAt": 1796864400000,
+        "completedAt": 1796864400000,
+        "urgency": 1796864400000,
+        "importance": 1796864400000,
+        "position": 1796864400000,
+        "deletedAt": 1796864400000
+       }
+      }
+     ],
+     "results": [],
+     "rejected": [],
+     "clock": 1797040790000
+    }
+   },
+   "expect": {
+    "changedTodos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "createdAt": "2026-12-10T01:00:00Z",
+      "title": "Walk the dog",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "k",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1797040790000,
+       "isDaily": 1796864400000,
+       "remindAt": 1796864400000,
+       "dueAt": 1796864400000,
+       "completedAt": 1796864400000,
+       "urgency": 1796864400000,
+       "importance": 1796864400000,
+       "position": 1796864400000,
+       "deletedAt": 1796864400000
+      },
+      "pending": [],
+      "rejected": false
+     }
+    ],
+    "changedResults": [],
+    "clock": 1797040790000,
+    "state": {
+     "lastSeq": 13,
+     "epoch": "e1"
+    },
+    "restart": false,
+    "syncAgain": false
+   }
+  },
+  {
+   "name": "restart alone means sync again",
+   "now": "2026-12-12T02:00:00Z",
+   "zone": "Asia/Shanghai",
+   "clock": 0,
+   "todos": [],
+   "results": [],
+   "op": {
+    "type": "applyResponse",
+    "state": {
+     "lastSeq": 0,
+     "epoch": "e1"
+    },
+    "since": 0,
+    "sent": [],
+    "response": {
+     "epoch": "e2",
+     "seq": 1,
+     "more": false,
+     "todos": [
+      {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "createdAt": "2026-12-11T09:00:00Z",
+       "title": "Renew passport",
+       "isDaily": false,
+       "remindAt": null,
+       "dueAt": null,
+       "completedAt": null,
+       "urgency": 2,
+       "importance": 2,
+       "position": "V",
+       "deletedAt": null,
+       "stamps": {
+        "title": 1796979600000,
+        "isDaily": 1796979600000,
+        "remindAt": 1796979600000,
+        "dueAt": 1796979600000,
+        "completedAt": 1796979600000,
+        "urgency": 1796979600000,
+        "importance": 1796979600000,
+        "position": 1796979600000,
+        "deletedAt": 1796979600000
+       }
+      }
+     ],
+     "results": [],
+     "rejected": [],
+     "clock": 1796979600000
+    }
+   },
+   "expect": {
+    "changedTodos": [
+     {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "createdAt": "2026-12-11T09:00:00Z",
+      "title": "Renew passport",
+      "isDaily": false,
+      "remindAt": null,
+      "dueAt": null,
+      "completedAt": null,
+      "urgency": 2,
+      "importance": 2,
+      "position": "V",
+      "deletedAt": null,
+      "stamps": {
+       "title": 1796979600000,
+       "isDaily": 1796979600000,
+       "remindAt": 1796979600000,
+       "dueAt": 1796979600000,
+       "completedAt": 1796979600000,
+       "urgency": 1796979600000,
+       "importance": 1796979600000,
+       "position": 1796979600000,
+       "deletedAt": 1796979600000
+      },
+      "pending": [],
+      "rejected": false
+     }
+    ],
+    "changedResults": [],
+    "clock": 1796979600000,
+    "state": {
+     "lastSeq": 0,
+     "epoch": "e2"
+    },
+    "restart": true,
+    "syncAgain": true
+   }
+  }
+ ]
+}
