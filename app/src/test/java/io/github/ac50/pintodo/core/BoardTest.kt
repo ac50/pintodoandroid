@@ -159,4 +159,11 @@ class BoardTest {
         val board = Board(listOf(todo(1, "V", completedAt = at("2026-12-11 20:00"))))
         assertEquals(board, board.untick(id(1), tickNow, zone))
     }
+
+    @Test fun closeDaysOnAnEmptyBoardOnlyRecordsYesterday() {
+        val closed = Board().closeDays(at("2026-12-12 09:00"), zone)
+        assertTrue(closed.results.isEmpty())
+        assertEquals("2026-12-11", closed.state.lastClosedDay)
+        assertEquals(closed, closed.closeDays(at("2026-12-12 09:00"), zone))
+    }
 }
