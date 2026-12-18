@@ -35,7 +35,7 @@ fun Todo.occurrence(time: Instant?, day: Instant, zone: ZoneId): Instant? {
 }
 
 fun Todo.status(now: Instant, zone: ZoneId): TodoStatus = when {
-    isDone -> TodoStatus.DONE
+    isDoneAt(now, zone) -> TodoStatus.DONE
     occurrence(dueAt, now, zone)?.let { it <= now } == true -> TodoStatus.OVERDUE
     occurrence(remindAt, now, zone)?.let { it <= now } == true -> TodoStatus.REMINDING
     else -> TodoStatus.NORMAL
