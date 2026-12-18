@@ -29,9 +29,6 @@ object History {
         val due = todo.dueAt?.let { Stamp.format(it, if (todo.isDaily) "HH:mm" else "yyyy-MM-dd HH:mm", zone) }
         val completed = todo.completedAt?.let { Stamp.format(it, "yyyy-MM-dd HH:mm", zone) }
         return listOf(day, todo.title, if (todo.isDaily) "每天" else "一次", due.orEmpty(), completed.orEmpty())
-            .joinToString(",") { escaped(it) }
+            .joinToString(",") { Csv.field(it) }
     }
-
-    private fun escaped(field: String) =
-        if (field.any { it in ",\"\n\r" }) "\"" + field.replace("\"", "\"\"") + "\"" else field
 }

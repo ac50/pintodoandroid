@@ -248,4 +248,16 @@ class BoardTest {
         assertEquals(0L, outcome.board.state.lastSeq)
         assertEquals("e2", outcome.board.state.epoch)
     }
+
+    @Test fun exportOrdersTitlesByUtf8Bytes() {
+        fun row(title: String) = DayResult(
+            todoId = UUID.randomUUID(), day = "2026-12-11", title = title, isDaily = true,
+            urgency = 2, importance = 2, remindAt = null, dueAt = null, completedAt = null,
+        )
+        // U+FF21 (UTF-8 EF BC A1) sorts before U+1F600 (F0 9F 98 80); in UTF-16 the surrogate D83D sorts first.
+        val board = Board(results = listOf(row("\uD83D\uDE00"), row("\uFF21")))
+        val lines = board.historyCsv(at("2026-12-12 10:00"), zone).lines()
+        assertEquals("2026-12-11,\uFF21,每天,中,中,,", lines[1])
+        assertEquals("2026-12-11,\uD83D\uDE00,每天,中,中,,", lines[2])
+    }
 }
