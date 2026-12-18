@@ -5,6 +5,7 @@ import org.json.JSONObject
 import java.io.File
 import java.time.Instant
 import java.time.ZoneId
+import java.util.UUID
 
 /** The verbatim copy of pintodoserver/spec-tests; app/build.gradle.kts passes its path as the system property "specTests". */
 val specDir: File
@@ -107,4 +108,23 @@ fun specTime(value: Any?): Instant? = when {
     value == null || value === JSONObject.NULL -> null
     value is String -> WireTime.parse(value) ?: throw AssertionError("not a time: $value")
     else -> throw AssertionError("not a time or null: $value")
+}
+
+/** The records of a JSON array, each read by Wire.todo; JSON null or a missing key (null) is none. */
+fun specTodos(value: Any?): List<Todo> = specItems(value).map { Wire.todo(it) }
+
+/** The result rows of a JSON array, each read by Wire.result; JSON null or a missing key (null) is none. */
+fun specResults(value: Any?): List<DayResult> = specItems(value).map { Wire.result(it) }
+
+/** An id string that Ids.parse reads; anything else fails. */
+fun specId(value: Any?): UUID = (value as? String)?.let { Ids.parse(it) } ?: throw AssertionError("not an id: $value")
+
+/** The ids of a JSON array; JSON null or a missing key (null) is none. */
+fun specIds(value: Any?): List<UUID> = specItems(value).map { specId(it) }
+
+/** The items of a JSON array, as they are; JSON null or a missing key (null) is none, anything else fails. */
+private fun specItems(value: Any?): List<Any?> = when {
+    value == null || value === JSONObject.NULL -> emptyList()
+    value is JSONArray -> (0 until value.length()).map { value.opt(it) }
+    else -> throw AssertionError("not an array: $value")
 }

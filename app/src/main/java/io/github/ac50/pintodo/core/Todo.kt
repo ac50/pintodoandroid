@@ -12,6 +12,15 @@ data class Todo(
     val remindAt: Instant? = null,
     val dueAt: Instant? = null,
     val completedAt: Instant? = null,
+    // The fields of design 5.2. Their defaults are constants, so the old code and its storage round trip are unchanged.
+    val createdAt: Instant = Instant.EPOCH,
+    val urgency: Int = 2,
+    val importance: Int = 2,
+    val position: String = "V",
+    val deletedAt: Instant? = null,
+    val stamps: Map<TodoField, Long> = TodoField.ZERO_STAMPS, // always all nine keys
+    val pending: Set<TodoField> = emptySet(), // fields changed here and not uploaded yet
+    val rejected: Boolean = false, // the server refused the record
 ) {
     val isDone: Boolean get() = completedAt != null
 }
