@@ -77,4 +77,52 @@ class BoardTest {
         val withDone = Board(board.todos + todo(4, "Z", completedAt = at("2026-12-12 08:00")))
         assertEquals(withDone, withDone.moveUp(id(4), now, zone))
     }
+
+    private fun editor(n: Int) = EditorValues(abc().todo(id(n))!!)
+
+    @Test fun finishEditingPlacesWhenImportanceRises() {
+        val opened = editor(3)
+        val after = abc().finishEditing(id(3), opened, opened.copy(importance = 3), false, now, zone)
+        val c = after.todo(id(3))!!
+        assertEquals(3, c.importance)
+        assertEquals(listOf(id(3), id(1), id(2)), after.order(now, zone).map { it.id })
+        assertEquals("7", c.position)
+        assertEquals(setOf(TodoField.IMPORTANCE, TodoField.POSITION), c.pending)
+        assertEquals(1797040800000, c.stamps[TodoField.IMPORTANCE])
+        assertEquals(1797040800001, c.stamps[TodoField.POSITION])
+    }
+
+    @Test fun finishEditingWithoutARankChangeLeavesThePosition() {
+        val opened = editor(2)
+        val after = abc().finishEditing(id(2), opened, opened.copy(title = " B2 "), false, now, zone)
+        val b = after.todo(id(2))!!
+        assertEquals("B2", b.title)
+        assertEquals("V", b.position)
+        assertEquals(setOf(TodoField.TITLE), b.pending)
+    }
+
+    @Test fun finishEditingAfterSwitchingDailyPlaces() {
+        val board = abc().let { it.copy(todos = it.todos.map { t -> if (t.id == id(3)) t.copy(importance = 3) else t }) }
+        val opened = EditorValues(board.todo(id(3))!!)
+        val after = board.finishEditing(id(3), opened, opened, true, now, zone)
+        assertEquals(listOf(id(3), id(1), id(2)), after.order(now, zone).map { it.id })
+    }
+
+    @Test fun finishEditingOnADeletedTodoKeepsItDeleted() {
+        val deletedAt = at("2026-12-12 09:00")
+        val board = abc().let { it.copy(todos = it.todos.map { t -> if (t.id == id(2)) t.copy(deletedAt = deletedAt) else t }) }
+        val opened = EditorValues(board.todo(id(2))!!)
+        val after = board.finishEditing(id(2), opened, opened.copy(importance = 3), false, now, zone)
+        val b = after.todo(id(2))!!
+        assertEquals(3, b.importance)
+        assertEquals(deletedAt, b.deletedAt)
+        assertEquals("V", b.position)
+        assertTrue(after.order(now, zone).none { it.id == id(2) })
+    }
+
+    @Test fun commitFloorsTimesToTheMinute() {
+        val opened = editor(1)
+        val after = abc().commit(id(1), opened, opened.copy(remindAt = at("2026-12-12 18:00:37")), now)
+        assertEquals(at("2026-12-12 18:00"), after.todo(id(1))!!.remindAt)
+    }
 }
