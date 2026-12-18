@@ -3,6 +3,7 @@ package io.github.ac50.pintodo.core
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
+import java.time.Instant
 import java.time.ZoneId
 
 /** The verbatim copy of pintodoserver/spec-tests; app/build.gradle.kts passes its path as the system property "specTests". */
@@ -44,7 +45,12 @@ class SpecCase(val file: String, val json: JSONObject) {
         else -> throw AssertionError("$key is not an integer")
     }
     fun bool(key: String): Boolean = value(key) as? Boolean ?: throw AssertionError("$key is not a boolean")
+
+    /** The time under [key], read by WireTime.parse; anything else fails the case. */
+    fun time(key: String): Instant = WireTime.parse(string(key)) ?: throw AssertionError("$key is not a time")
 }
+
+val SpecCase.now: Instant get() = time("now")
 
 /** The "cases" of [file], after checking that "file" equals [file] and "version" is 1. */
 fun specCases(file: String): JSONArray {
@@ -94,4 +100,11 @@ fun specStringOrNull(value: Any?): String? = when {
     value == null || value === JSONObject.NULL -> null
     value is String -> value
     else -> throw AssertionError("not a string or null: $value")
+}
+
+/** A JSON time string → Instant, JSON null → null; anything else fails. */
+fun specTime(value: Any?): Instant? = when {
+    value == null || value === JSONObject.NULL -> null
+    value is String -> WireTime.parse(value) ?: throw AssertionError("not a time: $value")
+    else -> throw AssertionError("not a time or null: $value")
 }
