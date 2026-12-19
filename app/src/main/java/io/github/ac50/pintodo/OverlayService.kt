@@ -1,10 +1,13 @@
 package io.github.ac50.pintodo
 
 import android.app.Service
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.graphics.PixelFormat
 import android.os.IBinder
+import android.os.PowerManager
 import android.provider.Settings
 import android.util.Log
 import android.util.Size
@@ -56,7 +59,8 @@ import io.github.ac50.pintodo.ui.statusColor
 import kotlin.math.hypot
 import kotlin.math.roundToInt
 
-/** The foreground service that holds the floating panel; the notification it has to carry is the ongoing one. */
+/** The foreground service that holds the floating panel and, while the screen is on, the /v1/events stream (5.9);
+ *  the notification it has to carry is the ongoing one. */
 class OverlayService : Service() {
     private val windows by lazy { getSystemService(WindowManager::class.java) }
     private var panel: Panel? = null
@@ -67,12 +71,43 @@ class OverlayService : Service() {
     /** Whether the window was last placed for edge mode. */
     private var edged = false
 
+    private lateinit var stream: EventStream
+    private var screenOn = false
+
+    /** Screen on and off, which only a receiver registered at run time gets. */
+    private val screenReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            when (intent.action) {
+                Intent.ACTION_SCREEN_ON -> {
+                    screenOn = true
+                    // Waking from screen-off is a check (5.7). It runs before the reconnect: streamConnected is still
+                    // the false stop() left at screen-off, so its step 1 syncs ("刚醒来一律当作没连着").
+                    model.check()
+                    stream.reconnectNow()
+                    updateStream()
+                }
+                // 5.9: the stream is closed while the screen is off.
+                Intent.ACTION_SCREEN_OFF -> {
+                    screenOn = false
+                    updateStream()
+                }
+            }
+        }
+    }
+
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onCreate() {
         super.onCreate()
         instance = this
         right = model.overlayRight
+        stream = EventStream(this, model)
+        screenOn = getSystemService(PowerManager::class.java).isInteractive
+        registerReceiver(
+            screenReceiver,
+            IntentFilter(Intent.ACTION_SCREEN_ON).apply { addAction(Intent.ACTION_SCREEN_OFF) },
+            RECEIVER_NOT_EXPORTED,
+        )
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -84,10 +119,14 @@ class OverlayService : Service() {
             return START_NOT_STICKY
         }
         updateOverlay()
+        updateStream()
         return START_STICKY
     }
 
     override fun onDestroy() {
+        unregisterReceiver(screenReceiver)
+        // No service, no stream (5.9); stop() also sets streamConnected to false.
+        stream.stop()
         removePanel()
         instance = null
         super.onDestroy()
@@ -110,6 +149,9 @@ class OverlayService : Service() {
             }
         }
     }
+
+    /** Opens, keeps or closes the /v1/events stream for the screen state and the sync settings. */
+    fun updateStream() = stream.update(screenOn)
 
     private fun addPanel() {
         val params = LayoutParams(
@@ -317,7 +359,10 @@ class OverlayService : Service() {
             val intent = Intent(context, OverlayService::class.java)
             when {
                 !model.overlayOn && !model.ongoingOn -> if (service != null) context.stopService(intent)
-                service != null -> service.updateOverlay()
+                service != null -> {
+                    service.updateOverlay()
+                    service.updateStream()
+                }
                 else -> try {
                     context.startForegroundService(intent)
                 } catch (e: Exception) {

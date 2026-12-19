@@ -66,3 +66,13 @@ fun syncAnswer(code: Int, body: String): SyncAnswer {
 
 /** 5.9 重新开始: the address or the token changed (compared trimmed, as SyncSettings keeps them). The switch alone is not. */
 fun SyncSettings.restartsFrom(old: SyncSettings): Boolean = server != old.server || token != old.token
+
+/** 5.9 安卓: /v1/events is open only while the screen is on, sync is on with a valid address, and no 401 stands.
+ *  (The service that holds it runs by construction.) Refused stops only /v1/sync's own retries, not the notices;
+ *  the syncs they ask for still pass through allows. */
+fun streamWanted(screenOn: Boolean, settings: SyncSettings, outcome: SyncOutcome): Boolean =
+    screenOn && settings.enabled && settings.addressIsValid && outcome != SyncOutcome.BadToken
+
+/** An "seq" event whose notice reads and differs from [state] (5.8); any other event asks nothing. */
+fun SseEvent.asksForSync(state: DeviceState): Boolean =
+    name == "seq" && SyncNotice.fromData(data)?.differsFrom(state) == true

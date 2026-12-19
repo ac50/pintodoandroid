@@ -10,6 +10,8 @@ class SyncFlowTest {
     private val on = SyncSettings(true, "https://todo.example.com", "0123456789abcdef")
     private val ok = "{\"epoch\":\"e1\",\"seq\":5,\"more\":false,\"todos\":[],\"results\":[],\"rejected\":[],\"clock\":7}"
     private val all = SyncTrigger.entries
+    private val notice = "{\"epoch\":\"e1\",\"seq\":131}"
+    private val held = DeviceState(epoch = "e1", lastSeq = 131)
 
     @Test
     fun queueRunsOneAndQueuesOne() {
@@ -88,5 +90,26 @@ class SyncFlowTest {
         assertFalse(on.copy(enabled = false).restartsFrom(on))
         assertFalse(SyncSettings(true, " https://todo.example.com ", " 0123456789abcdef ").restartsFrom(on))
         assertFalse(on.restartsFrom(on))
+    }
+
+    @Test
+    fun streamOnlyWhileTheScreenIsOnAndSyncIsOn() {
+        assertTrue(streamWanted(true, on, SyncOutcome.None))
+        assertTrue(streamWanted(true, on, SyncOutcome.Unreachable))
+        assertTrue(streamWanted(true, on, SyncOutcome.Refused(413)))
+        assertFalse(streamWanted(false, on, SyncOutcome.None))
+        assertFalse(streamWanted(true, on.copy(enabled = false), SyncOutcome.None))
+        assertFalse(streamWanted(true, on.copy(server = "http://x"), SyncOutcome.None))
+        assertFalse(streamWanted(true, on, SyncOutcome.BadToken))
+    }
+
+    @Test
+    fun seqEventAsksWhenItDiffers() {
+        assertFalse(SseEvent("seq", notice).asksForSync(held))
+        assertTrue(SseEvent("seq", notice).asksForSync(held.copy(lastSeq = 130)))
+        assertTrue(SseEvent("seq", notice).asksForSync(held.copy(epoch = "e2")))
+        assertTrue(SseEvent("seq", notice).asksForSync(held.copy(epoch = null)))
+        assertFalse(SseEvent("message", notice).asksForSync(held.copy(lastSeq = 130)))
+        assertFalse(SseEvent("seq", "x").asksForSync(held))
     }
 }
