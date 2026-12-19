@@ -1,0 +1,1111 @@
+{
+ "file": "records.json",
+ "version": 1,
+ "cases": [
+  {
+   "name": "canonical todo",
+   "kind": "todo",
+   "json": {
+    "id": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "createdAt": "2026-12-12T01:00:00Z",
+    "title": "运动",
+    "isDaily": true,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": null,
+    "completedAt": null,
+    "urgency": 2,
+    "importance": 3,
+    "position": "a0V",
+    "deletedAt": null,
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "position": 1797036000123,
+     "deletedAt": 1797036000123
+    }
+   },
+   "valid": true,
+   "canonical": {
+    "id": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "createdAt": "2026-12-12T01:00:00Z",
+    "title": "运动",
+    "isDaily": true,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": null,
+    "completedAt": null,
+    "urgency": 2,
+    "importance": 3,
+    "position": "a0V",
+    "deletedAt": null,
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "position": 1797036000123,
+     "deletedAt": 1797036000123
+    }
+   }
+  },
+  {
+   "name": "canonical result",
+   "kind": "result",
+   "json": {
+    "todoId": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "day": "2026-12-12",
+    "title": "运动",
+    "isDaily": true,
+    "urgency": 2,
+    "importance": 3,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": null,
+    "completedAt": "2026-12-12T12:41:07Z",
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123
+    }
+   },
+   "valid": true,
+   "canonical": {
+    "todoId": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "day": "2026-12-12",
+    "title": "运动",
+    "isDaily": true,
+    "urgency": 2,
+    "importance": 3,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": null,
+    "completedAt": "2026-12-12T12:41:07Z",
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123
+    }
+   }
+  },
+  {
+   "name": "lowercase id is accepted and returned uppercase",
+   "kind": "todo",
+   "json": {
+    "id": "0f6b2c1e-6a9b-4e3b-9c55-1d2e3f4a5b6c",
+    "createdAt": "2026-12-12T01:00:00Z",
+    "title": "运动",
+    "isDaily": true,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": null,
+    "completedAt": null,
+    "urgency": 2,
+    "importance": 3,
+    "position": "a0V",
+    "deletedAt": null,
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "position": 1797036000123,
+     "deletedAt": 1797036000123
+    }
+   },
+   "valid": true,
+   "canonical": {
+    "id": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "createdAt": "2026-12-12T01:00:00Z",
+    "title": "运动",
+    "isDaily": true,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": null,
+    "completedAt": null,
+    "urgency": 2,
+    "importance": 3,
+    "position": "a0V",
+    "deletedAt": null,
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "position": 1797036000123,
+     "deletedAt": 1797036000123
+    }
+   }
+  },
+  {
+   "name": "lowercase todoId is accepted and returned uppercase",
+   "kind": "result",
+   "json": {
+    "todoId": "0f6b2c1e-6a9b-4e3b-9c55-1d2e3f4a5b6c",
+    "day": "2026-12-12",
+    "title": "运动",
+    "isDaily": true,
+    "urgency": 2,
+    "importance": 3,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": null,
+    "completedAt": "2026-12-12T12:41:07Z",
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123
+    }
+   },
+   "valid": true,
+   "canonical": {
+    "todoId": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "day": "2026-12-12",
+    "title": "运动",
+    "isDaily": true,
+    "urgency": 2,
+    "importance": 3,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": null,
+    "completedAt": "2026-12-12T12:41:07Z",
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123
+    }
+   }
+  },
+  {
+   "name": "fractional seconds are dropped",
+   "kind": "todo",
+   "json": {
+    "id": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "createdAt": "2026-12-12T01:00:00.000Z",
+    "title": "运动",
+    "isDaily": true,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": null,
+    "completedAt": "2026-12-12T12:41:07.750Z",
+    "urgency": 2,
+    "importance": 3,
+    "position": "a0V",
+    "deletedAt": null,
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "position": 1797036000123,
+     "deletedAt": 1797036000123
+    }
+   },
+   "valid": true,
+   "canonical": {
+    "id": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "createdAt": "2026-12-12T01:00:00Z",
+    "title": "运动",
+    "isDaily": true,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": null,
+    "completedAt": "2026-12-12T12:41:07Z",
+    "urgency": 2,
+    "importance": 3,
+    "position": "a0V",
+    "deletedAt": null,
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "position": 1797036000123,
+     "deletedAt": 1797036000123
+    }
+   }
+  },
+  {
+   "name": "offset time is written in utc",
+   "kind": "todo",
+   "json": {
+    "id": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "createdAt": "2026-12-12T01:00:00Z",
+    "title": "运动",
+    "isDaily": true,
+    "remindAt": "2026-12-12T20:00:00+08:00",
+    "dueAt": null,
+    "completedAt": null,
+    "urgency": 2,
+    "importance": 3,
+    "position": "a0V",
+    "deletedAt": null,
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "position": 1797036000123,
+     "deletedAt": 1797036000123
+    }
+   },
+   "valid": true,
+   "canonical": {
+    "id": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "createdAt": "2026-12-12T01:00:00Z",
+    "title": "运动",
+    "isDaily": true,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": null,
+    "completedAt": null,
+    "urgency": 2,
+    "importance": 3,
+    "position": "a0V",
+    "deletedAt": null,
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "position": 1797036000123,
+     "deletedAt": 1797036000123
+    }
+   }
+  },
+  {
+   "name": "unknown key is ignored",
+   "kind": "todo",
+   "json": {
+    "id": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "createdAt": "2026-12-12T01:00:00Z",
+    "title": "运动",
+    "isDaily": true,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": null,
+    "completedAt": null,
+    "urgency": 2,
+    "importance": 3,
+    "position": "a0V",
+    "deletedAt": null,
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "position": 1797036000123,
+     "deletedAt": 1797036000123
+    },
+    "note": "x"
+   },
+   "valid": true,
+   "canonical": {
+    "id": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "createdAt": "2026-12-12T01:00:00Z",
+    "title": "运动",
+    "isDaily": true,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": null,
+    "completedAt": null,
+    "urgency": 2,
+    "importance": 3,
+    "position": "a0V",
+    "deletedAt": null,
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "position": 1797036000123,
+     "deletedAt": 1797036000123
+    }
+   }
+  },
+  {
+   "name": "unknown stamp key is ignored",
+   "kind": "todo",
+   "json": {
+    "id": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "createdAt": "2026-12-12T01:00:00Z",
+    "title": "运动",
+    "isDaily": true,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": null,
+    "completedAt": null,
+    "urgency": 2,
+    "importance": 3,
+    "position": "a0V",
+    "deletedAt": null,
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "position": 1797036000123,
+     "deletedAt": 1797036000123,
+     "extra": 1
+    }
+   },
+   "valid": true,
+   "canonical": {
+    "id": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "createdAt": "2026-12-12T01:00:00Z",
+    "title": "运动",
+    "isDaily": true,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": null,
+    "completedAt": null,
+    "urgency": 2,
+    "importance": 3,
+    "position": "a0V",
+    "deletedAt": null,
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "position": 1797036000123,
+     "deletedAt": 1797036000123
+    }
+   }
+  },
+  {
+   "name": "title of spaces is kept",
+   "kind": "todo",
+   "json": {
+    "id": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "createdAt": "2026-12-12T01:00:00Z",
+    "title": "  ",
+    "isDaily": true,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": null,
+    "completedAt": null,
+    "urgency": 2,
+    "importance": 3,
+    "position": "a0V",
+    "deletedAt": null,
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "position": 1797036000123,
+     "deletedAt": 1797036000123
+    }
+   },
+   "valid": true,
+   "canonical": {
+    "id": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "createdAt": "2026-12-12T01:00:00Z",
+    "title": "  ",
+    "isDaily": true,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": null,
+    "completedAt": null,
+    "urgency": 2,
+    "importance": 3,
+    "position": "a0V",
+    "deletedAt": null,
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "position": 1797036000123,
+     "deletedAt": 1797036000123
+    }
+   }
+  },
+  {
+   "name": "remindAt with seconds is accepted",
+   "kind": "todo",
+   "json": {
+    "id": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "createdAt": "2026-12-12T01:00:00Z",
+    "title": "运动",
+    "isDaily": true,
+    "remindAt": "2026-12-12T12:00:30Z",
+    "dueAt": null,
+    "completedAt": null,
+    "urgency": 2,
+    "importance": 3,
+    "position": "a0V",
+    "deletedAt": null,
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "position": 1797036000123,
+     "deletedAt": 1797036000123
+    }
+   },
+   "valid": true,
+   "canonical": {
+    "id": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "createdAt": "2026-12-12T01:00:00Z",
+    "title": "运动",
+    "isDaily": true,
+    "remindAt": "2026-12-12T12:00:30Z",
+    "dueAt": null,
+    "completedAt": null,
+    "urgency": 2,
+    "importance": 3,
+    "position": "a0V",
+    "deletedAt": null,
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "position": 1797036000123,
+     "deletedAt": 1797036000123
+    }
+   }
+  },
+  {
+   "name": "missing dueAt key",
+   "kind": "todo",
+   "json": {
+    "id": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "createdAt": "2026-12-12T01:00:00Z",
+    "title": "运动",
+    "isDaily": true,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "completedAt": null,
+    "urgency": 2,
+    "importance": 3,
+    "position": "a0V",
+    "deletedAt": null,
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "position": 1797036000123,
+     "deletedAt": 1797036000123
+    }
+   },
+   "valid": false
+  },
+  {
+   "name": "missing key in result",
+   "kind": "result",
+   "json": {
+    "todoId": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "title": "运动",
+    "isDaily": true,
+    "urgency": 2,
+    "importance": 3,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": null,
+    "completedAt": "2026-12-12T12:41:07Z",
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123
+    }
+   },
+   "valid": false
+  },
+  {
+   "name": "missing stamp",
+   "kind": "todo",
+   "json": {
+    "id": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "createdAt": "2026-12-12T01:00:00Z",
+    "title": "运动",
+    "isDaily": true,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": null,
+    "completedAt": null,
+    "urgency": 2,
+    "importance": 3,
+    "position": "a0V",
+    "deletedAt": null,
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "deletedAt": 1797036000123
+    }
+   },
+   "valid": false
+  },
+  {
+   "name": "missing stamp in result",
+   "kind": "result",
+   "json": {
+    "todoId": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "day": "2026-12-12",
+    "title": "运动",
+    "isDaily": true,
+    "urgency": 2,
+    "importance": 3,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": null,
+    "completedAt": "2026-12-12T12:41:07Z",
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123
+    }
+   },
+   "valid": false
+  },
+  {
+   "name": "urgency 4",
+   "kind": "todo",
+   "json": {
+    "id": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "createdAt": "2026-12-12T01:00:00Z",
+    "title": "运动",
+    "isDaily": true,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": null,
+    "completedAt": null,
+    "urgency": 4,
+    "importance": 3,
+    "position": "a0V",
+    "deletedAt": null,
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "position": 1797036000123,
+     "deletedAt": 1797036000123
+    }
+   },
+   "valid": false
+  },
+  {
+   "name": "importance 0",
+   "kind": "todo",
+   "json": {
+    "id": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "createdAt": "2026-12-12T01:00:00Z",
+    "title": "运动",
+    "isDaily": true,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": null,
+    "completedAt": null,
+    "urgency": 2,
+    "importance": 0,
+    "position": "a0V",
+    "deletedAt": null,
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "position": 1797036000123,
+     "deletedAt": 1797036000123
+    }
+   },
+   "valid": false
+  },
+  {
+   "name": "isDaily as string",
+   "kind": "todo",
+   "json": {
+    "id": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "createdAt": "2026-12-12T01:00:00Z",
+    "title": "运动",
+    "isDaily": "true",
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": null,
+    "completedAt": null,
+    "urgency": 2,
+    "importance": 3,
+    "position": "a0V",
+    "deletedAt": null,
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "position": 1797036000123,
+     "deletedAt": 1797036000123
+    }
+   },
+   "valid": false
+  },
+  {
+   "name": "empty title",
+   "kind": "todo",
+   "json": {
+    "id": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "createdAt": "2026-12-12T01:00:00Z",
+    "title": "",
+    "isDaily": true,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": null,
+    "completedAt": null,
+    "urgency": 2,
+    "importance": 3,
+    "position": "a0V",
+    "deletedAt": null,
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "position": 1797036000123,
+     "deletedAt": 1797036000123
+    }
+   },
+   "valid": false
+  },
+  {
+   "name": "null title",
+   "kind": "todo",
+   "json": {
+    "id": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "createdAt": "2026-12-12T01:00:00Z",
+    "title": null,
+    "isDaily": true,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": null,
+    "completedAt": null,
+    "urgency": 2,
+    "importance": 3,
+    "position": "a0V",
+    "deletedAt": null,
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "position": 1797036000123,
+     "deletedAt": 1797036000123
+    }
+   },
+   "valid": false
+  },
+  {
+   "name": "null createdAt",
+   "kind": "todo",
+   "json": {
+    "id": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "createdAt": null,
+    "title": "运动",
+    "isDaily": true,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": null,
+    "completedAt": null,
+    "urgency": 2,
+    "importance": 3,
+    "position": "a0V",
+    "deletedAt": null,
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "position": 1797036000123,
+     "deletedAt": 1797036000123
+    }
+   },
+   "valid": false
+  },
+  {
+   "name": "time as number",
+   "kind": "todo",
+   "json": {
+    "id": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "createdAt": "2026-12-12T01:00:00Z",
+    "title": "运动",
+    "isDaily": true,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": null,
+    "completedAt": 1797079267,
+    "urgency": 2,
+    "importance": 3,
+    "position": "a0V",
+    "deletedAt": null,
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "position": 1797036000123,
+     "deletedAt": 1797036000123
+    }
+   },
+   "valid": false
+  },
+  {
+   "name": "time without seconds",
+   "kind": "todo",
+   "json": {
+    "id": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "createdAt": "2026-12-12T01:00:00Z",
+    "title": "运动",
+    "isDaily": true,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": "2026-12-12T12:41Z",
+    "completedAt": null,
+    "urgency": 2,
+    "importance": 3,
+    "position": "a0V",
+    "deletedAt": null,
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "position": 1797036000123,
+     "deletedAt": 1797036000123
+    }
+   },
+   "valid": false
+  },
+  {
+   "name": "id not a uuid",
+   "kind": "todo",
+   "json": {
+    "id": "todo-1",
+    "createdAt": "2026-12-12T01:00:00Z",
+    "title": "运动",
+    "isDaily": true,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": null,
+    "completedAt": null,
+    "urgency": 2,
+    "importance": 3,
+    "position": "a0V",
+    "deletedAt": null,
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "position": 1797036000123,
+     "deletedAt": 1797036000123
+    }
+   },
+   "valid": false
+  },
+  {
+   "name": "position with illegal character",
+   "kind": "todo",
+   "json": {
+    "id": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "createdAt": "2026-12-12T01:00:00Z",
+    "title": "运动",
+    "isDaily": true,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": null,
+    "completedAt": null,
+    "urgency": 2,
+    "importance": 3,
+    "position": "a-b",
+    "deletedAt": null,
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "position": 1797036000123,
+     "deletedAt": 1797036000123
+    }
+   },
+   "valid": false
+  },
+  {
+   "name": "empty position",
+   "kind": "todo",
+   "json": {
+    "id": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "createdAt": "2026-12-12T01:00:00Z",
+    "title": "运动",
+    "isDaily": true,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": null,
+    "completedAt": null,
+    "urgency": 2,
+    "importance": 3,
+    "position": "",
+    "deletedAt": null,
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "position": 1797036000123,
+     "deletedAt": 1797036000123
+    }
+   },
+   "valid": false
+  },
+  {
+   "name": "position ending in 0",
+   "kind": "todo",
+   "json": {
+    "id": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "createdAt": "2026-12-12T01:00:00Z",
+    "title": "运动",
+    "isDaily": true,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": null,
+    "completedAt": null,
+    "urgency": 2,
+    "importance": 3,
+    "position": "V0",
+    "deletedAt": null,
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "position": 1797036000123,
+     "deletedAt": 1797036000123
+    }
+   },
+   "valid": false
+  },
+  {
+   "name": "unpadded day",
+   "kind": "result",
+   "json": {
+    "todoId": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "day": "2026-12-9",
+    "title": "运动",
+    "isDaily": true,
+    "urgency": 2,
+    "importance": 3,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": null,
+    "completedAt": "2026-12-12T12:41:07Z",
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123
+    }
+   },
+   "valid": false
+  },
+  {
+   "name": "day that does not exist",
+   "kind": "result",
+   "json": {
+    "todoId": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "day": "2026-02-30",
+    "title": "运动",
+    "isDaily": true,
+    "urgency": 2,
+    "importance": 3,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": null,
+    "completedAt": "2026-12-12T12:41:07Z",
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123
+    }
+   },
+   "valid": false
+  },
+  {
+   "name": "negative stamp",
+   "kind": "todo",
+   "json": {
+    "id": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "createdAt": "2026-12-12T01:00:00Z",
+    "title": "运动",
+    "isDaily": true,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": null,
+    "completedAt": null,
+    "urgency": 2,
+    "importance": 3,
+    "position": "a0V",
+    "deletedAt": null,
+    "stamps": {
+     "title": -1,
+     "isDaily": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "position": 1797036000123,
+     "deletedAt": 1797036000123
+    }
+   },
+   "valid": false
+  },
+  {
+   "name": "fractional stamp",
+   "kind": "todo",
+   "json": {
+    "id": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "createdAt": "2026-12-12T01:00:00Z",
+    "title": "运动",
+    "isDaily": true,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": null,
+    "completedAt": null,
+    "urgency": 2,
+    "importance": 3,
+    "position": "a0V",
+    "deletedAt": null,
+    "stamps": {
+     "title": 1797036000123.5,
+     "isDaily": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123,
+     "urgency": 1797036000123,
+     "importance": 1797036000123,
+     "position": 1797036000123,
+     "deletedAt": 1797036000123
+    }
+   },
+   "valid": false
+  },
+  {
+   "name": "null stamp",
+   "kind": "todo",
+   "json": {
+    "id": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+    "createdAt": "2026-12-12T01:00:00Z",
+    "title": "运动",
+    "isDaily": true,
+    "remindAt": "2026-12-12T12:00:00Z",
+    "dueAt": null,
+    "completedAt": null,
+    "urgency": 2,
+    "importance": 3,
+    "position": "a0V",
+    "deletedAt": null,
+    "stamps": {
+     "title": 1797036000123,
+     "isDaily": 1797036000123,
+     "remindAt": 1797036000123,
+     "dueAt": 1797036000123,
+     "completedAt": 1797036000123,
+     "urgency": null,
+     "importance": 1797036000123,
+     "position": 1797036000123,
+     "deletedAt": 1797036000123
+    }
+   },
+   "valid": false
+  }
+ ]
+}

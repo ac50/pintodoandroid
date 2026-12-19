@@ -9,9 +9,12 @@ import org.junit.Test
 class TodoTest {
     private val todo = Todo(title = "t", remindAt = at("2026-12-09 09:00"), dueAt = at("2026-12-09 18:00"))
 
-    @Test fun isDoneFollowsCompletedAt() {
-        assertFalse(Todo(title = "a").isDone)
-        assertTrue(Todo(title = "a", completedAt = at("2026-12-09 10:00")).isDone)
+    @Test fun isDoneAtOfADailyFollowsToday() {
+        val daily = Todo(title = "d", isDaily = true, completedAt = at("2026-12-08 20:00"))
+        assertTrue(daily.isDoneAt(at("2026-12-08 21:00"), zone))
+        assertFalse(daily.isDoneAt(at("2026-12-09 10:00"), zone))
+        assertTrue(daily.copy(isDaily = false).isDoneAt(at("2026-12-09 10:00"), zone))
+        assertFalse(Todo(title = "a").isDoneAt(at("2026-12-09 10:00"), zone))
     }
 
     @Test fun statusNormalBeforeTimes() =
@@ -37,21 +40,6 @@ class TodoTest {
     @Test fun occurrenceDropsSeconds() {
         val late = Todo(title = "s", dueAt = at("2026-12-09 18:00:37"))
         assertEquals(TodoStatus.OVERDUE, late.status(at("2026-12-09 18:00"), zone))
-    }
-
-    @Test fun withDailyOffRebasesTimesToToday() {
-        val daily = Todo(title = "d", isDaily = true, remindAt = at("2026-12-01 09:00"), dueAt = at("2026-12-01 18:00"))
-        val once = daily.withDaily(false, at("2026-12-09 10:00"), zone)
-        assertFalse(once.isDaily)
-        assertEquals(at("2026-12-09 09:00"), once.remindAt)
-        assertEquals(at("2026-12-09 18:00"), once.dueAt)
-    }
-
-    @Test fun withDailyOnKeepsStoredTimes() {
-        val daily = todo.withDaily(true, at("2026-12-20 10:00"), zone)
-        assertTrue(daily.isDaily)
-        assertEquals(at("2026-12-09 09:00"), daily.remindAt)
-        assertEquals(at("2026-12-09 18:00"), daily.dueAt)
     }
 
     @Test fun timeLabelPrefersDueAndAddsDateWhenNotToday() {

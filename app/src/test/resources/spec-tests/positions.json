@@ -1,0 +1,321 @@
+{
+ "file": "positions.json",
+ "version": 1,
+ "cases": [
+  {
+   "name": "both missing",
+   "kind": "between",
+   "a": null,
+   "b": null,
+   "key": "V"
+  },
+  {
+   "name": "after V",
+   "kind": "between",
+   "a": "V",
+   "b": null,
+   "key": "k"
+  },
+  {
+   "name": "before V",
+   "kind": "between",
+   "a": null,
+   "b": "V",
+   "key": "F"
+  },
+  {
+   "name": "between V and k",
+   "kind": "between",
+   "a": "V",
+   "b": "k",
+   "key": "c"
+  },
+  {
+   "name": "between V and W",
+   "kind": "between",
+   "a": "V",
+   "b": "W",
+   "key": "VV"
+  },
+  {
+   "name": "after z",
+   "kind": "between",
+   "a": "z",
+   "b": null,
+   "key": "zV"
+  },
+  {
+   "name": "between V and V5",
+   "kind": "between",
+   "a": "V",
+   "b": "V5",
+   "key": "V2"
+  },
+  {
+   "name": "append 1",
+   "kind": "between",
+   "a": "V",
+   "b": null,
+   "key": "k"
+  },
+  {
+   "name": "append 2",
+   "kind": "between",
+   "a": "k",
+   "b": null,
+   "key": "s"
+  },
+  {
+   "name": "append 3",
+   "kind": "between",
+   "a": "s",
+   "b": null,
+   "key": "w"
+  },
+  {
+   "name": "append 4",
+   "kind": "between",
+   "a": "w",
+   "b": null,
+   "key": "y"
+  },
+  {
+   "name": "append 5",
+   "kind": "between",
+   "a": "y",
+   "b": null,
+   "key": "z"
+  },
+  {
+   "name": "append 6",
+   "kind": "between",
+   "a": "z",
+   "b": null,
+   "key": "zV"
+  },
+  {
+   "name": "append 7",
+   "kind": "between",
+   "a": "zV",
+   "b": null,
+   "key": "zk"
+  },
+  {
+   "name": "append 8",
+   "kind": "between",
+   "a": "zk",
+   "b": null,
+   "key": "zs"
+  },
+  {
+   "name": "append 9",
+   "kind": "between",
+   "a": "zs",
+   "b": null,
+   "key": "zw"
+  },
+  {
+   "name": "append 10",
+   "kind": "between",
+   "a": "zw",
+   "b": null,
+   "key": "zy"
+  },
+  {
+   "name": "prepend 1",
+   "kind": "between",
+   "a": null,
+   "b": "V",
+   "key": "F"
+  },
+  {
+   "name": "prepend 2",
+   "kind": "between",
+   "a": null,
+   "b": "F",
+   "key": "7"
+  },
+  {
+   "name": "prepend 3",
+   "kind": "between",
+   "a": null,
+   "b": "7",
+   "key": "3"
+  },
+  {
+   "name": "prepend 4",
+   "kind": "between",
+   "a": null,
+   "b": "3",
+   "key": "1"
+  },
+  {
+   "name": "prepend 5",
+   "kind": "between",
+   "a": null,
+   "b": "1",
+   "key": "0V"
+  },
+  {
+   "name": "prepend 6",
+   "kind": "between",
+   "a": null,
+   "b": "0V",
+   "key": "0F"
+  },
+  {
+   "name": "prepend 7",
+   "kind": "between",
+   "a": null,
+   "b": "0F",
+   "key": "07"
+  },
+  {
+   "name": "prepend 8",
+   "kind": "between",
+   "a": null,
+   "b": "07",
+   "key": "03"
+  },
+  {
+   "name": "prepend 9",
+   "kind": "between",
+   "a": null,
+   "b": "03",
+   "key": "01"
+  },
+  {
+   "name": "prepend 10",
+   "kind": "between",
+   "a": null,
+   "b": "01",
+   "key": "00V"
+  },
+  {
+   "name": "insert after V 1",
+   "kind": "between",
+   "a": "V",
+   "b": "k",
+   "key": "c"
+  },
+  {
+   "name": "insert after V 2",
+   "kind": "between",
+   "a": "V",
+   "b": "c",
+   "key": "Y"
+  },
+  {
+   "name": "insert after V 3",
+   "kind": "between",
+   "a": "V",
+   "b": "Y",
+   "key": "W"
+  },
+  {
+   "name": "insert after V 4",
+   "kind": "between",
+   "a": "V",
+   "b": "W",
+   "key": "VV"
+  },
+  {
+   "name": "insert after V 5",
+   "kind": "between",
+   "a": "V",
+   "b": "VV",
+   "key": "VF"
+  },
+  {
+   "name": "insert after V 6",
+   "kind": "between",
+   "a": "V",
+   "b": "VF",
+   "key": "V7"
+  },
+  {
+   "name": "insert after V 7",
+   "kind": "between",
+   "a": "V",
+   "b": "V7",
+   "key": "V3"
+  },
+  {
+   "name": "insert after V 8",
+   "kind": "between",
+   "a": "V",
+   "b": "V3",
+   "key": "V1"
+  },
+  {
+   "name": "insert after V 9",
+   "kind": "between",
+   "a": "V",
+   "b": "V1",
+   "key": "V0V"
+  },
+  {
+   "name": "insert after V 10",
+   "kind": "between",
+   "a": "V",
+   "b": "V0V",
+   "key": "V0F"
+  },
+  {
+   "name": "between y and z",
+   "kind": "between",
+   "a": "y",
+   "b": "z",
+   "key": "yV"
+  },
+  {
+   "name": "before 1",
+   "kind": "between",
+   "a": null,
+   "b": "1",
+   "key": "0V"
+  },
+  {
+   "name": "between V and WV",
+   "kind": "between",
+   "a": "V",
+   "b": "WV",
+   "key": "W"
+  },
+  {
+   "name": "between V5 and VV",
+   "kind": "between",
+   "a": "V5",
+   "b": "VV",
+   "key": "VI"
+  },
+  {
+   "name": "7F before 80",
+   "kind": "compareIds",
+   "a": "7F000000-0000-4000-8000-000000000000",
+   "b": "80000000-0000-4000-8000-000000000000",
+   "less": true
+  },
+  {
+   "name": "80 after 7F",
+   "kind": "compareIds",
+   "a": "80000000-0000-4000-8000-000000000000",
+   "b": "7F000000-0000-4000-8000-000000000000",
+   "less": false
+  },
+  {
+   "name": "differ in the last character",
+   "kind": "compareIds",
+   "a": "00000000-0000-4000-8000-000000000001",
+   "b": "00000000-0000-4000-8000-000000000002",
+   "less": true
+  },
+  {
+   "name": "equal ids",
+   "kind": "compareIds",
+   "a": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+   "b": "0F6B2C1E-6A9B-4E3B-9C55-1D2E3F4A5B6C",
+   "less": false
+  }
+ ]
+}

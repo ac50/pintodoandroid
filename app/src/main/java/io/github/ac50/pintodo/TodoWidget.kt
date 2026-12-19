@@ -10,11 +10,12 @@ import android.text.SpannableStringBuilder
 import android.text.style.StrikethroughSpan
 import android.widget.RemoteViews
 import android.widget.RemoteViews.RemoteCollectionItems
+import io.github.ac50.pintodo.core.SyncTrigger
 import io.github.ac50.pintodo.core.Todo
+import io.github.ac50.pintodo.core.isDoneAt
 import io.github.ac50.pintodo.core.status
 import io.github.ac50.pintodo.core.timeLabel
 import io.github.ac50.pintodo.ui.statusColor
-import java.time.Instant
 import java.util.UUID
 
 /** The home screen widget: the same list as the app, with the circles ticking todos done. */
@@ -24,7 +25,11 @@ class TodoWidget : AppWidgetProvider() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != ACTION_TOGGLE) return super.onReceive(context, intent)
         val id = runCatching { UUID.fromString(intent.getStringExtra(EXTRA_ID)) }.getOrNull() ?: return
-        context.model.change { it.toggle(id, Instant.now()) }
+        // The tick is saved first, without waiting for the network; then one sync attempt (5.9 点小组件).
+        finishLater { done ->
+            context.model.toggle(id)
+            context.model.syncEngine.syncFromBroadcast(SyncTrigger.WIDGET, done)
+        }
     }
 
     companion object {
@@ -37,9 +42,9 @@ class TodoWidget : AppWidgetProvider() {
             if (ids.isEmpty()) return
             val toggle = Intent(context, TodoWidget::class.java).setAction(ACTION_TOGGLE)
             val items = RemoteCollectionItems.Builder().setViewTypeCount(1).setHasStableIds(true)
-            model.list.ordered.forEach { items.addItem(it.id.mostSignificantBits, row(context, model, it)) }
+            model.rows.forEach { items.addItem(it.id.mostSignificantBits, row(context, model, it)) }
             val views = RemoteViews(context.packageName, R.layout.widget).apply {
-                setTextViewText(R.id.headline, model.list.headline)
+                setTextViewText(R.id.headline, model.headline)
                 setOnClickPendingIntent(R.id.header, context.openAppIntent())
                 setPendingIntentTemplate(
                     R.id.list,
@@ -51,10 +56,11 @@ class TodoWidget : AppWidgetProvider() {
         }
 
         private fun row(context: Context, model: Model, todo: Todo) = RemoteViews(context.packageName, R.layout.widget_row).apply {
+            val done = todo.isDoneAt(model.now, model.zone)
             val title = SpannableStringBuilder(todo.title)
-            if (todo.isDone) title.setSpan(StrikethroughSpan(), 0, title.length, 0)
+            if (done) title.setSpan(StrikethroughSpan(), 0, title.length, 0)
             if (todo.isDaily) title.append(" ↻")
-            setTextViewText(R.id.mark, if (todo.isDone) "✓" else "○")
+            setTextViewText(R.id.mark, if (done) "✓" else "○")
             setTextViewText(R.id.title, title)
             setTextViewText(R.id.time, todo.timeLabel(model.now, model.zone).orEmpty())
             val color = statusColor(todo.status(model.now, model.zone))

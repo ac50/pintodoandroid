@@ -12,9 +12,16 @@ data class Todo(
     val remindAt: Instant? = null,
     val dueAt: Instant? = null,
     val completedAt: Instant? = null,
-) {
-    val isDone: Boolean get() = completedAt != null
-}
+    // The fields of design 5.2. Their defaults are constants, so the old code and its storage round trip are unchanged.
+    val createdAt: Instant = Instant.EPOCH,
+    val urgency: Int = 2,
+    val importance: Int = 2,
+    val position: String = "V",
+    val deletedAt: Instant? = null,
+    val stamps: Map<TodoField, Long> = TodoField.ZERO_STAMPS, // always all nine keys
+    val pending: Set<TodoField> = emptySet(), // fields changed here and not uploaded yet
+    val rejected: Boolean = false, // the server refused the record
+)
 
 enum class TodoStatus { NORMAL, REMINDING, OVERDUE, DONE }
 
@@ -26,16 +33,11 @@ fun Todo.occurrence(time: Instant?, day: Instant, zone: ZoneId): Instant? {
 }
 
 fun Todo.status(now: Instant, zone: ZoneId): TodoStatus = when {
-    isDone -> TodoStatus.DONE
+    isDoneAt(now, zone) -> TodoStatus.DONE
     occurrence(dueAt, now, zone)?.let { it <= now } == true -> TodoStatus.OVERDUE
     occurrence(remindAt, now, zone)?.let { it <= now } == true -> TodoStatus.REMINDING
     else -> TodoStatus.NORMAL
 }
-
-/** Turning daily off moves the times onto the day of [now]. */
-fun Todo.withDaily(daily: Boolean, now: Instant, zone: ZoneId): Todo =
-    if (isDaily && !daily) copy(isDaily = false, remindAt = occurrence(remindAt, now, zone), dueAt = occurrence(dueAt, now, zone))
-    else copy(isDaily = daily)
 
 /** The time shown at the end of a row: due time, else remind time; `null` when neither is set. */
 fun Todo.timeLabel(now: Instant, zone: ZoneId): String? {

@@ -44,3 +44,20 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20260814")
 }
+
+val specTests = file("src/test/resources/spec-tests").absolutePath
+
+tasks.withType<Test>().configureEach {
+    // SpecSupport.kt reads the spec-tests copy from the source tree; the files are test resources, so editing them reruns the tests.
+    systemProperty("specTests", specTests)
+    testLogging {
+        events("failed")
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+    }
+    val task = name
+    afterSuite(KotlinClosure2<TestDescriptor, TestResult, Unit>({ suite, result ->
+        if (suite.parent == null) {
+            println("$task: ${result.testCount} tests, ${result.failedTestCount} failed, ${result.skippedTestCount} skipped")
+        }
+    }))
+}
