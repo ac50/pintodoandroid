@@ -122,7 +122,7 @@ private fun LevelRow(label: String, level: Int, onChange: (Int) -> Unit) {
 }
 
 @Composable
-private fun CheckRow(label: String, checked: Boolean, modifier: Modifier = Modifier, onChange: (Boolean) -> Unit) {
+internal fun CheckRow(label: String, checked: Boolean, modifier: Modifier = Modifier, onChange: (Boolean) -> Unit) {
     Row(modifier.toggleable(checked, role = Role.Checkbox, onValueChange = onChange), verticalAlignment = Alignment.CenterVertically) {
         Checkbox(checked, null, Modifier.minimumInteractiveComponentSize())
         Text(label)

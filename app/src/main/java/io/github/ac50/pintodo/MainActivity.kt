@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import io.github.ac50.pintodo.core.Csv
 import io.github.ac50.pintodo.ui.EditDialog
 import io.github.ac50.pintodo.ui.PinTodoTheme
+import io.github.ac50.pintodo.ui.SyncDialog
 import io.github.ac50.pintodo.ui.TodoRows
 import java.io.IOException
 import java.util.UUID
@@ -117,6 +118,7 @@ class MainActivity : ComponentActivity() {
             }
         }
         var open by remember { mutableStateOf(false) }
+        var syncing by rememberSaveable { mutableStateOf(false) }
         Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             Text("PinTodo", Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
             Box {
@@ -146,6 +148,10 @@ class MainActivity : ComponentActivity() {
                         },
                         trailingIcon = { Checkbox(model.ongoingOn, null) },
                     )
+                    DropdownMenuItem({ Text("同步…") }, {
+                        open = false
+                        syncing = true
+                    })
                     DropdownMenuItem({ Text("导出记录…") }, {
                         open = false
                         if (model.historyCsv() == "\uFEFF" + Csv.HEADER + "\n") {
@@ -157,6 +163,7 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+        if (syncing) SyncDialog(model) { syncing = false }
     }
 
     /** When notifications are off, asks for them again if the system still shows the request, else opens their settings. */

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 5.10: a restored or transferred phone must not carry this phone's sync position (state.json) or the
+     sync address, token and switch (shared_prefs/sync.xml). Everything else is backed up as before. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="state.json" />
+        <exclude domain="sharedpref" path="sync.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="state.json" />
+        <exclude domain="sharedpref" path="sync.xml" />
+    </device-transfer>
+</data-extraction-rules>
