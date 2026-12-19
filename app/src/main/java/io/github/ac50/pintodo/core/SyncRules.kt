@@ -27,9 +27,9 @@ class SyncSettings(val enabled: Boolean, server: String, token: String) {
     /** Starts with "https://" and names a host. */
     val addressIsValid: Boolean = this.server.startsWith("https://") && hasHost(this.server)
 
-    /** null unless [addressIsValid]; one trailing "/" of [server] is dropped before the path. */
-    val syncUrl: String? = if (addressIsValid) this.server.removeSuffix("/") + "/v1/sync" else null
-    val eventsUrl: String? = if (addressIsValid) this.server.removeSuffix("/") + "/v1/events" else null
+    /** null unless [addressIsValid]; every trailing "/" of [server] is dropped before the path. */
+    val syncUrl: String? = if (addressIsValid) this.server.trimEnd('/') + "/v1/sync" else null
+    val eventsUrl: String? = if (addressIsValid) this.server.trimEnd('/') + "/v1/events" else null
 
     fun copy(enabled: Boolean = this.enabled, server: String = this.server, token: String = this.token) =
         SyncSettings(enabled, server, token)
@@ -178,13 +178,13 @@ sealed interface SyncOutcome {
     data object Ok : SyncOutcome
     data object Unreachable : SyncOutcome             // no network, timeout, 5xx, any other non-4xx answer
     data object BadToken : SyncOutcome                // 401, from /v1/sync or /v1/events
-    data class Refused(val code: Int) : SyncOutcome   // any other 4xx
+    data class Refused(val code: Int) : SyncOutcome   // any other 4xx, and any 3xx (redirects are not followed)
 
     companion object {
         /** The outcome of an HTTP answer that is not a readable 200 (5.9 失败时). */
         fun ofStatus(code: Int): SyncOutcome = when (code) {
             401 -> BadToken
-            in 400..499 -> Refused(code)
+            in 300..499 -> Refused(code)
             else -> Unreachable
         }
     }

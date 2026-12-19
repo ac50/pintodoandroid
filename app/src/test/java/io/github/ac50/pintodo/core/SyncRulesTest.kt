@@ -42,6 +42,15 @@ class SyncRulesTest {
     }
 
     @Test
+    fun everyTrailingSlashIsDropped() {
+        for (address in listOf("https://host//", "https://host///")) {
+            val s = SyncSettings(true, address, "abc")
+            assertEquals(address, "https://host/v1/sync", s.syncUrl)
+            assertEquals(address, "https://host/v1/events", s.eventsUrl)
+        }
+    }
+
+    @Test
     fun plainHttpIsNotAnAddress() {
         for (address in listOf("http://todo.example.com", "https://", "")) {
             val s = SyncSettings(true, address, "abc")
@@ -139,7 +148,9 @@ class SyncRulesTest {
         assertEquals(SyncOutcome.Refused(400), SyncOutcome.ofStatus(400))
         assertEquals(SyncOutcome.Refused(413), SyncOutcome.ofStatus(413))
         assertEquals(SyncOutcome.Refused(404), SyncOutcome.ofStatus(404))
-        for (code in listOf(500, 503, 302)) assertEquals(SyncOutcome.Unreachable, SyncOutcome.ofStatus(code))
+        for (code in listOf(500, 503, 299)) assertEquals(SyncOutcome.Unreachable, SyncOutcome.ofStatus(code))
+        assertEquals(SyncOutcome.Refused(301), SyncOutcome.ofStatus(301))
+        assertEquals(SyncOutcome.Refused(308), SyncOutcome.ofStatus(308))
         assertTrue(SyncOutcome.Unreachable.retriesItself)
         for (o in listOf(SyncOutcome.None, SyncOutcome.Ok, SyncOutcome.BadToken, SyncOutcome.Refused(413))) {
             assertFalse(o.retriesItself)

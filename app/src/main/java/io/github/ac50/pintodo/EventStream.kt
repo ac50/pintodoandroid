@@ -124,10 +124,10 @@ class EventStream(private val context: Context, private val model: Model) {
         if (event.asksForSync(model.board.state)) model.syncEngine.request(SyncTrigger.NOTICE)
     }
 
-    /** Main thread: a 401, handled as one from /v1/sync (5.9). Nothing reconnects until the settings change. */
-    private fun badToken(gen: Int) {
+    /** Main thread: a 401 or a 3xx, handled as one from /v1/sync (5.9). No backoff reconnect follows. */
+    private fun failed(gen: Int, outcome: SyncOutcome) {
         if (gen != generation) return
-        model.syncOutcome = SyncOutcome.BadToken
+        model.syncOutcome = outcome
         stop()
     }
 
@@ -169,7 +169,7 @@ class EventStream(private val context: Context, private val model: Model) {
                         for (event in parser.feed(buffer, n)) main.post { received(gen, event) }
                     }
                 }
-                401 -> main.post { badToken(gen) }
+                401, in 300..399 -> main.post { failed(gen, SyncOutcome.ofStatus(code)) }
                 // Ended like a lost connection: reconnect after the backoff.
                 else -> Log.w("PinTodo", "Event stream not opened: HTTP $code")
             }
