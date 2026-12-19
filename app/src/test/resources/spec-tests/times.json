@@ -66,6 +66,41 @@
    "canonical": "2026-12-12T16:30:00Z"
   },
   {
+   "name": "first time of year 0000",
+   "text": "0000-01-01T00:00:00Z",
+   "valid": true,
+   "epochSeconds": -62167219200,
+   "canonical": "0000-01-01T00:00:00Z"
+  },
+  {
+   "name": "last time of year 9999",
+   "text": "9999-12-31T23:59:59Z",
+   "valid": true,
+   "epochSeconds": 253402300799,
+   "canonical": "9999-12-31T23:59:59Z"
+  },
+  {
+   "name": "fraction in the last second of year 9999",
+   "text": "9999-12-31T23:59:59.999999999Z",
+   "valid": true,
+   "epochSeconds": 253402300799,
+   "canonical": "9999-12-31T23:59:59Z"
+  },
+  {
+   "name": "offset reaches the first time of year 0000",
+   "text": "0000-01-01T01:00:00+01:00",
+   "valid": true,
+   "epochSeconds": -62167219200,
+   "canonical": "0000-01-01T00:00:00Z"
+  },
+  {
+   "name": "offset reaches the last time of year 9999",
+   "text": "9999-12-31T22:59:59-01:00",
+   "valid": true,
+   "epochSeconds": 253402300799,
+   "canonical": "9999-12-31T23:59:59Z"
+  },
+  {
    "name": "no seconds",
    "text": "2026-12-12T12:41Z",
    "valid": false
@@ -113,6 +148,16 @@
   {
    "name": "ten fraction digits",
    "text": "2026-12-12T12:41:07.1234567890Z",
+   "valid": false
+  },
+  {
+   "name": "offset moves the time into year -1",
+   "text": "0000-01-01T00:00:00+00:01",
+   "valid": false
+  },
+  {
+   "name": "offset moves the time into year 10000",
+   "text": "9999-12-31T23:59:59-01:00",
    "valid": false
   }
  ]
