@@ -28,6 +28,9 @@ object WireTime {
 
     private val OUT = DateTimeFormatter.ofPattern("uuuu-MM-dd'T'HH:mm:ss'Z'", Locale.ROOT).withZone(ZoneOffset.UTC)
 
+    private val MIN_SECOND = LocalDateTime.of(0, 1, 1, 0, 0, 0).toEpochSecond(ZoneOffset.UTC)
+    private val MAX_SECOND = LocalDateTime.of(9999, 12, 31, 23, 59, 59).toEpochSecond(ZoneOffset.UTC)
+
     /** A time by the reading rules of 5.4, floored to whole seconds; null when not accepted. */
     fun parse(text: String): Instant? {
         val m = TIME.matchEntire(text) ?: return null
@@ -43,7 +46,10 @@ object WireTime {
             if (hours > 23 || minutes > 59) return null
             offset = (hours * 3600L + minutes * 60L) * (if (m.groupValues[2] == "-") -1 else 1)
         }
-        return Instant.ofEpochSecond(local.toEpochSecond(ZoneOffset.UTC) - offset)
+        val seconds = local.toEpochSecond(ZoneOffset.UTC) - offset
+        // After the offset is applied the UTC year must still be 0000-9999, or it could not be written back.
+        if (seconds < MIN_SECOND || seconds > MAX_SECOND) return null
+        return Instant.ofEpochSecond(seconds)
     }
 
     /** "2026-12-12T12:41:07Z": UTC, whole seconds, the fraction dropped. */
