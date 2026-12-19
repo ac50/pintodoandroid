@@ -133,6 +133,38 @@ class BoardStorageTest {
         assertTrue(file("results-2025.json").exists())
     }
 
+    @Test fun theResetForACorruptResultsFileSurvivesARestart() {
+        storage.save(board, null)
+        file("results-2026.json").writeText("not json")
+        storage.loadBoard()
+        // The bad file is gone now; only state.json can still say that sync starts over.
+        val again = storage.loadBoard().state
+        assertEquals(0L, again.lastSeq)
+        assertNull(again.epoch)
+        assertEquals("D1", again.deviceId)
+        assertEquals("2025-12-31", again.lastClosedDay)
+        assertEquals(stamp, again.clock)
+        assertEquals(1, names().count { it.startsWith("results-2026.corrupt-") })
+    }
+
+    @Test fun aCorruptResultsFileStaysUntilTheResetIsWritten() {
+        storage.save(board, null)
+        file("results-2026.json").writeText("not json")
+        // A directory where the temporary state file goes makes the state write fail.
+        file("state.json.tmp").mkdir()
+        val loaded = storage.loadBoard().state
+        assertEquals(0L, loaded.lastSeq)
+        assertNull(loaded.epoch)
+        assertEquals("not json", file("results-2026.json").readText())
+        assertEquals(12L, (json("state.json").opt("lastSeq") as Number).toLong())
+        assertTrue(file("state.json.tmp").delete())
+        storage.loadBoard()
+        assertFalse(file("results-2026.json").exists())
+        val again = storage.loadBoard().state
+        assertEquals(0L, again.lastSeq)
+        assertNull(again.epoch)
+    }
+
     @Test fun missingTodosFileStartsSyncOver() {
         file("state.json").writeText(state(null, "e1", 12, 0, null))
         val loaded = storage.loadBoard().state

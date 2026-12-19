@@ -23,7 +23,9 @@ class Storage(val directory: File) {
     /** Reads todos.json, every results-<year>.json (years ascending) and state.json. Never fails.
      *  A data file that is unreadable is moved aside and its part starts empty; todos.json that is not version 2
      *  is renamed todos.v1.json (and history.csv history.v1.csv). Either, or a missing todos.json while state.json
-     *  exists, resets lastSeq to 0 and epoch to null. The clock is raised to the largest stamp in the records. */
+     *  exists, resets lastSeq to 0 and epoch to null, and the reset is written to state.json at once (5.10); an
+     *  unreadable year file is moved aside only after that write. The clock is raised to the largest stamp in the
+     *  records. */
     fun loadBoard(): Board {
         var startOver = false
         var todos = emptyList<Todo>()
@@ -44,6 +46,8 @@ class Storage(val directory: File) {
             }
         }
         val results = ArrayList<DayResult>()
+        // Unreadable year files; they are moved aside only once the reset is on disk (below).
+        val broken = ArrayList<Pair<File, String>>()
         val years = directory.listFiles().orEmpty()
             .filter { it.isFile }
             .mapNotNull { file -> RESULTS_NAME.matchEntire(file.name)?.let { it.groupValues[1] to file } }
@@ -52,15 +56,28 @@ class Storage(val directory: File) {
             when (val read = readRecords(file, "results", Wire::result)) {
                 is Read.Records -> results += read.records
                 else -> {
-                    moveAside(file, "results-$year.corrupt-${now()}.json")
+                    broken += file to "results-$year.corrupt-${now()}.json"
                     startOver = true
                 }
             }
         }
-        var state = readState()
-        if (startOver) state = state.copy(lastSeq = 0, epoch = null)
+        val stored = readState()
+        val state = if (startOver) stored.copy(lastSeq = 0, epoch = null) else stored
         val stamps = todos.flatMap { it.stamps.values } + results.flatMap { it.stamps.values }
-        return Board(todos, results, state.copy(clock = maxOf(state.clock, stamps.maxOrNull() ?: 0)))
+        val board = Board(todos, results, state.copy(clock = maxOf(state.clock, stamps.maxOrNull() ?: 0)))
+        // The reset cannot wait for the next save: once a broken year file is gone nothing shows the reset any more,
+        // and a process killed before that save would sync on from the old lastSeq, never to fetch again the rows the
+        // file held. So it is written first; when that fails the file stays, to be found again at the next start.
+        // (A todos.json moved aside needs no such care: a missing todos.json next to state.json is found again.)
+        val reset = state.lastSeq != stored.lastSeq || state.epoch != stored.epoch
+        val written = try {
+            if (reset) writeState(board.state)
+            true
+        } catch (e: IOException) {
+            false
+        }
+        if (written) for ((file, name) in broken) moveAside(file, name)
+        return board
     }
 
     /** Writes the files whose content differs from [over] (all of them when [over] is null): todos.json first, then
@@ -80,16 +97,17 @@ class Storage(val directory: File) {
             for (row in rows) records.put(Wire.write(row, local = true))
             writeAtomically(File(directory, "results-$year.json"), JSONObject().put("version", 2).put("results", records).toString())
         }
-        if (over == null || board.state != over.state) {
-            val state = board.state
-            val json = JSONObject()
-                .put("deviceId", jsonOrNull(state.deviceId))
-                .put("epoch", jsonOrNull(state.epoch))
-                .put("lastSeq", state.lastSeq)
-                .put("clock", state.clock)
-                .put("lastClosedDay", jsonOrNull(state.lastClosedDay))
-            writeAtomically(stateJson, json.toString(2))
-        }
+        if (over == null || board.state != over.state) writeState(board.state)
+    }
+
+    private fun writeState(state: DeviceState) {
+        val json = JSONObject()
+            .put("deviceId", jsonOrNull(state.deviceId))
+            .put("epoch", jsonOrNull(state.epoch))
+            .put("lastSeq", state.lastSeq)
+            .put("clock", state.clock)
+            .put("lastClosedDay", jsonOrNull(state.lastClosedDay))
+        writeAtomically(stateJson, json.toString(2))
     }
 
     private sealed interface Read<out T> {
