@@ -39,7 +39,8 @@ class EventStream(private val context: Context, private val model: Model) {
     /** The screenOn of the last update(), so that ended() can tell whether the stream is still wanted. */
     private var screenOn = false
 
-    private val reconnect = Runnable { connect() }
+    /** Checks wanted() again: a /v1/sync 401 sets BadToken without a refresh, so update() may not have run since. */
+    private val reconnect = Runnable { if (wanted()) connect() else stop() }
 
     private val connectivity = context.getSystemService(ConnectivityManager::class.java)
     private val networkCallback = object : ConnectivityManager.NetworkCallback() {
@@ -70,7 +71,7 @@ class EventStream(private val context: Context, private val model: Model) {
         backoff.reset()
         if (!main.hasCallbacks(reconnect)) return
         main.removeCallbacks(reconnect)
-        connect()
+        if (wanted()) connect() else stop()
     }
 
     /** Closes the connection (disconnect()), drops a waiting reconnect, unregisters the network callback when it
@@ -103,6 +104,11 @@ class EventStream(private val context: Context, private val model: Model) {
     /** Main thread: the server answered 200 (5.9: sync when the stream connects or reconnects). */
     private fun connected(gen: Int) {
         if (gen != generation) return
+        // Unwanted since it opened (a /v1/sync 401 without a refresh): close it now.
+        if (!wanted()) {
+            stop()
+            return
+        }
         model.streamConnected = true
         model.syncEngine.request(SyncTrigger.STREAM_OPENED)
     }
@@ -110,6 +116,10 @@ class EventStream(private val context: Context, private val model: Model) {
     /** Main thread: an event came. The server sends one on connecting (5.8): only now has the connection worked. */
     private fun received(gen: Int, event: SseEvent) {
         if (gen != generation) return
+        if (!wanted()) {
+            stop()
+            return
+        }
         backoff.reset()
         if (event.asksForSync(model.board.state)) model.syncEngine.request(SyncTrigger.NOTICE)
     }
