@@ -130,7 +130,7 @@ tap 'text="⋮"'
 tap 'text="同步…"'
 bounds 'text="没有开启"' > /dev/null
 tap 'text="服务器"'
-adb shell input text https://todo.example.com
+adb shell input text https://smoke.example.com
 tap 'text="口令"'
 adb shell input text 0123456789abcdef
 adb shell input keyevent 66
@@ -140,7 +140,7 @@ bounds 'text="没有开启"' > /dev/null
 tap 'text="完成"'
 tap 'text="⋮"'
 tap 'text="同步…"'
-bounds 'text="https://todo.example.com"' > /dev/null
+bounds 'text="https://smoke.example.com"' > /dev/null
 tap 'text="完成"'
 
 adb shell appops set "$app" SYSTEM_ALERT_WINDOW allow
