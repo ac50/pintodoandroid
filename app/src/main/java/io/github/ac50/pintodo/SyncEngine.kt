@@ -38,14 +38,20 @@ class SyncEngine(private val context: Context, private val model: Model) {
     private var gateStart = 0L
     private val waiting = mutableListOf<() -> Unit>()
 
-    /** Only checks in receivers wait at the gate, so its syncs try once (5.9). */
+    /** Only checks no foreground caller waits on (a receiver's, the process-start one) wait at the gate, so its syncs
+     *  try once (5.9). */
     private var gateFromBroadcast = false
 
     /** Receivers waiting for the request in flight to end. */
     private val broadcastDone = mutableListOf<() -> Unit>()
 
-    /** The request in flight was started for a broadcast: its failure schedules no retry. */
-    private var fromBroadcast = false
+    /** Receivers whose records were saved after the request in flight took its snapshot: the sync after it carries
+     *  them, so its end runs them; with no sync after it, the end of the one in flight does. */
+    private val broadcastDoneNext = mutableListOf<() -> Unit>()
+
+    /** The request in flight was started for a broadcast: its failure schedules no retry, and step 3's continuation
+     *  of it is one too. */
+    private var inFlightFromBroadcast = false
 
     /** One more on every settings change: an answer to a request sent before it speaks for the old settings. */
     private var settingsGen = 0
@@ -74,7 +80,7 @@ class SyncEngine(private val context: Context, private val model: Model) {
     fun request(trigger: SyncTrigger) {
         if (!canSync(trigger)) return
         if (!queue.request()) return
-        fromBroadcast = false
+        inFlightFromBroadcast = false
         start()
     }
 
@@ -86,8 +92,8 @@ class SyncEngine(private val context: Context, private val model: Model) {
     }
 
     /** Model.preCheck (5.7 step 1): PreCheckGate when a sync would start and the stream is not connected; else proceed at once.
-     *  [fromBroadcast]: the requests this check starts schedule no backoff retry (5.9); the gate's RETRY within
-     *  PRE_CHECK_WAIT_MS stays. */
+     *  [fromBroadcast]: no foreground caller waits on this check, so the requests it starts schedule no backoff retry
+     *  (5.9) until a check one does wait on joins it; the gate's RETRY within PRE_CHECK_WAIT_MS stays. */
     fun beforeCheck(fromBroadcast: Boolean, proceed: () -> Unit) {
         if (model.streamConnected || !canSync(SyncTrigger.CHECK)) {
             proceed()
@@ -95,7 +101,17 @@ class SyncEngine(private val context: Context, private val model: Model) {
         }
         waiting += proceed
         if (gate != null) {
-            if (!fromBroadcast) gateFromBroadcast = false
+            // A foreground caller waits now (say the app opened while the process-start check waited): the request
+            // in flight and the gate's next ones are ordinary ones, retried on failure (5.9).
+            if (!fromBroadcast) {
+                // Nothing in flight: the gate's attempt already failed without an answer and, being a broadcast one,
+                // left no retry; post the one an ordinary attempt would have.
+                if (gateFromBroadcast && !queue.busy && model.syncOutcome.retriesItself && !main.hasCallbacks(retry)) {
+                    main.postDelayed(retry, backoff.next())
+                }
+                gateFromBroadcast = false
+                inFlightFromBroadcast = false
+            }
             return
         }
         gateStart = SystemClock.elapsedRealtime()
@@ -105,18 +121,27 @@ class SyncEngine(private val context: Context, private val model: Model) {
         checkSync()
     }
 
-    /** One attempt for a broadcast (5.9): a waiting localChange is sent now, [done] runs once when the attempt (or the
-     *  one already in flight) ends; at once when nothing would start. That attempt schedules no retry. */
+    /** One attempt for a broadcast (5.9): a waiting localChange is sent now, [done] runs once when the attempt ends;
+     *  at once when nothing would start. While a request is in flight, the attempt is the sync right after it, which
+     *  carries the change that request's snapshot missed (or, with none after it, the one in flight). That attempt
+     *  schedules no retry. */
     fun syncFromBroadcast(trigger: SyncTrigger, done: () -> Unit) {
-        if (!canSync(trigger)) {
+        // The waiting local change (the widget's own tick) goes out in this attempt, so it passes as a local change
+        // would: after Refused only a local change syncs (5.9).
+        val tick = main.hasCallbacks(debounce)
+        if (!canSync(trigger) && !(tick && canSync(SyncTrigger.LOCAL_CHANGE))) {
             done()
             return
         }
-        broadcastDone += done
         main.removeCallbacks(debounce)
-        if (queue.busy) return
+        if (queue.busy) {
+            // Its snapshot was taken before this receiver's change; finished hands done to the sync after it.
+            broadcastDoneNext += done
+            return
+        }
+        broadcastDone += done
         queue.request()
-        fromBroadcast = true
+        inFlightFromBroadcast = true
         start()
     }
 
@@ -139,7 +164,10 @@ class SyncEngine(private val context: Context, private val model: Model) {
         gate = null
         runAll(waiting)
         // A request in flight runs them when it ends (it still ends normally, 5.9).
-        if (!queue.busy) runAll(broadcastDone)
+        if (!queue.busy) {
+            runAll(broadcastDone)
+            runAll(broadcastDoneNext)
+        }
     }
 
     private fun canSync(trigger: SyncTrigger): Boolean {
@@ -183,7 +211,7 @@ class SyncEngine(private val context: Context, private val model: Model) {
             // A stale 401 must not turn the reset outcome back into BadToken and block the new settings' sync.
             is SyncAnswer.Failed -> if (!stale) {
                 model.syncOutcome = answer.outcome
-                if (answer.outcome.retriesItself && !fromBroadcast && model.syncSettings.enabled) {
+                if (answer.outcome.retriesItself && !inFlightFromBroadcast && model.syncSettings.enabled) {
                     main.postDelayed(retry, backoff.next())
                 }
             }
@@ -194,15 +222,23 @@ class SyncEngine(private val context: Context, private val model: Model) {
         val follow = queue.finished()
         if ((follow || again) && canSync(SyncTrigger.FOLLOW_UP)) {
             if (!follow) queue.request()
-            fromBroadcast = false
+            // A queued follow-up always answers a non-broadcast trigger: receivers wait for the request in flight
+            // and never queue one. Step 3's continuation alone keeps the attempt's no-retry rule (5.9). The field
+            // still holds the ended request's value: the queue stayed busy, so nothing started another.
+            inFlightFromBroadcast = inFlightFromBroadcast && !follow
+            // This request carries the records saved after the ended one's snapshot.
+            broadcastDone.addAll(broadcastDoneNext)
+            broadcastDoneNext.clear()
             start()
-        } else if (follow) {
-            queue.finished()
+        } else {
+            if (follow) queue.finished()
+            // No sync after it (it failed, or nothing is left): the ended request was those receivers' one attempt.
+            runAll(broadcastDoneNext)
         }
     }
 
-    /** The sync of a check's step 1: an ordinary request, or, while only checks in receivers wait, one attempt with no
-     *  retry (5.9); one already in flight is waited for, and its end fed to the gate. */
+    /** The sync of a check's step 1: an ordinary request, or, while the gate is [gateFromBroadcast], one attempt with
+     *  no retry (5.9); one already in flight is waited for, and its end fed to the gate. */
     private fun checkSync() {
         if (!gateFromBroadcast) {
             request(SyncTrigger.CHECK)
@@ -210,7 +246,7 @@ class SyncEngine(private val context: Context, private val model: Model) {
         }
         if (!canSync(SyncTrigger.CHECK) || queue.busy) return
         queue.request()
-        fromBroadcast = true
+        inFlightFromBroadcast = true
         start()
     }
 
@@ -235,8 +271,10 @@ class SyncEngine(private val context: Context, private val model: Model) {
 
     private fun networkReturned() {
         backoff.reset()
-        feedGate(PreCheckGate.Event.NETWORK_RETURNED)
-        request(SyncTrigger.NETWORK)
+        // While a check waits, its gate decides (5.7): RETRY after a failure without an answer, nothing while its
+        // request is out. So the report of the network already there, made on registering at process start, finds
+        // the process-start check's gate still waiting and adds no attempt (5.9 syncs when a network comes back).
+        if (gate != null) feedGate(PreCheckGate.Event.NETWORK_RETURNED) else request(SyncTrigger.NETWORK)
     }
 
     /** Registering again throws, as does unregistering one never registered: both go through the flag. */

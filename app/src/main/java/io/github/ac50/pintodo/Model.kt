@@ -115,12 +115,14 @@ class Model(private val context: Context) {
 
     init {
         preCheck = syncEngine::beforeCheck
-        check()
+        // No foreground caller waits on the process-start check: a receiver that started the process gets one attempt
+        // (5.9); when the app itself opens, MainActivity.onResume's check joins it and makes its sync an ordinary one.
+        check(fromBroadcast = true)
     }
 
     /** preCheck, then: day-closing → alerts → refresh displays → next alarm (5.7); then [then], on the main thread
-     *  (receivers finish goAsync with it). [fromBroadcast]: a check in a receiver (alarm, boot, periodic sync); its
-     *  step-1 sync tries once (5.9). */
+     *  (receivers finish goAsync with it). [fromBroadcast]: a check no foreground caller waits on: a receiver's
+     *  (alarm, boot, periodic sync), or the process-start check; its step-1 sync tries once (5.9). */
     fun check(fromBroadcast: Boolean = false, then: () -> Unit = {}) {
         preCheck(fromBroadcast) {
             runCheck()
