@@ -1,6 +1,8 @@
 #!/bin/sh
-# Installs the APK given as $1 on the running emulator, adds and completes a todo in the app
-# and in the floating panel, collapses the panel, drags it (also past the screen's corner) and
+# Installs the APK given as $1 on the running emulator, adds and completes a todo in the app, gives a
+# second todo high importance and checks it moved above the first, deletes it, opens 同步… with sync
+# off and checks the address it was given is kept,
+# then in the floating panel collapses the panel, drags it (also past the screen's corner) and
 # restores it, then in edge mode folds it into a tab, unfolds it, leaves the mode and comes back,
 # moves it to the other edge, restores it and leaves the mode, takes screenshots into screenshots/,
 # and fails if the app crashed or is not running.
@@ -56,6 +58,23 @@ tab_at() {
   now=$(bounds 'content-desc="展开待办"')
   [ "$now" = "$1" ] || { echo "smoke: the tab is at $now, not back at $1" >&2; exit 1; }
 }
+# Prints the top edge of the first on-screen element whose attributes contain $1, or fails.
+top() { box=$(bounds "$1") || exit 1; set -- $box; echo "$2"; }
+# Taps the level $2 (低, 中 or 高) in the row of the edit dialog labelled $1 (紧急 or 重要): the three
+# levels appear in both rows, so pick the one whose vertical span holds the label's middle.
+level() {
+  box=$(bounds "text=\"$1\"") || exit 1
+  set -- "$1" "$2" $box
+  mid=$(( ($4 + $6) / 2 ))
+  adb shell uiautomator dump --windows /sdcard/ui.xml > /dev/null
+  at=$(adb exec-out cat /sdcard/ui.xml | grep -o '<node [^>]*>' | grep -F "text=\"$2\"" \
+    | sed -nE 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]".*/\1 \2 \3 \4/p' \
+    | while read -r l t r b; do [ "$t" -le "$mid" ] && [ "$b" -ge "$mid" ] && echo $(( (l + r) / 2 )) $(( (t + b) / 2 )); done \
+    | head -n 1)
+  [ -n "$at" ] || { echo "smoke: no $2 in the $1 row" >&2; exit 1; }
+  adb shell input tap $at
+  sleep 2
+}
 shot() { adb exec-out screencap -p > "screenshots/$1.png"; }
 
 mkdir -p screenshots
@@ -89,6 +108,40 @@ adb shell input keyevent 4
 sleep 1
 tap 'text="✓"'
 shot 6-undone
+# A new todo given 重要·高 moves above the older one when its editor closes (5.6; acceptance 7).
+tap 'class="android.widget.EditText"'
+adb shell input text second
+adb shell input keyevent 66
+sleep 2
+tap 'text="second"'
+level 重要 高
+shot 6a-levels
+tap 'text="完成"'
+[ "$(top 'text="second"')" -lt "$(top 'text="smoke"')" ] \
+  || { echo "smoke: with 重要·高, second is not above smoke" >&2; exit 1; }
+shot 6b-placed
+# Deleted again, so the panel below still has a single todo.
+tap 'text="second"'
+tap 'text="删除"'
+if (bounds 'text="second"') > /dev/null 2>&1; then echo "smoke: second was not deleted" >&2; exit 1; fi
+
+# 同步… with sync off: the status line says so, and the address given is kept for the next time.
+tap 'text="⋮"'
+tap 'text="同步…"'
+bounds 'text="没有开启"' > /dev/null
+tap 'text="服务器"'
+adb shell input text https://todo.example.com
+tap 'text="口令"'
+adb shell input text 0123456789abcdef
+adb shell input keyevent 66
+sleep 1
+shot 6c-sync
+bounds 'text="没有开启"' > /dev/null
+tap 'text="完成"'
+tap 'text="⋮"'
+tap 'text="同步…"'
+bounds 'text="https://todo.example.com"' > /dev/null
+tap 'text="完成"'
 
 adb shell appops set "$app" SYSTEM_ALERT_WINDOW allow
 adb shell am start -W -n "$app/.MainActivity"
